@@ -5,6 +5,7 @@
 import { memo, useEffect } from 'react';
 import type { Person } from '../data/types';
 import { Realm, BRANCH_LABELS, REALM_ORDER } from '../data/types';
+import genealogyData from '../data/genealogy.json';
 
 interface DetailPanelProps {
   person: Person | null;
@@ -209,22 +210,25 @@ export const DetailPanel = memo(function DetailPanel({ person, onClose, onNaviga
 function RelationItem({ label, id, suffix, onNav }: {
   label?: string; id: string; suffix?: React.ReactNode; onNav: (id: string) => void;
 }) {
+  const personName = (genealogyData.persons as Record<string, Person>)[id]?.name ?? id;
   return (
-    <div className="relation-item clickable" onClick={() => onNavigate(id)}>
+    <div className="relation-item clickable" onClick={() => onNav(id)}>
       {label && <span className="rel-label">{label}</span>}
-      <span className="rel-name link-name" title="点击跳转查看">{id.split('_')[1] || id}</span>
+      <span className="rel-name link-name" title="点击跳转查看">{personName}</span>
       {suffix}
     </div>
   );
 }
 
-function RelatedPersons({ person, onNav }: { person: Person; onNav: (id: string) => void }) {
+function RelatedPersons({ person, onNavigate }: { person: Person; onNavigate: (id: string) => void }) {
   const related: string[] = [];
 
   if (person.fatherId) related.push(person.fatherId);
   if (person.childIds) person.childIds.forEach(c => related.push(c.id));
 
-  if (related.length <= 2) return null; // 太少就不显示
+  if (related.length <= 2) return null;
+
+  const persons = genealogyData.persons as Record<string, Person>;
 
   return (
     <section className="panel-section">
@@ -232,7 +236,7 @@ function RelatedPersons({ person, onNav }: { person: Person; onNav: (id: string)
       <div className="related-grid">
         {[...new Set(related)].map(id => (
           <button key={id} className="related-btn" onClick={() => onNavigate(id)}>
-            {id.split('_')[1]}
+            {persons[id]?.name ?? id}
           </button>
         ))}
       </div>

@@ -190,3 +190,23 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ---------- 虚拟占位节点（身份未详） ---------- */
+.person-card.phantom {
+  border-style: dashed;
+  border-color: #aaa;
+  background: #f5f2ed;
+  opacity: 0.65;
+}
+.person-card.phantom .card-name {
+  color: #999;
+  font-style: italic;
+  font-weight: 400;
+}
+.person-card.phantom .card-branch-bar {
+  opacity: 0.4;
+}
+.person-card.phantom:hover {
+  opacity: 0.85;
+  background: #f0ede7;
+}

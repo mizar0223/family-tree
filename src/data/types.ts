@@ -161,4 +161,4 @@ export const DEFAULT_FILTERS: FilterState = {
 };
 
 // re-export 布局类型（供组件统一从 types 导入）
-export type { NodePosition, ConnectionLine, ConnectionGroup } from '../utils/layoutEngine';
+export type { NodePosition, ConnectionLine, ConnectionGroup, SpouseLink } from '../utils/layoutEngine';

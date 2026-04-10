@@ -6,11 +6,12 @@
 //   形成 T 字形或倒 π 形的经典族谱连线
 
 import { memo, useMemo } from 'react';
-import type { ConnectionGroup } from '../utils/layoutEngine';
+import type { ConnectionGroup, SpouseLink } from '../utils/layoutEngine';
 import genealogyData from '../data/genealogy.json';
 
 interface ConnectionLinesProps {
   connectionGroups: ConnectionGroup[];
+  spouseLinks: SpouseLink[];
   visibleIds: Set<string>;
   bloodlinePath: Set<string>;
   hoveredId: string | null;
@@ -65,6 +66,7 @@ function buildGroupPaths(group: ConnectionGroup): string[] {
 
 export const ConnectionLines = memo(function ConnectionLines({
   connectionGroups,
+  spouseLinks,
   visibleIds,
   bloodlinePath,
   hoveredId,
@@ -125,6 +127,21 @@ export const ConnectionLines = memo(function ConnectionLines({
           </g>
         );
       })}
+
+      {/* 配偶连接横线（赘婿） */}
+      {spouseLinks.map((link, i) => (
+        <line
+          key={`spouse-${i}`}
+          x1={link.personX}
+          y1={link.y}
+          x2={link.spouseX}
+          y2={link.y}
+          stroke="#b8963a"
+          strokeWidth={1}
+          strokeDasharray="4 3"
+          opacity={0.6}
+        />
+      ))}
     </svg>
   );
 });

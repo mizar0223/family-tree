@@ -13,6 +13,7 @@ interface PersonCardProps {
   isBloodlineHighlight?: boolean;
   isBloodlineFaded?: boolean;
   isHovered?: boolean;
+  isPhantom?: boolean;
   onClick: (id: string) => void;
 }
 
@@ -38,6 +39,7 @@ export const PersonCard = memo(function PersonCard({
   isBloodlineHighlight = false,
   isBloodlineFaded = false,
   isHovered = false,
+  isPhantom = false,
   onClick,
 }: PersonCardProps) {
   const isFemale = person.gender === 'female';
@@ -58,6 +60,7 @@ export const PersonCard = memo(function PersonCard({
     isBloodlineHighlight && 'bloodline-hl',
     isBloodlineFaded && 'bloodline-faded',
     isHovered && 'hovered-origin',
+    isPhantom && 'phantom',
   ].filter(Boolean).join(' ');
 
   return (
