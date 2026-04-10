@@ -1,0 +1,127 @@
+/* ============================================================
+ * 字辈诗诀横幅样式
+ * ============================================================ */
+
+.poem-banner {
+  padding: 14px 24px;
+  margin: 0 0 4px 0;
+  cursor: pointer;
+  transition: background var(--duration-normal) ease;
+}
+.poem-banner:hover {
+  background: rgba(184, 146, 58, 0.03);
+}
+
+.poem-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 标签 */
+.poem-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* 诗诀文字（逐字浮现动效） */
+.poem-text {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--color-gold);
+  letter-spacing: 6px;
+  user-select: none;
+}
+
+.poem-text:not(.revealed) .poem-char {
+  display: inline-block;
+  opacity: 0;
+  animation: char-reveal 400ms var(--ease-out) forwards;
+}
+.poem-text.revealed .poem-char {
+  opacity: 1;
+}
+
+@keyframes char-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 关键字辈字高亮 */
+.poem-char.key-char {
+  color: var(--branch-bo);
+  font-weight: 700;
+  position: relative;
+}
+.poem-char.key-char::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  opacity: 0.3;
+}
+
+/* 展开提示 */
+.poem-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+  white-space: nowrap;
+}
+.poem-banner:hover .poem-hint,
+.poem-text.revealed ~ .poem-hint {
+  opacity: 0.7;
+}
+
+/* ---------- 字辈对照表 ---------- */
+.char-pair-table {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(192, 181, 160, 0.35);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--duration-slow) ease, padding var(--duration-slow) ease;
+}
+.poem-text.revealed ~ .char-pair-table {
+  max-height: 300px;
+  padding-bottom: 8px;
+}
+
+.char-pair-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.char-pair-table th,
+.char-pair-table td {
+  padding: 5px 10px;
+  text-align: center;
+}
+.char-pair-table th {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(192, 181, 160, 0.3);
+}
+.char-pair-table td {
+  color: var(--text-primary);
+}
+.male-char {
+  color: var(--color-male);
+  font-weight: 600;
+}
+.female-char {
+  color: var(--color-female);
+  font-weight: 600;
+}

@@ -1,0 +1,346 @@
+/* ============================================================
+ * 详情面板样式
+ * ============================================================ */
+
+/* ---------- 遮罩层 ---------- */
+.panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 37, 32, 0.35);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: panel-fade-in 200ms ease-out;
+}
+
+@keyframes panel-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- 面板主体 ---------- */
+.detail-panel {
+  width: min(92vw, var(--panel-width, 420px));
+  max-height: 88vh;
+  background: var(--bg-panel);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 20px 60px rgba(42, 37, 32, 0.25),
+    0 0 1px rgba(106, 74, 42, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: panel-slide-up 300ms var(--ease-spring);
+
+  /* 卷轴装饰边框 */
+  border: 2px solid rgba(184, 146, 58, 0.12);
+}
+
+@keyframes panel-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- 头部 ---------- */
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid rgba(192, 181, 160, 0.3);
+  background: linear-gradient(135deg, #fdfaf4, #f8f0e0);
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.panel-title .panel-deceased-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: #fff;
+  background: var(--text-muted);
+  border-radius: 10px;
+  vertical-align: middle;
+}
+.panel-title .panel-special {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-family: var(--font-body);
+  color: #b8923a;
+  background: rgba(184, 146, 58, 0.1);
+  border: 1px solid rgba(184, 146, 58, 0.25);
+  border-radius: 10px;
+  vertical-align: middle;
+}
+.panel-title .panel-alias {
+  display: block;
+  font-size: 13px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.panel-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+.gender-fem {
+  color: var(--color-female) !important;
+}
+
+/* 关闭按钮 */
+.panel-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all var(--duration-fast) ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.panel-close:hover {
+  background: rgba(42, 37, 32, 0.08);
+  color: var(--text-primary);
+}
+
+/* ---------- 内容区（可滚动） ---------- */
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  scroll-behavior: smooth;
+
+  /* 自定义滚动条 */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/* ---------- Section ---------- */
+.panel-section {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed rgba(192, 181, 160, 0.35);
+}
+.panel-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.ending-label { color: var(--color-female); }
+.notes-label { color: var(--branch-bo); }
+
+/* ---------- 称号展示 ---------- */
+.section-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.daoname-badge {
+  display: inline-flex;
+  padding: 4px 10px;
+  background: linear-gradient(135deg, rgba(184, 146, 58, 0.08), rgba(184, 146, 58, 0.15));
+  border: 1px solid rgba(184, 146, 58, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+.title-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ---------- 修行档案网格 ---------- */
+.cultivation-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  align-items: baseline;
+  font-size: 13px;
+}
+.cult-row.cult-full {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dotted rgba(192, 181, 160, 0.4);
+}
+.cult-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+  min-width: 52px;
+}
+.cult-value {
+  color: var(--text-primary);
+  word-break: break-all;
+}
+.cult-value.realm-zi_fu { color: var(--color-purple); font-weight: 700; }
+.cult-value.realm-zhu_ji { color: var(--realm-color, #9a6a3a); font-weight: 600; }
+.cult-value.realm-lian_qi { color: #4a7aba; font-weight: 600; }
+.cult-value.realm-tai_xi { color: #6a9a4a; }
+.cult-value.divine { color: var(--color-purple); font-style: italic; }
+.cult-value.artifact { color: var(--color-gold); font-weight: 600; }
+.cult-value.sword,
+.cult-value.sword-ele { color: #6a8a5a; font-style: italic; }
+.cult-value.technique { color: var(--text-secondary); font-size: 12px; }
+
+/* ---------- 血缘关系 ---------- */
+.relation-grid {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.relation-item {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 4px 0;
+}
+.relation-item.clickable {
+  cursor: pointer;
+}
+.relation-item.clickable:hover .link-name {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.rel-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  min-width: 56px;
+  flex-shrink: 0;
+}
+.rel-name { color: var(--text-primary); font-weight: 500; }
+.link-name { color: var(--branch-bo); cursor: pointer; }
+
+.relation-group {
+  margin-top: 4px;
+}
+.rel-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+  padding-left: calc(var(--space-sm) + 56px);
+}
+
+.spouse-tag {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.spouse-tag.concubine { opacity: 0.75; font-size: 11px; }
+.spose-tag.husband {
+  background: linear-gradient(135deg, #eef3f9, #e0e8f2);
+}
+.spouse-tag .note {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.children-list .relation-item {
+  padding: 2px 0;
+}
+.adopt-mark {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  font-size: 10px;
+  color: var(--color-gold);
+  background: rgba(184, 146, 58, 0.08);
+  border-radius: 8px;
+}
+
+/* ---------- 结局/备注 ---------- */
+.ending-text {
+  font-size: 13px;
+  color: var(--color-female);
+  line-height: 1.65;
+}
+.notes-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+/* ---------- 相关人物导航 ---------- */
+.related-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.related-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+  font-family: var(--font-body);
+}
+.related-btn:hover {
+  background: var(--branch-bo);
+  color: #fff;
+  border-color: var(--branch-bo);
+}
+
+/* ---------- 底部操作栏 ---------- */
+.panel-footer {
+  padding: 12px 24px;
+  border-top: 1px solid rgba(192, 181, 160, 0.2);
+  text-align: center;
+}
+.footer-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+}

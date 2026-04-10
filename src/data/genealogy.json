@@ -1,0 +1,1721 @@
+{
+  "meta": {
+    "title": "望月李氏家谱",
+    "source": "characters/望月李氏家谱.md",
+    "poem": "玄景渊清，曦月承明。周行绛阙，遂语青元。玉京映象，唯见灵初。",
+    "totalPersons": 70,
+    "generations": [
+      {
+        "generation": 10,
+        "male": "玄",
+        "female": "景",
+        "label": "十世 - 玄景"
+      },
+      {
+        "generation": 11,
+        "male": "渊",
+        "female": "清",
+        "label": "十一世 - 渊清"
+      },
+      {
+        "generation": 12,
+        "male": "曦",
+        "female": "月",
+        "label": "十二世 - 曦月"
+      },
+      {
+        "generation": 13,
+        "male": "承",
+        "female": "明",
+        "label": "十三世 - 承明"
+      },
+      {
+        "generation": 14,
+        "male": "周",
+        "female": "行",
+        "label": "十四世 - 周行"
+      },
+      {
+        "generation": 15,
+        "male": "绛",
+        "female": "阙",
+        "label": "十五世 - 绛阙"
+      },
+      {
+        "generation": 16,
+        "male": "遂",
+        "female": "语",
+        "label": "十六世 - 遂语"
+      },
+      {
+        "generation": 17,
+        "male": "青",
+        "female": "元",
+        "label": "十七世 - 青元"
+      }
+    ],
+    "branches": [
+      "bo",
+      "zhong",
+      "shu",
+      "ji"
+    ]
+  },
+  "persons": {
+    "gen07_ligenshui": {
+      "id": "gen07_ligenshui",
+      "name": "李根水",
+      "gender": "male",
+      "generation": 7,
+      "branch": "main",
+      "status": "alive",
+      "childIds": [
+        {
+          "id": "gen08_limutian"
+        }
+      ],
+      "title": [
+        "李木田之父"
+      ],
+      "notes": "Fandom Wiki记录的李家更早一代先祖"
+    },
+    "gen08_limutian": {
+      "id": "gen08_limutian",
+      "name": "李木田",
+      "gender": "male",
+      "generation": 8,
+      "branch": "main",
+      "status": "alive",
+      "char": "木",
+      "fatherId": "gen07_ligenshui",
+      "spouses": [
+        {
+          "name": "柳氏",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen09_lichanghu"
+        },
+        {
+          "id": "gen09_litongya"
+        },
+        {
+          "id": "gen09_lixiangping"
+        },
+        {
+          "id": "gen09_lichijing"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "李氏始祖"
+      ],
+      "notes": "大黎山北麓黎泾村农户，定字辈排行玄景渊清",
+      "isCore": true
+    },
+    "gen09_lichanghu": {
+      "id": "gen09_lichanghu",
+      "name": "李长湖",
+      "gender": "male",
+      "generation": 9,
+      "branch": "bo",
+      "status": "deceased",
+      "fatherId": "gen08_limutian",
+      "spouses": [
+        {
+          "name": "任氏",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen10_lixuanxuan"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "伯脉始祖",
+        "温顺可怜如良鹿"
+      ],
+      "ending": "21岁被元家余孽刺杀于村口",
+      "notes": "白毫三寸无法修行",
+      "isCore": true
+    },
+    "gen09_litongya": {
+      "id": "gen09_litongya",
+      "name": "李通崖",
+      "gender": "male",
+      "generation": 9,
+      "branch": "zhong",
+      "status": "deceased",
+      "fatherId": "gen08_limutian",
+      "spouses": [
+        {
+          "name": "柳柔绚",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen10_lixuanling"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "前期",
+        "fairyBase": "浩瀚海（古称泾龙王）",
+        "baiLu": "重海长鲸"
+      },
+      "title": [
+        "仲脉始祖",
+        "月阙剑",
+        "宛若角落的乌梢蛇"
+      ],
+      "ending": "七十余岁吞华觞果退敌后含笑坐化，身化灵材",
+      "isCore": true
+    },
+    "gen09_lixiangping": {
+      "id": "gen09_lixiangping",
+      "name": "李项平",
+      "gender": "male",
+      "generation": 9,
+      "branch": "shu",
+      "status": "deceased",
+      "fatherId": "gen08_limutian",
+      "spouses": [
+        {
+          "name": "田芸",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen10_lixuanfeng"
+        },
+        {
+          "id": "gen10_lijingtian"
+        }
+      ],
+      "cultivation": {
+        "realm": "胎息",
+        "subLevel": "巅峰"
+      },
+      "title": [
+        "叔脉始祖",
+        "奸毒狠厉同饿狼",
+        "暗金赭狼"
+      ],
+      "ending": "39岁被山越紫府大巫咒杀",
+      "isCore": true
+    },
+    "gen09_lichijing": {
+      "id": "gen09_lichijing",
+      "name": "李尺泾",
+      "gender": "male",
+      "generation": 9,
+      "branch": "ji",
+      "status": "deceased",
+      "fatherId": "gen08_limutian",
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "前期",
+        "fairyBase": "湖月秋",
+        "artifact": "青尺剑"
+      },
+      "title": [
+        "季脉始祖",
+        "青穗剑仙",
+        "聪慧俊秀是白狐"
+      ],
+      "ending": "三十余岁被青池宗迟家交予大蛟参渌馥活活炼成人丹",
+      "isCore": true
+    },
+    "gen10_lixuanxuan": {
+      "id": "gen10_lixuanxuan",
+      "name": "李玄宣",
+      "gender": "male",
+      "generation": 10,
+      "branch": "bo",
+      "status": "deceased",
+      "char": "玄",
+      "fatherId": "gen09_lichanghu",
+      "motherName": "任氏",
+      "spouses": [
+        {
+          "name": "窦氏",
+          "role": "wife",
+          "note": "正妻"
+        },
+        {
+          "name": "木芽鹿",
+          "role": "wife",
+          "note": "七夫人"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen11_liyuanxiu"
+        },
+        {
+          "id": "gen11_liyuanping"
+        },
+        {
+          "id": "gen11_liyuanjiao"
+        },
+        {
+          "id": "gen11_liyuanwan"
+        }
+      ],
+      "cultivation": {
+        "realm": "练气",
+        "huiLu": "持盈保泰"
+      },
+      "title": [
+        "谨慎家主"
+      ],
+      "ending": "一百多岁于雷雨冬夜宗祠中含笑长辞",
+      "notes": "李长湖遗腹子",
+      "isCore": true
+    },
+    "gen10_lixuanling": {
+      "id": "gen10_lixuanling",
+      "name": "李玄岭",
+      "gender": "male",
+      "generation": 10,
+      "branch": "zhong",
+      "status": "deceased",
+      "char": "玄",
+      "fatherId": "gen09_litongya",
+      "motherName": "柳柔绚",
+      "spouses": [
+        {
+          "name": "卢婉容",
+          "role": "wife",
+          "note": "迢云卢家嫡女"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen11_liqinghong"
+        },
+        {
+          "id": "gen11_liyuanyun"
+        }
+      ],
+      "cultivation": {
+        "realm": "练气"
+      },
+      "title": [
+        "温厚继嗣",
+        "稳如江河"
+      ],
+      "ending": "被忿怒摩诃转世法慧和尚于边燕山打死"
+    },
+    "gen10_lixuanfeng": {
+      "id": "gen10_lixuanfeng",
+      "name": "李玄锋",
+      "gender": "male",
+      "generation": 10,
+      "branch": "shu",
+      "status": "deceased",
+      "char": "玄",
+      "fatherId": "gen09_lixiangping",
+      "motherName": "田芸",
+      "spouses": [
+        {
+          "name": "宁和棉",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen11_liyuanqin"
+        },
+        {
+          "id": "gen11_liyuanyu"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "巅峰",
+        "fairyBase": "镂金石、天金冑（双仙基）",
+        "huiLu": "力贯千钧"
+      },
+      "title": [
+        "金庚罡弦",
+        "边燕仙弓",
+        "金甲战神"
+      ],
+      "ending": "江北孤拒魔释力战后含笑坐化",
+      "isCore": true
+    },
+    "gen10_lijingtian": {
+      "id": "gen10_lijingtian",
+      "name": "李景恬",
+      "gender": "female",
+      "generation": 10,
+      "branch": "shu",
+      "status": "alive",
+      "char": "景",
+      "fatherId": "gen09_lixiangping",
+      "motherName": "田芸",
+      "spouses": [
+        {
+          "name": "陈冬河",
+          "role": "husband",
+          "note": "赘婿"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen11_liqingxiao"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "温婉聪慧",
+        "主笔族谱"
+      ],
+      "notes": "李玄锋双胞胎姐妹"
+    },
+    "gen10_chendonghe": {
+      "id": "gen10_chendonghe",
+      "name": "陈冬河",
+      "gender": "male",
+      "generation": 10,
+      "branch": "shu",
+      "status": "alive",
+      "spouses": [
+        {
+          "name": "李景恬",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen11_liqingxiao"
+        }
+      ],
+      "cultivation": {
+        "realm": "练气"
+      },
+      "title": [
+        "外姓赘婿"
+      ],
+      "notes": "忠心耿耿，入赘李家",
+      "isExternal": true
+    },
+    "gen11_liyuanxiu": {
+      "id": "gen11_liyuanxiu",
+      "name": "李渊修",
+      "gender": "male",
+      "generation": 11,
+      "branch": "bo",
+      "status": "deceased",
+      "char": "渊",
+      "fatherId": "gen10_lixuanxuan",
+      "motherName": "窦氏",
+      "cultivation": {
+        "realm": "胎息"
+      },
+      "title": [
+        "足智多谋"
+      ],
+      "ending": "被郁家郁慕高派死士暗杀粉身碎骨"
+    },
+    "gen11_liyuanping": {
+      "id": "gen11_liyuanping",
+      "name": "李渊平",
+      "gender": "male",
+      "generation": 11,
+      "branch": "bo",
+      "status": "deceased",
+      "char": "渊",
+      "fatherId": "gen10_lixuanxuan",
+      "motherName": "窦氏",
+      "spouses": [
+        {
+          "name": "任氏女",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen12_liximing"
+        }
+      ],
+      "cultivation": {
+        "realm": "胎息"
+      },
+      "title": [
+        "铁腕家主"
+      ],
+      "ending": "先天不足油尽灯枯寿终"
+    },
+    "gen11_liyuanjiao": {
+      "id": "gen11_liyuanjiao",
+      "name": "李渊蛟",
+      "gender": "male",
+      "generation": 11,
+      "branch": "ji",
+      "status": "deceased",
+      "char": "渊",
+      "fatherId": "gen10_lixuanxuan",
+      "motherName": "木芽鹿",
+      "spouses": [
+        {
+          "name": "萧归鸾",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen12_lixizhi"
+        },
+        {
+          "id": "gen12_liyuexiang"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "中期",
+        "fairyBase": "浩瀚海（古称泾龙王）",
+        "baiLu": "行气吞灵"
+      },
+      "title": [
+        "泾龙王"
+      ],
+      "ending": "持青尺剑入蜃镜天斩杀郁慕仙，法身化为青雨而亡",
+      "notes": "伯脉庶出过继季脉继嗣，妻萧归鸾殉情兵解",
+      "isCore": true,
+      "isAdoptedInto": "ji"
+    },
+    "gen11_liyuanwan": {
+      "id": "gen11_liyuanwan",
+      "name": "李渊完",
+      "gender": "male",
+      "generation": 11,
+      "branch": "bo",
+      "status": "alive",
+      "char": "渊",
+      "fatherId": "gen10_lixuanxuan",
+      "childIds": [
+        {
+          "id": "gen12_lixixuan_fan"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "东邸支脉始祖"
+      ],
+      "notes": "伯脉庶出子，人丁不少但修士不多"
+    },
+    "gen11_liqinghong": {
+      "id": "gen11_liqinghong",
+      "name": "李清虹",
+      "gender": "female",
+      "generation": 11,
+      "branch": "zhong",
+      "status": "alive",
+      "char": "清",
+      "fatherId": "gen10_lixuanling",
+      "motherName": "卢婉容",
+      "cultivation": {
+        "realm": "紫府",
+        "fairyBase": "玄雷泊",
+        "huiLu": "长空危雀"
+      },
+      "title": [
+        "雷修",
+        "天地雷霆所钟爱的天女"
+      ],
+      "notes": "登临紫府化为雷身，镇守列海玄霄雷池，终生未嫁",
+      "isCore": true
+    },
+    "gen11_liyuanyun": {
+      "id": "gen11_liyuanyun",
+      "name": "李渊云",
+      "gender": "male",
+      "generation": 11,
+      "branch": "zhong",
+      "status": "deceased",
+      "char": "渊",
+      "fatherId": "gen10_lixuanling",
+      "motherName": "卢婉容",
+      "childIds": [
+        {
+          "id": "gen12_lixicheng"
+        },
+        {
+          "id": "gen12_lixijun"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "ending": "被魔修裘籍杀害",
+      "notes": "虽无灵窍但子嗣众多"
+    },
+    "gen11_liyuanqin": {
+      "id": "gen11_liyuanqin",
+      "name": "李渊钦",
+      "gender": "male",
+      "generation": 11,
+      "branch": "shu",
+      "status": "alive",
+      "char": "渊",
+      "fatherId": "gen10_lixuanfeng",
+      "motherName": "宁和棉",
+      "childIds": [
+        {
+          "id": "gen17_liqinggong"
+        },
+        {
+          "id": "gen17_liqingduo"
+        }
+      ],
+      "notes": "在青池宗成长，表象轻佻纨绔实则隐忍自保"
+    },
+    "gen11_liyuanyu": {
+      "id": "gen11_liyuanyu",
+      "name": "李渊渔",
+      "gender": "male",
+      "generation": 11,
+      "branch": "shu",
+      "status": "alive",
+      "char": "渊",
+      "fatherId": "gen10_lixuanfeng",
+      "motherName": "江渔女",
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "后期"
+      },
+      "title": [
+        "巫箓道修士"
+      ],
+      "aliases": [
+        "江雁",
+        "角中梓"
+      ],
+      "notes": "化名江雁后改角中梓，拜入端木奎门下修习巫箓道，暗助李周巍夺得华阳王钺，至今孤身存活未归族",
+      "specialTag": "存活未归"
+    },
+    "gen11_liqingxiao": {
+      "id": "gen11_liqingxiao",
+      "name": "李清晓",
+      "gender": "female",
+      "generation": 11,
+      "branch": "shu",
+      "status": "alive",
+      "char": "清",
+      "fatherId": "gen10_chendonghe",
+      "motherName": "李景恬",
+      "cultivation": {
+        "realm": "练气",
+        "subLevel": "后期"
+      },
+      "title": [
+        "余山一脉掌舵人"
+      ],
+      "notes": "远嫁萧氏余山一脉，夫萧宪被魔修杀害后逃回望月湖，终成余山一脉掌舵人"
+    },
+    "gen12_liximing": {
+      "id": "gen12_liximing",
+      "name": "李曦明",
+      "gender": "male",
+      "generation": 12,
+      "branch": "bo",
+      "status": "alive",
+      "char": "曦",
+      "fatherId": "gen11_liyuanping",
+      "motherName": "任氏女",
+      "spouses": [
+        {
+          "name": "安氏",
+          "role": "wife",
+          "note": "正妻"
+        },
+        {
+          "name": "孟灼云",
+          "role": "concubine",
+          "note": "妾室"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen13_lichengzhi"
+        }
+      ],
+      "cultivation": {
+        "realm": "紫府"
+      },
+      "title": [
+        "昭景真人"
+      ],
+      "daoName": "昭景",
+      "notes": "术神通成就紫府，李家唯一紫府修士，斩杀大蛟参渌馥清算九世血仇，从日部",
+      "isCore": true
+    },
+    "gen12_lixizhi": {
+      "id": "gen12_lixizhi",
+      "name": "李曦治",
+      "gender": "male",
+      "generation": 12,
+      "branch": "ji",
+      "status": "alive",
+      "char": "曦",
+      "fatherId": "gen11_liyuanjiao",
+      "motherName": "萧归鸾",
+      "spouses": [
+        {
+          "name": "杨宵儿",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen13_lichenghuai"
+        }
+      ],
+      "title": [
+        "天阁霞",
+        "究天阁主"
+      ],
+      "notes": "城府极深政治型角色，从氵部",
+      "isCore": true
+    },
+    "gen12_lixicheng": {
+      "id": "gen12_lixicheng",
+      "name": "李曦峸",
+      "gender": "male",
+      "generation": 12,
+      "branch": "zhong",
+      "status": "alive",
+      "char": "曦",
+      "fatherId": "gen11_liyuanyun",
+      "spouses": [
+        {
+          "name": "田氏",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen13_lichengliao"
+        }
+      ],
+      "title": [
+        "家主十七年"
+      ],
+      "notes": "木讷沉稳勤俭刻苦，从山部"
+    },
+    "gen12_lixijun": {
+      "id": "gen12_lixijun",
+      "name": "李曦峻",
+      "gender": "male",
+      "generation": 12,
+      "branch": "zhong",
+      "status": "deceased",
+      "char": "曦",
+      "fatherId": "gen11_liyuanyun",
+      "cultivation": {
+        "realm": "筑基",
+        "fairyBase": "明霜松岭"
+      },
+      "title": [
+        "执掌青杜"
+      ],
+      "ending": "冷静内敛为护持家族英年早逝",
+      "notes": "肉身湮灭后屠龙蹇以牡金白火为代价请濮羽真人重塑法躯，从山部"
+    },
+    "gen12_liyuexiang": {
+      "id": "gen12_liyuexiang",
+      "name": "李月湘",
+      "gender": "female",
+      "generation": 12,
+      "branch": "ji",
+      "status": "deceased",
+      "char": "月",
+      "fatherId": "gen11_liyuanjiao",
+      "motherName": "萧归鸾",
+      "cultivation": {
+        "realm": "练气"
+      },
+      "title": [
+        "唯一女性烈士"
+      ],
+      "ending": "力战至粉身碎骨",
+      "notes": "终身未婚无子女，干练果敢"
+    },
+    "gen12_lixixuan_fan": {
+      "id": "gen12_lixixuan_fan",
+      "name": "李曦晅",
+      "gender": "male",
+      "generation": 12,
+      "branch": "bo",
+      "status": "alive",
+      "char": "曦",
+      "fatherId": "gen11_liyuanwan",
+      "childIds": [
+        {
+          "id": "gen13_lichengzai"
+        },
+        {
+          "id": "gen13_lichengwu"
+        },
+        {
+          "id": "gen13_liminggong"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "东邸族老"
+      ],
+      "notes": "凡人排行十一，伯脉东邸支脉"
+    },
+    "gen12_lixie": {
+      "id": "gen12_lixie",
+      "name": "李曦遏",
+      "gender": "male",
+      "generation": 12,
+      "branch": "zhong",
+      "status": "alive",
+      "char": "曦",
+      "childIds": [
+        {
+          "id": "gen13_lichengwai"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "族老",
+        "渊笃西邸"
+      ],
+      "notes": "爱惜羽毛偏袒血脉，为李承㞧之父辈"
+    },
+    "gen13_lichengliao": {
+      "id": "gen13_lichengliao",
+      "name": "李承辽",
+      "gender": "male",
+      "generation": 13,
+      "branch": "zhong",
+      "status": "deceased",
+      "char": "承",
+      "fatherId": "gen12_lixicheng",
+      "motherName": "田氏",
+      "spouses": [
+        {
+          "name": "胡氏",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen14_lizhouwei"
+        }
+      ],
+      "cultivation": {
+        "realm": "练气",
+        "subLevel": "巅峰"
+      },
+      "title": [
+        "前任家主"
+      ],
+      "ending": "服遂元丹被暗中动手脚突破失败当场身死"
+    },
+    "gen13_lichenghuai": {
+      "id": "gen13_lichenghuai",
+      "name": "李承淮",
+      "gender": "male",
+      "generation": 13,
+      "branch": "ji",
+      "status": "alive",
+      "char": "承",
+      "fatherId": "gen12_lixizhi",
+      "motherName": "杨宵儿",
+      "childIds": [
+        {
+          "id": "gen14_lizhouluo"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "中期",
+        "fairyBase": "勿查我"
+      },
+      "title": [
+        "手腕清白严苛"
+      ],
+      "notes": "借东海水降雷升突破筑基"
+    },
+    "gen13_lichengwai": {
+      "id": "gen13_lichengwai",
+      "name": "李承㞧",
+      "gender": "male",
+      "generation": 13,
+      "branch": "zhong",
+      "status": "deceased",
+      "char": "承",
+      "fatherId": "gen12_lixie",
+      "childIds": [
+        {
+          "id": "gen14_lixingsai"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "中期",
+        "fairyBase": "玄雷泊",
+        "artifact": "六雷玄罚令"
+      },
+      "title": [
+        "雷修"
+      ],
+      "ending": "江北血战中力竭战死",
+      "notes": "性格古板刚烈护短，未正式婚配"
+    },
+    "gen13_lichengpan": {
+      "id": "gen13_lichengpan",
+      "name": "李承盘",
+      "gender": "male",
+      "generation": 13,
+      "branch": "bo",
+      "status": "deceased",
+      "char": "承",
+      "cultivation": {
+        "realm": "练气"
+      },
+      "title": [
+        "忠厚良将"
+      ],
+      "ending": "随承㞧血战江北被释修一棒击中壮烈殉族",
+      "notes": "自小被李承㞧抚养"
+    },
+    "gen13_lichengzhi": {
+      "id": "gen13_lichengzhi",
+      "name": "李承晊",
+      "gender": "male",
+      "generation": 13,
+      "branch": "bo",
+      "status": "deceased",
+      "char": "承",
+      "fatherId": "gen12_liximing",
+      "childIds": [
+        {
+          "id": "gen14_lizhouming"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "ending": "晚年老死病榻",
+      "notes": "紫府真人长子却无灵窍，下放凡人教书匠"
+    },
+    "gen13_lichengzai": {
+      "id": "gen13_lichengzai",
+      "name": "李承宰",
+      "gender": "male",
+      "generation": 13,
+      "branch": "bo",
+      "status": "alive",
+      "char": "承",
+      "fatherId": "gen12_lixixuan_fan",
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "东邸渊完支"
+      ],
+      "notes": "目光短浅爱慕虚荣，导致东邸支脉四分五裂"
+    },
+    "gen13_lichengwu": {
+      "id": "gen13_lichengwu",
+      "name": "李承暏",
+      "gender": "male",
+      "generation": 13,
+      "branch": "bo",
+      "status": "alive",
+      "char": "承",
+      "fatherId": "gen12_lixixuan_fan",
+      "childIds": [
+        {
+          "id": "gen14_lizhouhuan"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "东邸渊完支"
+      ],
+      "notes": "李明宫二哥"
+    },
+    "gen13_lichenghui": {
+      "id": "gen13_lichenghui",
+      "name": "李承晦",
+      "gender": "male",
+      "generation": 13,
+      "branch": "bo",
+      "status": "alive",
+      "char": "承",
+      "fatherId": "gen12_liximing",
+      "title": [
+        "前世线虚影"
+      ],
+      "notes": "此人并未在当前时间线诞生，存在于远变真人刘长迭的前世记忆中",
+      "specialTag": "前世线"
+    },
+    "gen13_liminggong": {
+      "id": "gen13_liminggong",
+      "name": "李明宫",
+      "gender": "female",
+      "generation": 13,
+      "branch": "bo",
+      "status": "alive",
+      "char": "明",
+      "fatherId": "gen12_lixixuan_fan",
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "后期",
+        "fairyBase": "雉离行"
+      },
+      "title": [
+        "姑奶奶",
+        "承明辈顶梁柱"
+      ],
+      "notes": "终生未婚嫁无子嗣，燕山关只逃回李明宫，深受全族敬爱",
+      "isCore": true
+    },
+    "gen14_lizhouwei": {
+      "id": "gen14_lizhouwei",
+      "name": "李周巍",
+      "gender": "male",
+      "generation": 14,
+      "branch": "bo",
+      "status": "alive",
+      "char": "周",
+      "fatherId": "gen13_lichengliao",
+      "motherName": "胡氏",
+      "spouses": [
+        {
+          "name": "许佩玉",
+          "role": "concubine",
+          "note": "妾室"
+        },
+        {
+          "name": "安氏",
+          "role": "concubine",
+          "note": "妾室"
+        },
+        {
+          "name": "田氏",
+          "role": "concubine",
+          "note": "妾室"
+        },
+        {
+          "name": "陈氏",
+          "role": "concubine",
+          "note": "妾室"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen15_lijiangao"
+        },
+        {
+          "id": "gen15_lijiangqian"
+        },
+        {
+          "id": "gen15_lijianglong"
+        },
+        {
+          "id": "gen15_lijiangxia"
+        },
+        {
+          "id": "gen15_lijiangliang"
+        },
+        {
+          "id": "gen15_lijiangnian"
+        }
+      ],
+      "cultivation": {
+        "realm": "紫府",
+        "subLevel": "后期",
+        "fairyBase": "煌元关",
+        "divineAbility": "谒天门",
+        "artifact": "长戟大昇、华阳王钺"
+      },
+      "title": [
+        "魏王",
+        "白麒麟",
+        "明煌"
+      ],
+      "notes": "天生金眸降生时伴白麟异象，平定江淮受封大宋魏王，修五品明华煌元经，无正妻",
+      "isCore": true
+    },
+    "gen14_lizhouming": {
+      "id": "gen14_lizhouming",
+      "name": "李周暝",
+      "gender": "male",
+      "generation": 14,
+      "branch": "bo",
+      "status": "alive",
+      "char": "周",
+      "fatherId": "gen13_lichengzhi",
+      "spouses": [
+        {
+          "name": "夏绶鱼",
+          "role": "wife"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "前期"
+      },
+      "title": [
+        "执掌奉炉司"
+      ],
+      "notes": "生性风流纨绔但极孝顺，敢当庭怒斥虚伪长辈"
+    },
+    "gen14_lizhouluo": {
+      "id": "gen14_lizhouluo",
+      "name": "李周洛",
+      "gender": "male",
+      "generation": 14,
+      "branch": "ji",
+      "status": "alive",
+      "char": "周",
+      "fatherId": "gen13_lichenghuai",
+      "spouses": [
+        {
+          "name": "庞云轻",
+          "role": "wife"
+        }
+      ],
+      "childIds": [
+        {
+          "id": "gen15_lijiangchun"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "前期"
+      },
+      "title": [
+        "安阳侯"
+      ],
+      "notes": "练气修为接任家主苦撑族务，受封安阳侯",
+      "isCore": true
+    },
+    "gen14_lizhouda": {
+      "id": "gen14_lizhouda",
+      "name": "李周达",
+      "gender": "male",
+      "generation": 14,
+      "branch": "zhong",
+      "status": "alive",
+      "char": "周",
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "中期",
+        "fairyBase": "玄雷泊",
+        "artifact": "六雷玄罚令"
+      },
+      "title": [
+        "渊笃西邸"
+      ],
+      "notes": "李承㞧亲侄子，性格暴烈直率，继承雷法道统"
+    },
+    "gen14_lizhoufang": {
+      "id": "gen14_lizhoufang",
+      "name": "李周昉",
+      "gender": "male",
+      "generation": 14,
+      "branch": "zhong",
+      "status": "alive",
+      "char": "周",
+      "childIds": [
+        {
+          "id": "gen15_lijiangzong"
+        },
+        {
+          "id": "gen15_liquyi"
+        }
+      ],
+      "cultivation": {
+        "realm": "练气"
+      },
+      "title": [
+        "周行大兄"
+      ],
+      "notes": "性格老实木讷"
+    },
+    "gen14_lizhouyang": {
+      "id": "gen14_lizhouyang",
+      "name": "李周旸",
+      "gender": "male",
+      "generation": 14,
+      "branch": "zhong",
+      "status": "alive",
+      "char": "周",
+      "cultivation": {
+        "realm": "练气",
+        "subLevel": "后期"
+      },
+      "notes": "与李周昉一母同胞亲兄弟"
+    },
+    "gen14_lizhouhuan": {
+      "id": "gen14_lizhouhuan",
+      "name": "李周宦",
+      "gender": "male",
+      "generation": 14,
+      "branch": "bo",
+      "status": "alive",
+      "char": "周",
+      "fatherId": "gen13_lichengwu",
+      "childIds": [
+        {
+          "id": "gen15_lijiangwu"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "东邸渊完支"
+      ],
+      "notes": "天素子李遂宁的大父"
+    },
+    "gen14_lizhouken": {
+      "id": "gen14_lizhouken",
+      "name": "李周垦",
+      "gender": "male",
+      "generation": 14,
+      "branch": "zhong",
+      "status": "deceased",
+      "char": "周",
+      "cultivation": {
+        "realm": "练气",
+        "subLevel": "初期"
+      },
+      "ending": "在荒野与魔修斗法中战死"
+    },
+    "gen14_lizhoutui": {
+      "id": "gen14_lizhoutui",
+      "name": "李周退",
+      "gender": "male",
+      "generation": 14,
+      "branch": "zhong",
+      "status": "alive",
+      "char": "周",
+      "cultivation": {
+        "realm": "练气",
+        "subLevel": "初期"
+      },
+      "notes": "被周达夺去道统继承权"
+    },
+    "gen14_lizhouxun": {
+      "id": "gen14_lizhouxun",
+      "name": "李周逊",
+      "gender": "male",
+      "generation": 14,
+      "branch": "zhong",
+      "status": "alive",
+      "char": "周",
+      "cultivation": {
+        "realm": "练气",
+        "subLevel": "初期"
+      },
+      "notes": "极有自知之明主动放弃争夺"
+    },
+    "gen14_lixinghan": {
+      "id": "gen14_lixinghan",
+      "name": "李行寒",
+      "gender": "female",
+      "generation": 14,
+      "branch": "bo",
+      "status": "alive",
+      "char": "行",
+      "cultivation": {
+        "realm": "筑基",
+        "fairyBase": "道合真",
+        "artifact": "法剑寒廪"
+      },
+      "title": [
+        "前线剑修"
+      ],
+      "notes": "从小习剑见血杀人极为利索，与庄平野有情愫"
+    },
+    "gen14_lixingsai": {
+      "id": "gen14_lixingsai",
+      "name": "李行赛",
+      "gender": "female",
+      "generation": 14,
+      "branch": "zhong",
+      "status": "deceased",
+      "char": "行",
+      "fatherId": "gen13_lichengwai",
+      "cultivation": {
+        "realm": "胎息",
+        "subLevel": "巅峰"
+      },
+      "ending": "在荒野与魔修斗法中陨落",
+      "notes": "李承㞧独女"
+    },
+    "gen15_lijiangao": {
+      "id": "gen15_lijiangao",
+      "name": "李绛遨",
+      "gender": "male",
+      "generation": 15,
+      "branch": "bo",
+      "status": "alive",
+      "char": "绛",
+      "fatherId": "gen14_lizhouwei",
+      "motherName": "许佩玉",
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "秘密囚禁"
+      ],
+      "notes": "受明阳命数影响化为妖邪，许佩玉当场惨死，李家至暗秘密",
+      "specialTag": "秘密囚禁"
+    },
+    "gen15_lijiangqian": {
+      "id": "gen15_lijiangqian",
+      "name": "李绛迁",
+      "gender": "male",
+      "generation": 15,
+      "branch": "bo",
+      "status": "alive",
+      "char": "绛",
+      "fatherId": "gen14_lizhouwei",
+      "motherName": "安氏",
+      "cultivation": {
+        "realm": "紫府",
+        "subLevel": "前期",
+        "fairyBase": "大离书"
+      },
+      "title": [
+        "昶离真人",
+        "公开长子"
+      ],
+      "daoName": "昶离",
+      "notes": "天生金眸天资卓绝，修六品天离日昃经，李氏双紫府之一",
+      "isCore": true
+    },
+    "gen15_lijianglong": {
+      "id": "gen15_lijianglong",
+      "name": "李绛垄",
+      "gender": "male",
+      "generation": 15,
+      "branch": "bo",
+      "status": "alive",
+      "char": "绛",
+      "fatherId": "gen14_lizhouwei",
+      "motherName": "陈氏",
+      "childIds": [
+        {
+          "id": "gen16_lisuihuan"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "中期",
+        "fairyBase": "谒天门"
+      },
+      "title": [
+        "弘润通长"
+      ],
+      "notes": "容貌端正宽厚，曾代为镇守浮南地界"
+    },
+    "gen15_lijiangxia": {
+      "id": "gen15_lijiangxia",
+      "name": "李绛夏",
+      "gender": "male",
+      "generation": 15,
+      "branch": "bo",
+      "status": "alive",
+      "char": "绛",
+      "fatherId": "gen14_lizhouwei",
+      "motherName": "安氏",
+      "childIds": [
+        {
+          "id": "gen16_lisuichu"
+        },
+        {
+          "id": "gen16_lizhier"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "巅峰",
+        "fairyBase": "谒天门"
+      },
+      "title": [
+        "征南将军"
+      ],
+      "notes": "身材高大长眉金目，深得宋帝喜爱"
+    },
+    "gen15_lijiangliang": {
+      "id": "gen15_lijiangliang",
+      "name": "李绛梁",
+      "gender": "male",
+      "generation": 15,
+      "branch": "bo",
+      "status": "alive",
+      "char": "绛",
+      "fatherId": "gen14_lizhouwei",
+      "spouses": [
+        {
+          "name": "杨阗幽",
+          "role": "wife"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "巅峰",
+        "fairyBase": "大离书",
+        "divineAbility": "天武神通"
+      },
+      "title": [
+        "黎州开国公"
+      ],
+      "notes": "代表李家入朝联姻，与杨阗幽一生一世一双人"
+    },
+    "gen15_lijiangnian": {
+      "id": "gen15_lijiangnian",
+      "name": "李绛年",
+      "gender": "male",
+      "generation": 15,
+      "branch": "bo",
+      "status": "alive",
+      "char": "绛",
+      "fatherId": "gen14_lizhouwei",
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "前期",
+        "fairyBase": "玉庭将"
+      },
+      "notes": "容貌丑陋性格畏缩，被远送海外群夷岛屿"
+    },
+    "gen15_lijiangchun": {
+      "id": "gen15_lijiangchun",
+      "name": "李绛淳",
+      "gender": "male",
+      "generation": 15,
+      "branch": "ji",
+      "status": "alive",
+      "char": "绛",
+      "fatherId": "gen14_lizhouluo",
+      "motherName": "庞云轻",
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "巅峰",
+        "fairyBase": "香俱沉",
+        "artifact": "青尺剑、太阴仙剑薜荔",
+        "swordIntent": "青乡",
+        "swordElement": "弦月"
+      },
+      "title": [
+        "剑仙"
+      ],
+      "notes": "清朗出尘纯粹钟情于剑，十年杀出滁仪天跻身紫府真人，常年一身白衣",
+      "isCore": true
+    },
+    "gen15_lijiangwu": {
+      "id": "gen15_lijiangwu",
+      "name": "李绛晤",
+      "gender": "male",
+      "generation": 15,
+      "branch": "bo",
+      "status": "deceased",
+      "char": "绛",
+      "fatherId": "gen14_lizhouhuan",
+      "childIds": [
+        {
+          "id": "gen16_lisuikuan"
+        },
+        {
+          "id": "gen16_lisuining"
+        }
+      ],
+      "cultivation": {
+        "realm": "练气"
+      },
+      "title": [
+        "东邸渊完支"
+      ],
+      "ending": "在荒野动乱中早逝"
+    },
+    "gen15_lijiangzong": {
+      "id": "gen15_lijiangzong",
+      "name": "李绛宗",
+      "gender": "male",
+      "generation": 15,
+      "branch": "bo",
+      "status": "alive",
+      "char": "绛",
+      "fatherId": "gen14_lizhoufang",
+      "childIds": [
+        {
+          "id": "gen16_lisuiqing"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "前期",
+        "fairyBase": "雉离行"
+      },
+      "title": [
+        "宽厚恭谨"
+      ],
+      "notes": "伯脉最出色男丁，代行家主之权"
+    },
+    "gen15_liquewan": {
+      "id": "gen15_liquewan",
+      "name": "李阙宛",
+      "gender": "female",
+      "generation": 15,
+      "branch": "bo",
+      "status": "alive",
+      "char": "阙",
+      "cultivation": {
+        "realm": "紫府",
+        "subLevel": "前期",
+        "fairyBase": "候神殊"
+      },
+      "title": [
+        "素韫真人"
+      ],
+      "daoName": "素韫",
+      "aliases": [
+        "李殊宛"
+      ],
+      "notes": "六岁被李清虹接入大宗，全丹一道，李氏核心紫府之一",
+      "isCore": true
+    },
+    "gen15_liquyi": {
+      "id": "gen15_liquyi",
+      "name": "李阙宜",
+      "gender": "female",
+      "generation": 15,
+      "branch": "bo",
+      "status": "alive",
+      "char": "阙",
+      "fatherId": "gen14_lizhoufang",
+      "spouses": [
+        {
+          "name": "司勋会",
+          "role": "wife"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "前期"
+      },
+      "notes": "修玉真之道，在海外群礁安稳修行"
+    },
+    "gen15_liquexi": {
+      "id": "gen15_liquexi",
+      "name": "李阙惜",
+      "gender": "female",
+      "generation": 15,
+      "branch": "bo",
+      "status": "alive",
+      "char": "阙",
+      "cultivation": {
+        "realm": "筑基"
+      },
+      "title": [
+        "紫烟门高修"
+      ],
+      "notes": "偏远凡人家出身，性格清高自矜"
+    },
+    "gen16_lisuining": {
+      "id": "gen16_lisuining",
+      "name": "李遂宁",
+      "gender": "male",
+      "generation": 16,
+      "branch": "bo",
+      "status": "alive",
+      "char": "遂",
+      "fatherId": "gen15_lijiangwu",
+      "cultivation": {
+        "realm": "紫府",
+        "subLevel": "初期",
+        "fairyBase": "神布序"
+      },
+      "title": [
+        "天素子",
+        "阵道奇才"
+      ],
+      "notes": "三世轮回，身合秘境玄韬化为鬼神，寿命八百年以上",
+      "isCore": true,
+      "specialTag": "三世轮回"
+    },
+    "gen16_lisuikuan": {
+      "id": "gen16_lisuikuan",
+      "name": "李遂宽",
+      "gender": "male",
+      "generation": 16,
+      "branch": "bo",
+      "status": "alive",
+      "char": "遂",
+      "fatherId": "gen15_lijiangwu",
+      "cultivation": {
+        "realm": "练气"
+      },
+      "notes": "与李遂宁同族亲兄弟，性格早熟聪明心志坚定"
+    },
+    "gen16_lisuihuan": {
+      "id": "gen16_lisuihuan",
+      "name": "李遂还",
+      "gender": "male",
+      "generation": 16,
+      "branch": "bo",
+      "status": "alive",
+      "char": "遂",
+      "fatherId": "gen15_lijianglong",
+      "spouses": [
+        {
+          "name": "丁予菁",
+          "role": "wife"
+        }
+      ],
+      "cultivation": {
+        "realm": "筑基",
+        "subLevel": "巅峰"
+      },
+      "title": [
+        "完美继承人"
+      ],
+      "notes": "魏王嫡长孙，修五品重光火明经"
+    },
+    "gen16_lisuichu": {
+      "id": "gen16_lisuichu",
+      "name": "李遂处",
+      "gender": "male",
+      "generation": 16,
+      "branch": "bo",
+      "status": "alive",
+      "char": "遂",
+      "fatherId": "gen15_lijiangxia",
+      "cultivation": {
+        "realm": "练气"
+      },
+      "notes": "生于帝都四闵郡，李雉儿胞兄"
+    },
+    "gen16_lisuiqing": {
+      "id": "gen16_lisuiqing",
+      "name": "李遂晴",
+      "gender": "male",
+      "generation": 16,
+      "branch": "bo",
+      "status": "alive",
+      "char": "遂",
+      "fatherId": "gen15_lijiangzong",
+      "cultivation": {
+        "realm": "练气"
+      },
+      "notes": "贪墨劣族，被罚雷鞭三百并软禁青杜山十年"
+    },
+    "gen16_liyuyao": {
+      "id": "gen16_liyuyao",
+      "name": "李语遥",
+      "gender": "female",
+      "generation": 16,
+      "branch": "zhong",
+      "status": "alive",
+      "char": "语",
+      "title": [
+        "盈儿"
+      ],
+      "aliases": [
+        "盈儿"
+      ],
+      "notes": "仲脉承㞧支，大父李周达"
+    },
+    "gen16_liyujia": {
+      "id": "gen16_liyujia",
+      "name": "李语迦",
+      "gender": "female",
+      "generation": 16,
+      "branch": "zhong",
+      "status": "alive",
+      "char": "语",
+      "title": [
+        "裘儿"
+      ],
+      "aliases": [
+        "裘儿"
+      ],
+      "notes": "仲脉承㞧支，大父李周达"
+    },
+    "gen16_lizhier": {
+      "id": "gen16_lizhier",
+      "name": "李雉儿",
+      "gender": "female",
+      "generation": 16,
+      "branch": "bo",
+      "status": "alive",
+      "char": "语",
+      "fatherId": "gen15_lijiangxia",
+      "cultivation": {
+        "realm": "练气"
+      },
+      "title": [
+        "李语岁"
+      ],
+      "aliases": [
+        "李语岁"
+      ],
+      "notes": "本名李语岁，出生于江淮除夕，修望商锋，与大鸺葵观林裁姻成婚"
+    },
+    "gen17_liqinggong": {
+      "id": "gen17_liqinggong",
+      "name": "李青功",
+      "gender": "male",
+      "generation": 17,
+      "branch": "shu",
+      "status": "alive",
+      "char": "青",
+      "cultivation": {
+        "realm": "练气"
+      },
+      "title": [
+        "叔脉（过继）"
+      ],
+      "notes": "过继给李渊钦为子承继叔脉香火，修赤殿玄虎经",
+      "isAdoptedInto": "shu"
+    },
+    "gen17_liqingduo": {
+      "id": "gen17_liqingduo",
+      "name": "李青铎",
+      "gender": "male",
+      "generation": 17,
+      "branch": "shu",
+      "status": "alive",
+      "char": "青",
+      "title": [
+        "叔脉（过继）"
+      ],
+      "notes": "与李青功一同过继给李渊钦为子，被带往南疆倚山城抚养",
+      "isAdoptedInto": "shu"
+    }
+  }
+}

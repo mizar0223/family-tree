@@ -1,0 +1,156 @@
+/* ============================================================
+ * 工具栏样式
+ * ============================================================ */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 12px 24px;
+  background: linear-gradient(180deg, rgba(252, 248, 240, 1), rgba(252, 248, 240, 0.85));
+  border-bottom: 1px solid rgba(192, 181, 160, 0.3);
+  flex-wrap: wrap;
+}
+
+/* 左侧：脉系 Tab */
+.toolbar-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.toolbar-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-right: 6px;
+  font-weight: 500;
+}
+.tab-btn {
+  padding: 5px 14px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all var(--duration-fast) ease;
+  white-space: nowrap;
+}
+.tab-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.tab-btn.active {
+  background: var(--branch-bo, #4a6fa5);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(74, 111, 165, 0.2);
+}
+
+/* 右侧：筛选 + 搜索 + 统计 */
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 下拉选择器 */
+.filter-select {
+  padding: 6px 28px 6px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='8' height='5' viewBox='0 0 8 5' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L4 4L7 1' stroke='%235a5045' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  transition: border-color var(--duration-fast) ease;
+}
+.filter-select:focus {
+  outline: none;
+  border-color: var(--branch-bo);
+}
+
+/* 搜索框 */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 180px;
+}
+.search-box.focused .search-input {
+  width: 220px;
+}
+.search-icon {
+  position: absolute;
+  left: 10px;
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  pointer-events: none;
+  opacity: 0.6;
+}
+.search-input {
+  width: 180px;
+  padding: 6px 32px 6px 30px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-family: var(--font-body);
+  transition: all var(--duration-normal) ease;
+}
+.search-input::placeholder { color: var(--text-muted); }
+.search-input:focus {
+  outline: none;
+  width: 220px;
+  border-color: var(--branch-bo);
+  box-shadow: 0 0 0 2px rgba(74, 111, 165, 0.08);
+}
+.search-clear {
+  position: absolute;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  border-radius: 50%;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-fast) ease;
+}
+.search-clear:hover {
+  background: var(--text-muted);
+  color: #fff;
+}
+
+/* 统计徽章 */
+.stat-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 5px 12px;
+  background: linear-gradient(135deg, rgba(184, 146, 58, 0.06), rgba(184, 146, 58, 0.12));
+  border: 1px solid rgba(184, 146, 58, 0.18);
+  border-radius: 14px;
+  font-family: var(--font-body);
+}
+.stat-num {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-gold);
+}
+.stat-badge span:last-child {
+  font-size: 12px;
+  color: var(--text-muted);
+}

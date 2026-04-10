@@ -1,0 +1,140 @@
+/* ============================================================
+ * 望月李氏家谱 · 主题设计系统（仙侠古风混搭）
+ * ============================================================ */
+
+/* ---------- CSS 自定义属性 ---------- */
+:root {
+  /* 背景层 */
+  --bg-primary: #f8f3ea;
+  --bg-secondary: #efe8db;
+  --bg-card: #fffefa;
+  --bg-panel: rgba(252, 248, 240, 0.97);
+  --bg-hover: rgba(74, 111, 165, 0.06);
+
+  /* 墨色系文字 */
+  --text-primary: #2a2520;
+  --text-secondary: #5a5045;
+  --text-muted: #8a8075;
+  --text-inverse: #f8f3ea;
+
+  /* 性别配色 */
+  --color-male: #3a5a7a;
+  --color-male-bg: #eef3f9;
+  --color-male-border: #4a7095;
+  --color-female: #a04a4a;
+  --color-female-bg: #f9efef;
+  --color-female-border: #b55a5a;
+
+  /* 脉系强调色 */
+  --branch-bo: #4a6fa5;
+  --branch-zhong: #5a7a6a;
+  --branch-shu: #8b3a3a;
+  --branch-ji: #3a4a6a;
+
+  /* 特殊状态 */
+  --color-purple: #6a4a9a;      /* 紫府修士 */
+  --color-gold: #b8923a;        /* 核心人物/金边 */
+  --color-gold-glow: #d4a84b;   /* 金色发光 */
+  --color-deceased: transparent; /* 已故 */
+  --color-line: #c0b5a0;        /* 连线 */
+  --color-accent: #6a4a2a;       /* 强调色 */
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 3px rgba(42, 37, 32, 0.08);
+  --shadow-md: 0 4px 12px rgba(42, 37, 32, 0.10);
+  --shadow-lg: 0 8px 30px rgba(42, 37, 32, 0.14);
+  --shadow-gold: 0 0 20px rgba(184, 146, 58, 0.35);
+  --shadow-purple: 0 0 20px rgba(106, 74, 154, 0.30);
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* 间距 token */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-xxl: 64px;
+
+  /* 字体 */
+  --font-display: 'Ma Shan Zheng', 'STKaiti', 'KaiTi', serif;
+  --font-body: 'Noto Serif SC', 'Source Han Serif CN', 'SimSun', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* 尺寸 */
+  --card-width: 120px;
+  --card-height: 52px;
+  --tree-gap-x: 28px;
+  --tree-gap-y: 72px;
+  --panel-width: 400px;
+
+  /* 动画 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+}
+
+/* ---------- 全局重置 & 基础 ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* 宣纸纹理背景 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(184, 146, 58, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 70%, rgba(106, 74, 154, 0.02) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 滚动条美化 ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ---------- 字体引入 ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap');

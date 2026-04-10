@@ -1,0 +1,92 @@
+// ============================================================
+// 望月李氏家谱 · 人物节点卡片（v2 — 血脉高亮）
+// ============================================================
+
+import { memo } from 'react';
+import type { Person } from '../data/types';
+import { Realm, BRANCH_COLORS } from '../data/types';
+
+interface PersonCardProps {
+  person: Person;
+  isSelected: boolean;
+  isDimmed: boolean;
+  isBloodlineHighlight?: boolean;
+  isBloodlineFaded?: boolean;
+  isHovered?: boolean;
+  onClick: (id: string) => void;
+}
+
+const RealmBadge = ({ realm }: { realm: Realm }) => {
+  const colorMap: Record<Realm, string> = {
+    [Realm.MORTAL]: '#8a8075',
+    [Realm.TAI_XI]: '#6a9a4a',
+    [Realm.LIAN_QI]: '#4a7aba',
+    [Realm.ZHU_JI]: '#9a6a3a',
+    [Realm.ZI_FU]: '#8a4a9a',
+  };
+  return (
+    <span className="realm-badge" style={{ backgroundColor: colorMap[realm] }}>
+      {realm}
+    </span>
+  );
+};
+
+export const PersonCard = memo(function PersonCard({
+  person,
+  isSelected,
+  isDimmed,
+  isBloodlineHighlight = false,
+  isBloodlineFaded = false,
+  isHovered = false,
+  onClick,
+}: PersonCardProps) {
+  const isFemale = person.gender === 'female';
+  const isDeceased = person.status === 'deceased';
+  const isPurple = person.cultivation?.realm === Realm.ZI_FU;
+  const isGold = person.isCore && !isPurple;
+
+  const branchColor = BRANCH_COLORS[person.branch] || '#888';
+
+  const classNames = [
+    'person-card',
+    isFemale ? 'female' : 'male',
+    isSelected && 'selected',
+    isDimmed && 'dimmed',
+    isDeceased && 'deceased',
+    isPurple && 'purple',
+    isGold && 'gold',
+    isBloodlineHighlight && 'bloodline-hl',
+    isBloodlineFaded && 'bloodline-faded',
+    isHovered && 'hovered-origin',
+  ].filter(Boolean).join(' ');
+
+  return (
+    <div
+      className={classNames}
+      onClick={() => !isDimmed && onClick(person.id)}
+      style={{ ['--branch-color' as string]: branchColor }}
+      title={person.title?.join(' / ') || person.name}
+    >
+      {/* 脉系标识条 */}
+      <div className="card-branch-bar" style={{ backgroundColor: branchColor }} />
+
+      {/* 主内容 */}
+      <div className="card-body">
+        <div className="card-name" title={person.name}>
+          {person.name}
+          {(person.specialTag || (person.aliases && person.aliases.length > 0)) && (
+            <span className="card-tag">{person.specialTag || person.aliases![0]}</span>
+          )}
+        </div>
+
+        {/* 底部信息行 */}
+        <div className="card-meta">
+          {person.cultivation && person.cultivation.realm !== Realm.MORTAL && (
+            <RealmBadge realm={person.cultivation.realm} />
+          )}
+          {person.daoName && <span className="card-daoname">{person.daoName}</span>}
+        </div>
+      </div>
+    </div>
+  );
+});
