@@ -33,33 +33,8 @@ export default function App() {
   // ---------- 布局计算（含虚拟节点注入） ----------
   const layout = useMemo(() => computeLayout(genealogyData), []);
 
-  // 扩展的 persons 表（包含虚拟节点），从 layout.nodes 获取所有节点 ID
-  // 布局引擎内部生成了虚拟节点，我们需要从 nodes 推导出完整 person 数据
-  // 真实人物用 genealogyData.persons，虚拟节点从 layout.nodes 的 isPhantom 标记识别
-  const allPersons = useMemo(() => {
-    const base = genealogyData.persons as Record<string, Person>;
-    const extended: Record<string, Person> = { ...base };
-
-    // 从 layout.nodes 中找出虚拟节点，生成临时 Person 对象
-    for (const [id, pos] of layout.nodes.entries()) {
-      if (pos.isPhantom && !extended[id]) {
-        // 虚拟节点的名字从 ID 推导
-        const parts = id.match(/phantom_(\w+)_gen(\d+)/);
-        const branch = parts?.[1] || 'bo';
-        const gen = parseInt(parts?.[2] || '0');
-        extended[id] = {
-          id,
-          name: `李某（${gen}世）`,
-          gender: 'male',
-          generation: gen,
-          branch: branch as Person['branch'],
-          status: 'unknown',
-          specialTag: '身份未详',
-        } as Person;
-      }
-    }
-    return extended;
-  }, [layout]);
+  // 布局引擎已注入虚拟父节点和赘婿处理，直接使用完整人物表
+  const allPersons = layout.allPersons;
 
   // ---------- 筛选逻辑 ----------
   const visibleIds = useMemo(() => {
@@ -203,6 +178,7 @@ export default function App() {
       >
         {/* SVG 连线层 */}
         <ConnectionLines
+          connections={layout.connections}
           connectionGroups={layout.connectionGroups}
           spouseLinks={layout.spouseLinks}
           visibleIds={visibleIds}
@@ -256,7 +232,7 @@ export default function App() {
       </main>
 
       {/* 详情面板 */}
-      <DetailPanel person={selectedPerson} onClose={handleClose} onNavigate={handleNavigate} />
+      <DetailPanel person={selectedPerson} allPersons={allPersons} onClose={handleClose} onNavigate={handleNavigate} />
     </div>
   );
 }

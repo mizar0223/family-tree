@@ -234,7 +234,13 @@
         "聪慧俊秀是白狐"
       ],
       "ending": "三十余岁被青池宗迟家交予大蛟参渌馥活活炼成人丹",
-      "isCore": true
+      "isCore": true,
+      "childIds": [
+        {
+          "id": "gen11_liyuanjiao",
+          "isAdopted": true
+        }
+      ]
     },
     "gen10_lixuanxuan": {
       "id": "gen10_lixuanxuan",
@@ -496,7 +502,8 @@
       "ending": "持青尺剑入蜃镜天斩杀郁慕仙，法身化为青雨而亡",
       "notes": "伯脉庶出过继季脉继嗣，妻萧归鸾殉情兵解",
       "isCore": true,
-      "isAdoptedInto": "ji"
+      "isAdoptedInto": "ji",
+      "adoptedFatherId": "gen09_lichijing"
     },
     "gen11_liyuanwan": {
       "id": "gen11_liyuanwan",
@@ -1005,7 +1012,7 @@
       "name": "李周巍",
       "gender": "male",
       "generation": 14,
-      "branch": "bo",
+      "branch": "zhong",
       "status": "alive",
       "char": "周",
       "fatherId": "gen13_lichengliao",
@@ -1281,7 +1288,7 @@
       "name": "李绛遨",
       "gender": "male",
       "generation": 15,
-      "branch": "bo",
+      "branch": "zhong",
       "status": "alive",
       "char": "绛",
       "fatherId": "gen14_lizhouwei",
@@ -1300,7 +1307,7 @@
       "name": "李绛迁",
       "gender": "male",
       "generation": 15,
-      "branch": "bo",
+      "branch": "zhong",
       "status": "alive",
       "char": "绛",
       "fatherId": "gen14_lizhouwei",
@@ -1323,7 +1330,7 @@
       "name": "李绛垄",
       "gender": "male",
       "generation": 15,
-      "branch": "bo",
+      "branch": "zhong",
       "status": "alive",
       "char": "绛",
       "fatherId": "gen14_lizhouwei",
@@ -1348,7 +1355,7 @@
       "name": "李绛夏",
       "gender": "male",
       "generation": 15,
-      "branch": "bo",
+      "branch": "zhong",
       "status": "alive",
       "char": "绛",
       "fatherId": "gen14_lizhouwei",
@@ -1376,7 +1383,7 @@
       "name": "李绛梁",
       "gender": "male",
       "generation": 15,
-      "branch": "bo",
+      "branch": "zhong",
       "status": "alive",
       "char": "绛",
       "fatherId": "gen14_lizhouwei",
@@ -1402,7 +1409,7 @@
       "name": "李绛年",
       "gender": "male",
       "generation": 15,
-      "branch": "bo",
+      "branch": "zhong",
       "status": "alive",
       "char": "绛",
       "fatherId": "gen14_lizhouwei",
@@ -1587,7 +1594,7 @@
       "name": "李遂还",
       "gender": "male",
       "generation": 16,
-      "branch": "bo",
+      "branch": "zhong",
       "status": "alive",
       "char": "遂",
       "fatherId": "gen15_lijianglong",
@@ -1611,7 +1618,7 @@
       "name": "李遂处",
       "gender": "male",
       "generation": 16,
-      "branch": "bo",
+      "branch": "zhong",
       "status": "alive",
       "char": "遂",
       "fatherId": "gen15_lijiangxia",
@@ -1671,7 +1678,7 @@
       "name": "李雉儿",
       "gender": "female",
       "generation": 16,
-      "branch": "bo",
+      "branch": "zhong",
       "status": "alive",
       "char": "语",
       "fatherId": "gen15_lijiangxia",
@@ -1701,7 +1708,9 @@
         "叔脉（过继）"
       ],
       "notes": "过继给李渊钦为子承继叔脉香火，修赤殿玄虎经",
-      "isAdoptedInto": "shu"
+      "isAdoptedInto": "shu",
+      "fatherId": "gen11_liyuanqin",
+      "adoptedFatherId": "gen11_liyuanqin"
     },
     "gen17_liqingduo": {
       "id": "gen17_liqingduo",
@@ -1715,7 +1724,9 @@
         "叔脉（过继）"
       ],
       "notes": "与李青功一同过继给李渊钦为子，被带往南疆倚山城抚养",
-      "isAdoptedInto": "shu"
+      "isAdoptedInto": "shu",
+      "fatherId": "gen11_liyuanqin",
+      "adoptedFatherId": "gen11_liyuanqin"
     }
   }
 }

@@ -24,6 +24,9 @@ export interface ConnectionLine {
   y1: number;
   x2: number;
   y2: number;
+  isAdopted?: boolean;      // 过继关系
+  isCrossGen?: boolean;     // 跨代过继
+  isBirthParent?: boolean;  // 生父→过继子（灰色虚线）
 }
 
 /** 一个父节点到其所有子节点的连接组（用于画 T 形连线） */
@@ -35,6 +38,8 @@ export interface ConnectionGroup {
   childrenTopY: number;
   childIds: string[];
   midY: number;
+  isAdopted?: boolean;      // 整组是过继
+  isCrossGen?: boolean;     // 跨代过继
 }
 
 /** 配偶连接（水平短线） */
@@ -50,6 +55,7 @@ export interface LayoutResult {
   connections: ConnectionLine[];
   connectionGroups: ConnectionGroup[];
   spouseLinks: SpouseLink[];
+  allPersons: Record<string, Person>;  // 包含虚拟节点的完整人物表
   totalWidth: number;
   totalHeight: number;
   generations: {
@@ -100,11 +106,16 @@ interface SubTree {
 
 /**
  * 预处理：为无父节点人物生成虚拟父节点链，接入主树
- * 规则：
- *   1. 找出所有无 fatherId 且非始祖(gen>最小世代) 且非赘婿(isExternal) 的人物
- *   2. 按「脉系 × 世代」分组
- *   3. 每组生成 1 个虚拟父节点（李{字辈}某）
- *   4. 如果虚拟父节点仍然无法接入主树（该脉该代也没人），递归向上生成直到接上
+ * 
+ * 核心算法（统一递归，无冲突）：
+ *   1. 找脉系始祖（九世四脉各一人，有 fatherId 的）
+ *   2. 找所有孤儿（无 fatherId、非始祖、非赘婿）
+ *   3. 用 getOrCreatePhantom(branch, gen) 递归函数：
+ *      - 该函数返回 branch+gen 这一代的虚拟节点 ID
+ *      - 如果已存在则复用，否则新建
+ *      - 新建时递归调用自身获取上一代虚拟节点作为 fatherId
+ *      - 递归终止：到达九世时挂到脉系始祖下（成为始祖的子节点）
+ *   4. 每个孤儿直接 fatherId = getOrCreatePhantom(branch, orphan.generation - 1)
  */
 function injectPhantomNodes(
   persons: Record<string, Person>,
@@ -112,139 +123,124 @@ function injectPhantomNodes(
 ): Record<string, Person> {
   const result = { ...persons };
 
-  // 找出赘婿 ID 列表（排除处理）
+  // 找赘婿 ID
   const externalIds = new Set(
     Object.keys(result).filter(id => result[id].isExternal)
   );
 
-  // 找需要虚拟父的人物（无 fatherId、非始祖世代、非赘婿）
+  // 找孤儿（无 fatherId、非始祖世代、非赘婿、非过继人物）
+  // 过继人物已有 fatherId 或 adoptedFatherId，不需要虚拟链条
   const orphans: Person[] = [];
   for (const [id, p] of Object.entries(result)) {
-    if (!p.fatherId && p.generation > minGen && !externalIds.has(id)) {
+    if (!p.fatherId && p.generation > minGen && !externalIds.has(id) && !p.adoptedFatherId) {
       orphans.push(p);
     }
   }
 
   if (orphans.length === 0) return result;
 
-  // 按「脉系 × 世代」分组
-  const groups = new Map<string, Person[]>();
-  for (const p of orphans) {
-    const key = `${p.branch}_${p.generation}`;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key)!.push(p);
+  // 找脉系始祖（九世四脉，有 fatherId 的）
+  const branchRoots: Record<string, string> = {};
+  for (const [id, p] of Object.entries(result)) {
+    if (p.generation === 9 && p.fatherId) {
+      branchRoots[p.branch] = id;
+    }
   }
 
-  // 为每组生成虚拟父节点
-  for (const [key, children] of groups.entries()) {
-    const [branch, genStr] = key.split('_');
-    const childGen = parseInt(genStr);
-    const parentGen = childGen - 1;
+  // 辅助：添加 childId 到 parent 的 childIds
+  function addChild(parentId: string, childId: string): void {
+    const parent = result[parentId];
+    if (!parent) return;
+    const existing = parent.childIds || [];
+    if (!existing.some(c => c.id === childId)) {
+      result[parentId] = {
+        ...parent,
+        childIds: [...existing, { id: childId }],
+      };
+    }
+  }
 
-    // 生成虚拟父节点的名字
-    const charInfo = GEN_CHARS[parentGen];
-    const phantomName = charInfo ? `李${charInfo.male}某` : `李某（${parentGen}世）`;
-    const phantomId = `phantom_${branch}_gen${parentGen}_for${childGen}`;
-
-    // 检查此虚拟节点是否已存在
-    if (result[phantomId]) {
-      // 追加子节点
-      for (const child of children) {
-        result[child.id] = { ...child, fatherId: phantomId };
+  // 十世单传：找各脉系在十世的主要男丁（gender=male 优先，避免把李景恬当叔脉单传）
+  const branchTenthGen: Record<string, string> = {};
+  for (const [id, p] of Object.entries(result)) {
+    if (p.generation === 10 && p.fatherId && p.gender === 'male' && !id.startsWith('phantom_')) {
+      const fatherBranch = result[p.fatherId]?.branch;
+      if (fatherBranch && branchRoots[fatherBranch] && !branchTenthGen[fatherBranch]) {
+        branchTenthGen[fatherBranch] = id;  // 优先取第一个男丁
       }
-      continue;
+    }
+  }
+
+  /**
+   * 获取或创建 branch 脉 gen 世的虚拟节点 ID。
+   * 
+   * 策略（修正版）：
+   *   1. gen <= 9  → 返回脉系始祖
+   *   2. gen == 10 → 返回十世真实人物（各脉单传）
+   *   3. 该代已有同脉虚拟节点且已接入 → 直接复用
+   *   4. 否则递归向上创建虚拟节点
+   * 
+   * 关键原则：虚拟节点永远只接入同脉的虚拟链条或十世/九世的真实人物，
+   * 不会"共享"其他真实人物的父亲（因为我们不知道孤儿的真实血缘关系）。
+   */
+  function getOrCreatePhantom(branch: string, gen: number): string | null {
+    // 到达九世 → 返回脉系始祖
+    if (gen <= 9) {
+      return branchRoots[branch] || null;
     }
 
-    // 创建虚拟父节点
-    const phantomPerson: Person = {
+    // 十世 → 各脉单传，直接返回真实的十世人物
+    if (gen === 10) {
+      return branchTenthGen[branch] || branchRoots[branch] || null;
+    }
+
+    // 检查是否已有同脉虚拟节点
+    const phantomId = `phantom_${branch}_gen${gen}`;
+    if (result[phantomId] && result[phantomId].fatherId) {
+      return phantomId;
+    }
+
+    // 递归向上创建/获取上一代虚拟节点
+    const fatherId = getOrCreatePhantom(branch, gen - 1);
+    if (!fatherId) return null;
+
+    // 如果虚拟节点已存在但没接入，补上 fatherId
+    if (result[phantomId]) {
+      result[phantomId] = { ...result[phantomId], fatherId };
+      addChild(fatherId, phantomId);
+      return phantomId;
+    }
+
+    // 创建新虚拟节点
+    const charInfo = GEN_CHARS[gen];
+    const phantomName = charInfo ? `李${charInfo.male}某` : `李某（${gen}世）`;
+
+    result[phantomId] = {
       id: phantomId,
       name: phantomName,
       gender: 'male',
-      generation: parentGen,
+      generation: gen,
       branch: branch as Branch,
       status: 'unknown',
       isCore: false,
       specialTag: '身份未详',
+      fatherId,
+      childIds: [],
     };
 
-    result[phantomId] = phantomPerson;
+    addChild(fatherId, phantomId);
+    return phantomId;
+  }
 
-    // 把子节点的 fatherId 指向此虚拟节点
-    for (const child of children) {
-      result[child.id] = { ...child, fatherId: phantomId };
-    }
+  // 为每个孤儿生成虚拟父节点链
+  for (const orphan of orphans) {
+    const parentGen = orphan.generation - 1;
+    const phantomParentId = getOrCreatePhantom(orphan.branch, parentGen);
+    if (!phantomParentId) continue;
 
-    // 虚拟节点的 childIds
-    result[phantomId] = {
-      ...result[phantomId],
-      childIds: children.map(c => ({ id: c.id })),
-    };
-
-    // 递归：检查这个虚拟节点自己能不能接入主树
-    // 它需要找到同脉上一代(parentGen)中有 fatherId 的节点，或者本身就是根节点(gen==minGen)
-    if (parentGen > minGen) {
-      // 检查同脉同代是否有任何已有节点
-      const sameBranchSameGen = Object.values(result).filter(
-        p => p.branch === branch && p.generation === parentGen && p.id !== phantomId
-      );
-
-      if (sameBranchSameGen.length === 0) {
-        // 没有！需要继续向上造虚拟节点
-        // 递归策略：把当前 phantom 当作"孤儿"再走一遍
-        // 为简化实现，直接循环向上
-        let currentPhantom = result[phantomId];
-        let curGen = parentGen;
-
-        while (curGen > minGen) {
-          const upperGen = curGen - 1;
-          const upperCharInfo = GEN_CHARS[upperGen];
-          const upperName = upperCharInfo ? `李${upperCharInfo.male}某` : `李某（${upperGen}世）`;
-          const upperId = `phantom_${branch}_gen${upperGen}_for${curGen}`;
-
-          if (result[upperId]) {
-            // 上层虚拟节点已存在，挂上去
-            result[currentPhantom.id] = { ...currentPhantom, fatherId: upperId };
-            // 追加 childIds
-            const existing = result[upperId].childIds || [];
-            result[upperId] = {
-              ...result[upperId],
-              childIds: [...existing, { id: currentPhantom.id }],
-            };
-            break;
-          }
-
-          // 检查同脉同代是否有已有节点
-          const existingUpper = Object.values(result).filter(
-            p => p.branch === branch && p.generation === upperGen && !p.id.startsWith('phantom_')
-          );
-
-          if (existingUpper.length > 0) {
-            // 找到真实人物！让虚拟节点无父（它会被算法当成根节点处理）
-            // 实际上不能随便挂到某个真实人物下面（不知道真实血缘）
-            // 所以让它保持无父，但至少它的子链完整了
-            break;
-          }
-
-          // 创建更上层的虚拟节点
-          const upperPhantom: Person = {
-            id: upperId,
-            name: upperName,
-            gender: 'male',
-            generation: upperGen,
-            branch: branch as Branch,
-            status: 'unknown',
-            isCore: false,
-            specialTag: '身份未详',
-            childIds: [{ id: currentPhantom.id }],
-          };
-          result[upperId] = upperPhantom;
-          result[currentPhantom.id] = { ...result[currentPhantom.id], fatherId: upperId };
-
-          currentPhantom = result[upperId];
-          curGen = upperGen;
-        }
-      }
-    }
+    // 孤儿挂到虚拟父节点
+    result[orphan.id] = { ...result[orphan.id], fatherId: phantomParentId };
+    addChild(phantomParentId, orphan.id);
   }
 
   return result;
@@ -291,7 +287,11 @@ export function computeLayout(data: GenealogyData): LayoutResult {
   const externalIds = new Set(spouseMap.keys());
 
   // 3. 构建父→子映射（排除赘婿作为独立节点）
+  //    对于过继人物：使用 adoptedFatherId 作为树形关系（而非生父 fatherId）
   const childrenMap = new Map<string, string[]>();
+  const adoptedChildIds = new Set<string>(); // 过继的子节点 ID
+  const crossGenAdoptions = new Set<string>(); // 跨代过继的子节点 ID
+
   for (const [id, person] of Object.entries(persons)) {
     if (externalIds.has(id)) continue; // 赘婿不参与父子树
     if (person.childIds && person.childIds.length > 0) {
@@ -299,7 +299,49 @@ export function computeLayout(data: GenealogyData): LayoutResult {
         .map(c => c.id)
         .filter(cid => persons[cid] && !externalIds.has(cid));
       if (kids.length > 0) {
+        // 检测每个子节点是否为过继
+        for (const kid of kids) {
+          const childPerson = persons[kid];
+          const isAdopted = person.childIds.find(c => c.id === kid)?.isAdopted;
+          if (isAdopted || childPerson?.adoptedFatherId === id) {
+            adoptedChildIds.add(kid);
+            // 跨代：世代差 > 1
+            if (childPerson && Math.abs(childPerson.generation - person.generation) > 1) {
+              crossGenAdoptions.add(kid);
+            }
+          }
+        }
         childrenMap.set(id, kids);
+      }
+    }
+  }
+
+  // 对于有 adoptedFatherId 但还没被 childrenMap 包含的人物（如李渊蛟在李尺泾下）
+  // 确保 adoptedFatherId 的 childrenMap 包含此人
+  for (const [id, person] of Object.entries(persons)) {
+    if (person.adoptedFatherId && persons[person.adoptedFatherId]) {
+      const afId = person.adoptedFatherId;
+      adoptedChildIds.add(id);
+      if (Math.abs(person.generation - persons[afId].generation) > 1) {
+        crossGenAdoptions.add(id);
+      }
+      // 确保 adoptedFather 的 childrenMap 包含此 id
+      const existing = childrenMap.get(afId) || [];
+      if (!existing.includes(id)) {
+        childrenMap.set(afId, [...existing, id]);
+      }
+      // 如果此人也在生父的 childrenMap 里，且生父≠嗣父，从生父映射中移除
+      // 以免在树形结构中出现两次
+      if (person.fatherId && person.fatherId !== afId) {
+        const bioKids = childrenMap.get(person.fatherId);
+        if (bioKids) {
+          const filtered = bioKids.filter(k => k !== id);
+          if (filtered.length > 0) {
+            childrenMap.set(person.fatherId, filtered);
+          } else {
+            childrenMap.delete(person.fatherId);
+          }
+        }
       }
     }
   }
@@ -457,8 +499,12 @@ export function computeLayout(data: GenealogyData): LayoutResult {
 
     const parentBottomY = parentPos.y + CARD_H / 2;
     const childPositions = validKids.map(kid => nodes.get(kid)!);
-    const childrenTopY = childPositions[0].y - CARD_H / 2;
+    const childrenTopY = Math.min(...childPositions.map(cp => cp.y - CARD_H / 2));
     const midY = (parentBottomY + childrenTopY) / 2;
+
+    // 检测这组连线是否全是过继
+    const allAdopted = validKids.every(k => adoptedChildIds.has(k));
+    const hasCrossGen = validKids.some(k => crossGenAdoptions.has(k));
 
     connectionGroups.push({
       parentId,
@@ -468,10 +514,14 @@ export function computeLayout(data: GenealogyData): LayoutResult {
       childrenTopY,
       childIds: validKids,
       midY,
+      ...(allAdopted ? { isAdopted: true } : {}),
+      ...(hasCrossGen ? { isCrossGen: true } : {}),
     });
 
     for (const kid of validKids) {
       const childPos = nodes.get(kid)!;
+      const isAdopted = adoptedChildIds.has(kid);
+      const isCrossGen = crossGenAdoptions.has(kid);
       connections.push({
         id: `${parentId}_${kid}`,
         parentId,
@@ -479,8 +529,30 @@ export function computeLayout(data: GenealogyData): LayoutResult {
         x1: parentPos.x,
         y1: parentBottomY,
         x2: childPos.x,
-        y2: childrenTopY,
+        y2: childPos.y - CARD_H / 2,
+        ...(isAdopted ? { isAdopted: true } : {}),
+        ...(isCrossGen ? { isCrossGen: true } : {}),
       });
+    }
+  }
+
+  // 9b. 生父→过继子的灰色虚线（用于显示双重关系）
+  for (const [id, person] of Object.entries(persons)) {
+    if (person.adoptedFatherId && person.fatherId && person.fatherId !== person.adoptedFatherId) {
+      const bioParentPos = nodes.get(person.fatherId);
+      const childPos = nodes.get(id);
+      if (bioParentPos && childPos) {
+        connections.push({
+          id: `bio_${person.fatherId}_${id}`,
+          parentId: person.fatherId,
+          childId: id,
+          x1: bioParentPos.x,
+          y1: bioParentPos.y + CARD_H / 2,
+          x2: childPos.x,
+          y2: childPos.y - CARD_H / 2,
+          isBirthParent: true,
+        });
+      }
     }
   }
 
@@ -505,7 +577,7 @@ export function computeLayout(data: GenealogyData): LayoutResult {
   const lastGen = generations[generations.length - 1];
   const totalHeight = (lastGen?.y ?? 0) + CARD_H + 80;
 
-  return { nodes, connections, connectionGroups, spouseLinks, totalWidth, totalHeight, generations };
+  return { nodes, connections, connectionGroups, spouseLinks, allPersons: persons, totalWidth, totalHeight, generations };
 }
 
 // ---------- 辅助函数 ----------

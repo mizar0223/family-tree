@@ -5,15 +5,15 @@
 import { memo, useEffect } from 'react';
 import type { Person } from '../data/types';
 import { Realm, BRANCH_LABELS, REALM_ORDER } from '../data/types';
-import genealogyData from '../data/genealogy.json';
 
 interface DetailPanelProps {
   person: Person | null;
+  allPersons: Record<string, Person>;  // 包含虚拟节点的完整人物表
   onClose: () => void;
   onNavigate: (id: string) => void;
 }
 
-export const DetailPanel = memo(function DetailPanel({ person, onClose, onNavigate }: DetailPanelProps) {
+export const DetailPanel = memo(function DetailPanel({ person, allPersons, onClose, onNavigate }: DetailPanelProps) {
   // ESC 关闭
   useEffect(() => {
     const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
@@ -128,13 +128,13 @@ export const DetailPanel = memo(function DetailPanel({ person, onClose, onNaviga
             <h3 className="section-label">🏛 血缘关系</h3>
             <div className="relation-grid">
               {person.fatherId && (
-                <RelationItem label="父亲" id={person.fatherId} onNav={onNavigate} />
+                <RelationItem label="父亲" id={person.fatherId} allPersons={allPersons} onNav={onNavigate} />
               )}
               {person.motherName && (
                 <div className="relation-item"><span className="rel-label">母亲</span>{person.motherName}</div>
               )}
               {person.adoptedFatherId && (
-                <RelationItem label="嗣父（过继）" id={person.adoptedFatherId} onNav={onNavigate} />
+                <RelationItem label="嗣父（过继）" id={person.adoptedFatherId} allPersons={allPersons} onNav={onNavigate} />
               )}
 
               {/* 配偶 */}
@@ -161,6 +161,7 @@ export const DetailPanel = memo(function DetailPanel({ person, onClose, onNaviga
                       <RelationItem
                         key={c.id}
                         id={c.id}
+                        allPersons={allPersons}
                         onNav={onNavigate}
                         suffix={
                           <>
@@ -193,7 +194,7 @@ export const DetailPanel = memo(function DetailPanel({ person, onClose, onNaviga
           )}
 
           {/* 相关人物快捷导航 */}
-          <RelatedPersons person={person} onNavigate={onNavigate} />
+          <RelatedPersons person={person} allPersons={allPersons} onNavigate={onNavigate} />
         </div>
 
         {/* 底部操作栏 */}
@@ -207,10 +208,11 @@ export const DetailPanel = memo(function DetailPanel({ person, onClose, onNaviga
 
 // ---------- 子组件 ----------
 
-function RelationItem({ label, id, suffix, onNav }: {
-  label?: string; id: string; suffix?: React.ReactNode; onNav: (id: string) => void;
+function RelationItem({ label, id, suffix, allPersons, onNav }: {
+  label?: string; id: string; suffix?: React.ReactNode;
+  allPersons: Record<string, Person>; onNav: (id: string) => void;
 }) {
-  const personName = (genealogyData.persons as Record<string, Person>)[id]?.name ?? id;
+  const personName = allPersons[id]?.name ?? id;
   return (
     <div className="relation-item clickable" onClick={() => onNav(id)}>
       {label && <span className="rel-label">{label}</span>}
@@ -220,7 +222,9 @@ function RelationItem({ label, id, suffix, onNav }: {
   );
 }
 
-function RelatedPersons({ person, onNavigate }: { person: Person; onNavigate: (id: string) => void }) {
+function RelatedPersons({ person, allPersons, onNavigate }: {
+  person: Person; allPersons: Record<string, Person>; onNavigate: (id: string) => void;
+}) {
   const related: string[] = [];
 
   if (person.fatherId) related.push(person.fatherId);
@@ -228,15 +232,13 @@ function RelatedPersons({ person, onNavigate }: { person: Person; onNavigate: (i
 
   if (related.length <= 2) return null;
 
-  const persons = genealogyData.persons as Record<string, Person>;
-
   return (
     <section className="panel-section">
       <h3 className="section-label">🔗 相关人物</h3>
       <div className="related-grid">
         {[...new Set(related)].map(id => (
           <button key={id} className="related-btn" onClick={() => onNavigate(id)}>
-            {persons[id]?.name ?? id}
+            {allPersons[id]?.name ?? id}
           </button>
         ))}
       </div>

@@ -10,22 +10,20 @@
   min-height: calc(100vh - 260px);
 }
 
-/* ---------- 世代行 ---------- */
-.generation-row {
+/* ---------- 树节点（绝对定位） ---------- */
+.tree-node {
   position: absolute;
-  display: flex;
-  align-items: flex-start;
-  left: 0;
-  right: 0;
-  height: var(--card-height, 36px);
+  width: var(--card-width, 90px);
+  z-index: 1;
 }
 
-/* 世代标签 — 传统【七世】样式 */
+/* ---------- 世代标签（绝对定位，左侧固定） ---------- */
 .gen-label {
-  width: var(--gen-label-w, 72px);
+  position: absolute;
+  left: 8px;
+  width: 64px;
   text-align: center;
-  flex-shrink: 0;
-  padding-top: 6px;
+  z-index: 2;
 }
 .gen-label span {
   font-family: var(--font-display);
@@ -33,25 +31,6 @@
   color: #555;
   letter-spacing: 1px;
   display: inline-block;
-}
-.gen-label span::before {
-  content: '\3010';  /* 【 */
-}
-.gen-label span::after {
-  content: '\3011';  /* 】 */
-}
-
-/* 节点容器 */
-.gen-nodes {
-  position: relative;
-  flex: 1;
-  height: 100%;
-}
-
-/* 单个节点包装器 */
-.node-wrapper {
-  position: absolute;
-  width: var(--card-width, 90px);
 }
 
 /* ---------- SVG 连线层 ---------- */
@@ -68,13 +47,15 @@
 .conn-group {
   transition: opacity 0.25s ease;
 }
-.conn-group path {
+.conn-group path,
+.conn-group line {
   transition:
     stroke-width 0.25s ease,
     filter 0.25s ease;
 }
 
-.conn-hl path {
+.conn-hl path,
+.conn-hl line {
   filter: drop-shadow(0 0 3px rgba(201, 168, 76, 0.35));
 }
 

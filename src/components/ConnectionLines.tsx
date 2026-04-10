@@ -1,15 +1,12 @@
 // ============================================================
-// 望月李氏家谱 · SVG 连接线层（v4 — T形分组连线）
+// 望月李氏家谱 · SVG 连接线层（v5 — T形连线 + 过继/跨代视觉区分）
 // ============================================================
-// 传统世系表连线方式：
-//   父节点底部中心 → 垂直下到中间横线 → 水平横线贯穿所有子节点 → 各子节点垂直下到顶部
-//   形成 T 字形或倒 π 形的经典族谱连线
 
 import { memo, useMemo } from 'react';
-import type { ConnectionGroup, SpouseLink } from '../utils/layoutEngine';
-import genealogyData from '../data/genealogy.json';
+import type { ConnectionLine, ConnectionGroup, SpouseLink } from '../utils/layoutEngine';
 
 interface ConnectionLinesProps {
+  connections: ConnectionLine[];
   connectionGroups: ConnectionGroup[];
   spouseLinks: SpouseLink[];
   visibleIds: Set<string>;
@@ -19,17 +16,6 @@ interface ConnectionLinesProps {
 
 /**
  * 为一个父→多子连接组生成 T 形折线路径
- *
- * 单子节点（同列）：
- *   父底 → 垂直直线 → 子顶
- *
- * 单子节点（不同列）：
- *   父底 → 下到 midY → 水平到子节点X → 下到子顶
- *
- * 多子节点：
- *   父底中心 → 垂直下到 midY
- *   + midY 处水平横线从最左子节点X 到最右子节点X
- *   + 每个子节点X 从 midY 垂直下到子顶
  */
 function buildGroupPaths(group: ConnectionGroup): string[] {
   const { parentX, parentBottomY, childrenX, childrenTopY, midY } = group;
@@ -38,25 +24,18 @@ function buildGroupPaths(group: ConnectionGroup): string[] {
   if (childrenX.length === 1) {
     const cx = childrenX[0];
     if (Math.abs(cx - parentX) < 1) {
-      // 同列直连
       paths.push(`M ${parentX} ${parentBottomY} L ${cx} ${childrenTopY}`);
     } else {
-      // 单子不同列：父→下→横→下→子
       paths.push(`M ${parentX} ${parentBottomY} L ${parentX} ${midY} L ${cx} ${midY} L ${cx} ${childrenTopY}`);
     }
     return paths;
   }
 
-  // 多子节点：T 形连线
-  // 1. 父节点中心垂直下到 midY
+  // 多子节点 T 形
   paths.push(`M ${parentX} ${parentBottomY} L ${parentX} ${midY}`);
-
-  // 2. midY 处水平横线（从最左到最右子节点）
   const minX = Math.min(...childrenX);
   const maxX = Math.max(...childrenX);
   paths.push(`M ${minX} ${midY} L ${maxX} ${midY}`);
-
-  // 3. 每个子节点从 midY 垂直下到子顶
   for (const cx of childrenX) {
     paths.push(`M ${cx} ${midY} L ${cx} ${childrenTopY}`);
   }
@@ -65,21 +44,27 @@ function buildGroupPaths(group: ConnectionGroup): string[] {
 }
 
 export const ConnectionLines = memo(function ConnectionLines({
+  connections,
   connectionGroups,
   spouseLinks,
   visibleIds,
   bloodlinePath,
   hoveredId,
 }: ConnectionLinesProps) {
-  // 是否处于高亮模式
   const isHighlightMode = hoveredId !== null && bloodlinePath.size > 0;
 
-  // 过滤：至少有一个可见子节点
+  // 过滤正常连线组（非生父关系的）
   const filtered = useMemo(
     () => connectionGroups.filter(g =>
       visibleIds.has(g.parentId) && g.childIds.some(cid => visibleIds.has(cid))
     ),
     [connectionGroups, visibleIds]
+  );
+
+  // 生父→过继子的灰色虚线（单独渲染）
+  const birthParentLines = useMemo(
+    () => connections.filter(c => c.isBirthParent && visibleIds.has(c.parentId) && visibleIds.has(c.childId)),
+    [connections, visibleIds]
   );
 
   return (
@@ -90,21 +75,33 @@ export const ConnectionLines = memo(function ConnectionLines({
         </marker>
       </defs>
 
+      {/* 正常连线组（T形） */}
       {filtered.map((group) => {
-        // 判断高亮状态
         const parentInPath = bloodlinePath.has(group.parentId);
         const anyChildInPath = group.childIds.some(cid => bloodlinePath.has(cid));
         const isGroupHighlighted = isHighlightMode && parentInPath && anyChildInPath;
         const isGroupFaded = isHighlightMode && !isGroupHighlighted;
 
-        // 检查过继关系
-        const parent = genealogyData.persons[group.parentId];
-        const hasAdopted = parent?.childIds?.some(c => c.isAdopted) || false;
-
+        const isAdopted = group.isAdopted || false;
+        const isCrossGen = group.isCrossGen || false;
         const paths = buildGroupPaths(group);
 
-        const stroke = isGroupHighlighted ? '#b8963a' : '#888';
-        const strokeWidth = isGroupHighlighted ? 2 : 1;
+        // 颜色和样式
+        let stroke = '#888';
+        let strokeWidth = 1;
+        let dashArray = 'none';
+
+        if (isGroupHighlighted) {
+          stroke = '#b8963a';
+          strokeWidth = 2;
+        }
+
+        if (isAdopted || isCrossGen) {
+          stroke = isGroupHighlighted ? '#b8963a' : '#9a6fbf'; // 紫色表示过继
+          dashArray = isCrossGen ? '8 4 2 4' : '6 4'; // 跨代用长短交替虚线
+          strokeWidth = isGroupHighlighted ? 2 : 1.2;
+        }
+
         const opacity = isGroupFaded ? 0.1 : 1;
 
         return (
@@ -122,8 +119,62 @@ export const ConnectionLines = memo(function ConnectionLines({
                 fill="none"
                 strokeLinecap="square"
                 strokeLinejoin="miter"
+                strokeDasharray={dashArray}
               />
             ))}
+            {/* 跨代过继标注文字 */}
+            {isCrossGen && (
+              <text
+                x={group.parentX + 8}
+                y={(group.parentBottomY + group.childrenTopY) / 2}
+                fill="#9a6fbf"
+                fontSize={10}
+                opacity={0.8}
+              >
+                跨代过继
+              </text>
+            )}
+          </g>
+        );
+      })}
+
+      {/* 生父→过继子 灰色虚线（默认隐藏，hover 时显示） */}
+      {birthParentLines.map((conn) => {
+        const isHoveredParent = hoveredId === conn.parentId;
+        const isHoveredChild = hoveredId === conn.childId;
+        const isHovered = isHoveredParent || isHoveredChild;
+
+        const isInBloodline = isHighlightMode &&
+          bloodlinePath.has(conn.parentId) && bloodlinePath.has(conn.childId);
+
+        // 默认隐藏，hover 到父或子时显示，血脉高亮且在路径中也显示
+        const show = isHovered || isInBloodline;
+        const opacity = show ? 0.6 : 0;
+
+        return (
+          <g
+            key={conn.id}
+            className="conn-group"
+            style={{ opacity, transition: 'opacity 0.3s ease' }}
+          >
+            <path
+              d={`M ${conn.x1} ${conn.y1} L ${conn.x1} ${(conn.y1 + conn.y2) / 2} L ${conn.x2} ${(conn.y1 + conn.y2) / 2} L ${conn.x2} ${conn.y2}`}
+              stroke="#aaa"
+              strokeWidth={0.8}
+              fill="none"
+              strokeDasharray="3 3"
+              strokeLinecap="round"
+            />
+            <text
+              x={(conn.x1 + conn.x2) / 2}
+              y={(conn.y1 + conn.y2) / 2 - 4}
+              fill="#aaa"
+              fontSize={9}
+              textAnchor="middle"
+              opacity={0.7}
+            >
+              生父
+            </text>
           </g>
         );
       })}
