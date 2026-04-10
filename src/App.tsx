@@ -21,7 +21,7 @@ import './styles/panel.css';
 import './styles/toolbar.css';
 import './styles/poem.css';
 
-const CARD_W = 90;
+const CARD_W = 120;  // 必须与 theme.css --card-width 一致
 const CARD_H = 36;
 
 export default function App() {

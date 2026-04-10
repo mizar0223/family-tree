@@ -68,16 +68,17 @@ export interface LayoutResult {
 
 // ---------- 配置常量 ----------
 
-const CARD_W = 90;
+const CARD_W = 120;   // 卡片宽度（必须与 theme.css --card-width 一致）
 const CARD_H = 36;
-const GAP_X = 16;
+const GAP_X = 28;
 const GAP_Y = 56;
 const HEADER_H = 180;
 const GEN_LABEL_W = 72;
 const PADDING_X = 30;
 const TOP_PAD = 20;
 const SLOT_W = CARD_W + GAP_X;
-const SPOUSE_GAP = 8;  // 配偶卡片间距
+const SPOUSE_GAP = 28;  // 配偶卡片间距（与 GAP_X 一致）
+const SIBLING_GAP = 16; // 同父兄弟子树之间的间隔
 
 // ---------- 字辈映射 ----------
 
@@ -362,30 +363,47 @@ export function computeLayout(data: GenealogyData): LayoutResult {
     return branchOrder(pa.branch) - branchOrder(pb.branch);
   });
 
-  // 5. 递归构建子树
+  // 5. 构建赘婿的反向映射：被配偶的ID → 赘婿ID
+  const hasSpouseMap = new Map<string, string>();
+  for (const [spouseId, partnerId] of spouseMap.entries()) {
+    hasSpouseMap.set(partnerId, spouseId);
+  }
+
+  // 计算节点自身占用宽度（含配偶卡片）
+  function selfWidth(id: string): number {
+    const extraForSpouse = hasSpouseMap.has(id) ? CARD_W + SPOUSE_GAP : 0;
+    return SLOT_W + extraForSpouse;
+  }
+
+  // 6. 递归构建子树
   const visited = new Set<string>();
 
   function buildSubTree(id: string): SubTree {
+    const myWidth = selfWidth(id);
+    const myRelX = SLOT_W / 2; // 自身中心（不含配偶偏移）
+
     if (visited.has(id)) {
-      return { id, person: persons[id], children: [], width: SLOT_W, relX: SLOT_W / 2 };
+      return { id, person: persons[id], children: [], width: myWidth, relX: myRelX };
     }
     visited.add(id);
 
     const kids = childrenMap.get(id) || [];
     if (kids.length === 0) {
-      return { id, person: persons[id], children: [], width: SLOT_W, relX: SLOT_W / 2 };
+      return { id, person: persons[id], children: [], width: myWidth, relX: myRelX };
     }
 
     const childTrees = kids.map(kid => buildSubTree(kid));
-    const totalChildrenWidth = childTrees.reduce((sum, c) => sum + c.width, 0);
-    const treeWidth = Math.max(SLOT_W, totalChildrenWidth);
+    const gaps = childTrees.length > 1 ? (childTrees.length - 1) * SIBLING_GAP : 0;
+    const totalChildrenWidth = childTrees.reduce((sum, c) => sum + c.width, 0) + gaps;
+    const treeWidth = Math.max(myWidth, totalChildrenWidth);
 
     const childGroupLeft = (treeWidth - totalChildrenWidth) / 2;
     let acc = childGroupLeft;
     const childCenters: number[] = [];
-    for (const ct of childTrees) {
-      childCenters.push(acc + ct.relX);
-      acc += ct.width;
+    for (let i = 0; i < childTrees.length; i++) {
+      childCenters.push(acc + childTrees[i].relX);
+      acc += childTrees[i].width;
+      if (i < childTrees.length - 1) acc += SIBLING_GAP;
     }
 
     const firstCenter = childCenters[0];
@@ -410,13 +428,15 @@ export function computeLayout(data: GenealogyData): LayoutResult {
     xMap.set(node.id, treeLeft + node.relX);
 
     if (node.children.length > 0) {
-      const totalChildrenWidth = node.children.reduce((s, c) => s + c.width, 0);
+      const gaps = node.children.length > 1 ? (node.children.length - 1) * SIBLING_GAP : 0;
+      const totalChildrenWidth = node.children.reduce((s, c) => s + c.width, 0) + gaps;
       const childGroupLeft = (node.width - totalChildrenWidth) / 2;
 
       let childCursor = treeLeft + childGroupLeft;
-      for (const child of node.children) {
-        assignGlobalX(child, childCursor);
-        childCursor += child.width;
+      for (let i = 0; i < node.children.length; i++) {
+        assignGlobalX(node.children[i], childCursor);
+        childCursor += node.children[i].width;
+        if (i < node.children.length - 1) childCursor += SIBLING_GAP;
       }
     }
   }
