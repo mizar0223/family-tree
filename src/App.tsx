@@ -168,8 +168,7 @@ export default function App() {
       >
         {/* SVG 连线层（在节点下方） */}
         <ConnectionLines
-          connections={layout.connections}
-          nodes={layout.nodes}
+          connectionGroups={layout.connectionGroups}
           visibleIds={visibleIds}
           bloodlinePath={bloodlinePath}
           hoveredId={hoveredId}

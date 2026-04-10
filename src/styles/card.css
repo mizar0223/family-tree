@@ -1,12 +1,12 @@
 /* ============================================================
- * 人物节点卡片样式
+ * 人物节点卡片样式 — 传统世系表风格
  * ============================================================ */
 
 .person-card {
   position: relative;
   width: 100%;
-  height: var(--card-height, 52px);
-  border-radius: var(--radius-md);
+  height: var(--card-height, 36px);
+  border-radius: 2px;
   cursor: pointer;
   display: flex;
   overflow: hidden;
@@ -15,30 +15,25 @@
     box-shadow var(--duration-fast) ease,
     opacity var(--duration-normal) ease;
 
-  /* 基础背景 */
-  background: var(--bg-card);
-  border: 1.5px solid #d0c8b8;
+  /* 传统方框风格 */
+  background: #fff;
+  border: 1.5px solid #555;
 }
 
 /* 左侧脉系标识条 */
 .card-branch-bar {
   position: absolute;
   left: 0;
-  top: 4px;
-  bottom: 4px;
-  width: 3px;
-  border-radius: 0 2px 2px 0;
-}
-
-/* ---------- 男性节点（默认） ---------- */
-.person-card.male .card-body {
-  /* 默认无特殊背景 */
+  top: 3px;
+  bottom: 3px;
+  width: 2.5px;
+  border-radius: 0 1px 1px 0;
 }
 
 /* ---------- 女性节点 ---------- */
 .person-card.female {
-  background: linear-gradient(135deg, #fdf5f5, #f9efef);
-  border-color: rgba(160, 74, 74, 0.25);
+  background: #fefbfb;
+  border-color: rgba(120, 60, 60, 0.55);
 }
 .person-card.female .card-name {
   color: var(--color-female);
@@ -46,12 +41,12 @@
 
 /* ---------- 选中状态 ---------- */
 .person-card.selected {
-  transform: scale(1.05);
+  transform: scale(1.06);
   box-shadow: 0 0 0 2px var(--color-accent), var(--shadow-lg);
   z-index: 5;
 }
 
-/* ---------- 淡化状态（被筛选排除时） ---------- */
+/* ---------- 淡化状态 ---------- */
 .person-card.dimmed {
   opacity: 0.22;
   pointer-events: none;
@@ -74,13 +69,13 @@
   pointer-events: none;
 }
 
-/* ---------- 紫府修士金色边框 ---------- */
+/* ---------- 紫府修士边框 ---------- */
 .person-card.purple {
   border-color: var(--color-purple);
-  box-shadow: 0 0 12px rgba(106, 74, 154, 0.15);
+  box-shadow: 0 0 8px rgba(106, 74, 154, 0.12);
 }
 .person-card.purple.selected {
-  box-shadow: 0 0 16px var(--shadow-purple), 0 0 0 2px var(--color-purple);
+  box-shadow: 0 0 12px var(--shadow-purple), 0 0 0 2px var(--color-purple);
 }
 
 /* ---------- 核心人物金边 ---------- */
@@ -88,32 +83,32 @@
   border-color: var(--color-gold);
 }
 .person-card.gold.selected {
-  box-shadow: 0 0 16px var(--shadow-gold), 0 0 0 2px var(--color-gold);
+  box-shadow: 0 0 12px var(--shadow-gold), 0 0 0 2px var(--color-gold);
 }
 
 /* ---------- Hover 效果 ---------- */
 .person-card:not(.dimmed):not(.selected):not(.bloodline-faded):hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  background: #fffdf8;
 }
 
-/* ---------- 血脉路径高亮：直系成员 ---------- */
+/* ---------- 血脉路径高亮 ---------- */
 .person-card.bloodline-hl {
   border-color: var(--color-gold);
-  box-shadow: 0 0 10px rgba(201, 168, 76, 0.25), 0 0 0 1.5px rgba(201, 168, 76, 0.5);
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.2), 0 0 0 1.5px rgba(201, 168, 76, 0.5);
   z-index: 4;
-  transform: translateY(-1px);
+  background: #fffef5;
 }
 
-/* 血脉路径中心（当前 hover 的人物）：更强的光晕 */
 .person-card.hovered-origin {
   border-color: var(--color-gold);
-  box-shadow: 0 0 16px rgba(201, 168, 76, 0.4), 0 0 0 2px var(--color-gold);
+  box-shadow: 0 0 12px rgba(201, 168, 76, 0.35), 0 0 0 2px var(--color-gold);
   z-index: 6;
   transform: scale(1.06);
+  background: #fffdf0;
 }
 
-/* 血脉路径淡化：非直系成员 */
 .person-card.bloodline-faded {
   opacity: 0.2;
   filter: grayscale(0.4);
@@ -126,37 +121,39 @@
 /* ---------- 卡片内部布局 ---------- */
 .card-body {
   flex: 1;
-  padding: 7px 10px 7px 10px;
+  padding: 4px 8px 4px 8px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-width: 0; /* 允许文字截断 */
+  align-items: center;
+  min-width: 0;
 }
 
 .card-name {
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--color-male);
+  color: #2a2520;
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
+  text-align: center;
 }
 
-/* 特殊标签（别名/存活未归/三世轮回等） */
+/* 特殊标签 */
 .card-tag {
   display: inline-block;
-  margin-left: 5px;
-  padding: 0 5px;
-  font-size: 10px;
+  margin-left: 4px;
+  padding: 0 4px;
+  font-size: 9px;
   font-weight: 500;
   color: #fff;
   background: var(--text-muted);
-  border-radius: 8px;
+  border-radius: 6px;
   vertical-align: middle;
-  line-height: 17px;
+  line-height: 15px;
   white-space: nowrap;
 }
 
@@ -164,28 +161,29 @@
 .card-meta {
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 3px;
-  min-height: 18px;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 1px;
+  min-height: 0;
 }
 
 /* 境界徽章 */
 .realm-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0 6px;
-  border-radius: 8px;
-  font-size: 10px;
+  padding: 0 4px;
+  border-radius: 6px;
+  font-size: 9px;
   font-weight: 600;
   color: #fff;
-  line-height: 17px;
+  line-height: 14px;
   white-space: nowrap;
   letter-spacing: 0.3px;
 }
 
 /* 道号标签 */
 .card-daoname {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--color-gold);
   font-style: italic;
   white-space: nowrap;

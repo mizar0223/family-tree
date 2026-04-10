@@ -1,10 +1,10 @@
 /* ============================================================
- * 树形画布容器
+ * 树形画布 — 传统世系表风格
  * ============================================================ */
 
 .tree-canvas {
   position: relative;
-  overflow: auto; /* 允许双向滚动 */
+  overflow: auto;
   padding: var(--space-lg) 0 var(--space-xxl);
   margin: 0 auto;
   min-height: calc(100vh - 260px);
@@ -17,26 +17,31 @@
   align-items: flex-start;
   left: 0;
   right: 0;
-  height: var(--card-height, 52px);
+  height: var(--card-height, 36px);
 }
 
-/* 世代标签 */
+/* 世代标签 — 传统【七世】样式 */
 .gen-label {
-  width: var(--gen-label-w, 56px);
+  width: var(--gen-label-w, 72px);
   text-align: center;
   flex-shrink: 0;
-  padding-top: 14px;
+  padding-top: 6px;
 }
 .gen-label span {
   font-family: var(--font-display);
-  font-size: 15px;
-  color: var(--text-muted);
-  letter-spacing: 2px;
-  writing-mode: vertical-rl;
-  text-orientation: upright;
+  font-size: 13px;
+  color: #555;
+  letter-spacing: 1px;
+  display: inline-block;
+}
+.gen-label span::before {
+  content: '\3010';  /* 【 */
+}
+.gen-label span::after {
+  content: '\3011';  /* 】 */
 }
 
-/* 节点容器（相对定位，子节点 absolute 定位） */
+/* 节点容器 */
 .gen-nodes {
   position: relative;
   flex: 1;
@@ -46,7 +51,7 @@
 /* 单个节点包装器 */
 .node-wrapper {
   position: absolute;
-  width: var(--card-width, 120px);
+  width: var(--card-width, 90px);
 }
 
 /* ---------- SVG 连线层 ---------- */
@@ -69,17 +74,15 @@
     filter 0.25s ease;
 }
 
-/* 高亮连线：金色发光 */
 .conn-hl path {
   filter: drop-shadow(0 0 3px rgba(201, 168, 76, 0.35));
 }
 
-/* 淡化连线 */
 .conn-faded {
   opacity: 0.1;
 }
 
-/* ---------- 小地图占位（后续实现） ---------- */
+/* ---------- 小地图占位 ---------- */
 .minimap-placeholder {
   position: fixed;
   bottom: 20px;
@@ -93,5 +96,5 @@
   z-index: 10;
   opacity: 0.5;
   font-size: 11px;
-  display: none; /* 后续实现时启用 */
+  display: none;
 }

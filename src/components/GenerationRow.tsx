@@ -1,5 +1,5 @@
 // ============================================================
-// 望月李氏家谱 · 世代行容器（v2 — 支持 hover 血脉高亮）
+// 望月李氏家谱 · 世代行容器（v3 — 修复坐标对齐）
 // ============================================================
 
 import { memo } from 'react';
@@ -20,6 +20,8 @@ interface GenerationRowProps {
   onHover: (id: string | null) => void;
 }
 
+const CARD_W = 90;
+
 export const GenerationRow = memo(function GenerationRow({
   generation,
   label,
@@ -36,45 +38,48 @@ export const GenerationRow = memo(function GenerationRow({
   const isHighlightMode = hoveredId !== null && bloodlinePath.size > 0;
 
   return (
-    <div className="generation-row" style={{ top: y }}>
-      {/* 左侧世代标签 */}
-      <div className="gen-label">
+    <>
+      {/* 世代标签 — 绝对定位在行左侧 */}
+      <div
+        className="gen-label"
+        style={{ position: 'absolute', left: 0, top: y - 12, width: 72 }}
+      >
         <span>{label}</span>
       </div>
 
-      {/* 节点容器 */}
-      <div className="gen-nodes">
-        {nodePositions.map((pos) => {
-          const person = persons[pos.id];
-          if (!person) return null;
+      {/* 每个节点直接绝对定位在画布上 */}
+      {nodePositions.map((pos) => {
+        const person = persons[pos.id];
+        if (!person) return null;
 
-          const isInBloodline = isHighlightMode && bloodlinePath.has(pos.id);
-          const isBloodlineFaded = isHighlightMode && !isInBloodline;
+        const isInBloodline = isHighlightMode && bloodlinePath.has(pos.id);
+        const isBloodlineFaded = isHighlightMode && !isInBloodline;
 
-          return (
-            <div
-              key={pos.id}
-              className="node-wrapper"
-              style={{
-                left: pos.x - 60, // CARD_W/2
-                top: 0,
-              }}
-              onMouseEnter={() => onHover(pos.id)}
-              onMouseLeave={() => onHover(null)}
-            >
-              <PersonCard
-                person={person}
-                isSelected={selectedId === pos.id}
-                isDimmed={dimmedIds.has(pos.id)}
-                isBloodlineHighlight={isInBloodline}
-                isBloodlineFaded={isBloodlineFaded}
-                isHovered={hoveredId === pos.id}
-                onClick={onSelect}
-              />
-            </div>
-          );
-        })}
-      </div>
-    </div>
+        return (
+          <div
+            key={pos.id}
+            className="tree-node"
+            style={{
+              position: 'absolute',
+              left: pos.x - CARD_W / 2,
+              top: pos.y - 18, // CARD_H / 2
+              width: CARD_W,
+            }}
+            onMouseEnter={() => onHover(pos.id)}
+            onMouseLeave={() => onHover(null)}
+          >
+            <PersonCard
+              person={person}
+              isSelected={selectedId === pos.id}
+              isDimmed={dimmedIds.has(pos.id)}
+              isBloodlineHighlight={isInBloodline}
+              isBloodlineFaded={isBloodlineFaded}
+              isHovered={hoveredId === pos.id}
+              onClick={onSelect}
+            />
+          </div>
+        );
+      })}
+    </>
   );
 });
