@@ -72,41 +72,56 @@ export const PersonCard = memo(function PersonCard({
   ].filter(Boolean).join(' ');
 
   return (
-    <div
-      className={classNames}
-      onClick={() => !isDimmed && onClick(person.id)}
-      style={{ ['--branch-color' as string]: branchColor }}
-      title={person.title?.join(' / ') || person.name}
-    >
-      {/* 脉系标识条 */}
-      <div className="card-branch-bar" style={{ backgroundColor: branchColor }} />
+    <div className="tree-node-wrapper">
+      <div
+        className={classNames}
+        onClick={() => !isDimmed && onClick(person.id)}
+        style={{ ['--branch-color' as string]: branchColor }}
+        title={person.title?.join(' / ') || person.name}
+      >
+        {/* 脉系标识条 */}
+        <div className="card-branch-bar" style={{ backgroundColor: branchColor }} />
 
-      {/* 主内容 */}
-      <div className="card-body">
-        <div className="card-name" title={person.name}>
-          {person.name}
-          {(person.specialTag || (person.aliases && person.aliases.length > 0)) && (
-            <span className="card-tag">{person.specialTag || person.aliases![0]}</span>
-          )}
-        </div>
+        {/* 主内容 */}
+        <div className="card-body">
+          <div className="card-name" title={person.name}>
+            {person.name}
+            {(person.specialTag || (person.aliases && person.aliases.length > 0)) && (
+              <span className="card-tag">{person.specialTag || person.aliases![0]}</span>
+            )}
+          </div>
 
-        {/* 底部信息行 */}
-        <div className="card-meta">
-          {person.cultivation && person.cultivation.realm !== Realm.MORTAL && (
-            <RealmBadge realm={person.cultivation.realm} />
-          )}
-          {person.daoName && <span className="card-daoname">{person.daoName}</span>}
-          {hasCollapsedChildren && (
-            <button
-              className="collapse-badge"
-              onClick={(e) => { e.stopPropagation(); onToggleCollapse?.(); }}
-              title={`展开 ${collapsedDescendantCount} 个后代`}
-            >
-              ▾ +{collapsedDescendantCount}
-            </button>
-          )}
+          {/* 底部信息行 */}
+          <div className="card-meta">
+            {person.cultivation && person.cultivation.realm !== Realm.MORTAL && (
+              <RealmBadge realm={person.cultivation.realm} />
+            )}
+            {person.daoName && <span className="card-daoname">{person.daoName}</span>}
+          </div>
         </div>
       </div>
+
+      {/* 折叠/展开按钮 — 独立于卡片下方，更醒目更容易点击 */}
+      {hasCollapsedChildren && !isCollapsed && (
+        <button
+          className="expand-btn"
+          onClick={(e) => { e.stopPropagation(); onToggleCollapse?.(); }}
+          title={`展开 ${collapsedDescendantCount} 个后代`}
+        >
+          <span className="expand-btn-icon">▾</span>
+          <span className="expand-btn-text">+{collapsedDescendantCount}</span>
+        </button>
+      )}
+      {isCollapsed && (
+        <button
+          className="expand-btn expand-btn-collapse"
+          onClick={(e) => { e.stopPropagation(); onToggleCollapse?.(); }}
+          title="收起后代"
+        >
+          <span className="expand-btn-icon">▴</span>
+          <span className="expand-btn-text">收起</span>
+        </button>
+      )}
     </div>
   );
 });

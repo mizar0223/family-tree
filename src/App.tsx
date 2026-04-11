@@ -242,6 +242,8 @@ export default function App() {
     };
     collectDescendants(hoveredId);
 
+    const LEFT_BOUND = PADDING_X + GEN_LABEL_W;
+
     // 递归计算子孙子树宽度
     const subtreeWidth = (id: string): number => {
       const p = allPersons[id];
@@ -256,6 +258,7 @@ export default function App() {
     };
 
     // 递归分配子孙新 X 坐标（以指定中心对称展开）
+    // 仅做左边界 clamp，右侧靠碰撞推开解决
     const assignSubtreeX = (id: string, centerX: number) => {
       if (id !== hoveredId) {
         const origPos = layout.nodes.get(id);
@@ -275,6 +278,8 @@ export default function App() {
         + (kids.length - 1) * SIBLING_GAP;
 
       let cursor = centerX - totalKidsWidth / 2;
+      // 左边界 clamp
+      if (cursor < LEFT_BOUND) cursor = LEFT_BOUND;
       for (let i = 0; i < kids.length; i++) {
         const kidCenterX = cursor + kidsWidths[i] / 2;
         assignSubtreeX(kids[i].id, kidCenterX);
@@ -418,10 +423,10 @@ export default function App() {
 
     // 使用已有的常量（SLOT_W = CARD_W + 28 已在文件顶部定义）
     const SPOUSE_SLOT = CARD_W + 28; // 配偶占用宽度
-    // 注意：紧凑布局中配偶紧挨着人物卡片，额外宽度 = 配偶卡片宽（不需要额外间距）
 
     // 按代分组可见节点，保持原始顺序
-    const genNodes = new Map<number, Array<{ id: string; pos: typeof layout.nodes extends Map<string, infer T> ? T : never }>>();
+    type NodeEntry = { id: string; pos: NodePosition };
+    const genNodes = new Map<number, NodeEntry[]>();
     for (const [id, pos] of layout.nodes.entries()) {
       if (!visibleIds.has(id)) continue;
       const gen = pos.generation;
@@ -429,22 +434,44 @@ export default function App() {
       genNodes.get(gen)!.push({ id, pos });
     }
 
-    // 为每代计算新的紧凑 x 坐标
-    const newXMap = new Map<string, number>();
-    let maxTotalX = PADDING_X + GEN_LABEL_W; // 跟踪最宽一代的总宽度
-    for (const [, nodes] of genNodes) {
-      let x = PADDING_X + GEN_LABEL_W;
+    // 第一遍：计算每代的紧凑宽度
+    const LEFT_MARGIN = PADDING_X + GEN_LABEL_W;
+    const genWidths = new Map<number, number>();
+    for (const [gen, nodes] of genNodes) {
+      let w = 0;
       for (const { id } of nodes) {
-        newXMap.set(id, x);
-        // 如果此人有配偶且配偶也可见，额外加配偶槽宽
         const person = allPersons[id];
         const hasVisibleSpouse = person?.spouses?.some(s => visibleIds.has(s.id)) ?? false;
-        x += SLOT_W + (hasVisibleSpouse ? SPOUSE_SLOT : 0); // 配偶紧挨着
+        w += SLOT_W + (hasVisibleSpouse ? SPOUSE_SLOT : 0);
       }
-      if (x > maxTotalX) maxTotalX = x; // 记录最宽一代
+      genWidths.set(gen, w);
     }
 
-    return { newXMap, totalWidth: maxTotalX + PADDING_X };
+    // 找到最宽一代的宽度
+    let maxGenWidth = 0;
+    for (const w of genWidths.values()) {
+      if (w > maxGenWidth) maxGenWidth = w;
+    }
+
+    // 总画布宽度 = 左边距 + 最宽代宽度 + 右边距
+    const totalWidth = LEFT_MARGIN + maxGenWidth + PADDING_X;
+
+    // 第二遍：每代居中排列（在 maxGenWidth 范围内居中）
+    const newXMap = new Map<string, number>();
+    for (const [gen, nodes] of genNodes) {
+      const genW = genWidths.get(gen) || 0;
+      const offsetX = LEFT_MARGIN + (maxGenWidth - genW) / 2; // 居中偏移
+      let x = offsetX;
+      for (const { id } of nodes) {
+        // newXMap 存的是卡片中心 x（与 getNodeX 用法一致）
+        newXMap.set(id, x + CARD_W / 2);
+        const person = allPersons[id];
+        const hasVisibleSpouse = person?.spouses?.some(s => visibleIds.has(s.id)) ?? false;
+        x += SLOT_W + (hasVisibleSpouse ? SPOUSE_SLOT : 0);
+      }
+    }
+
+    return { newXMap, totalWidth };
   }, [layout, viewMode, visibleIds, allPersons]);
 
   // 获取节点最终 x 坐标（折叠模式用紧凑坐标，全展开用原始坐标）
@@ -494,6 +521,8 @@ export default function App() {
           hoveredId={hoveredId}
           nodeOffsets={hoverOffsets}
           compactNodeXMap={compactLayout?.newXMap}
+          allPersons={allPersons}
+          nodePositions={layout.nodes}
         />
 
         {/* 世代标签 */}
@@ -541,7 +570,7 @@ export default function App() {
                 isPhantom={pos.isPhantom || false}
                 hasCollapsedChildren={viewMode === 'compact' && !hiddenInCompactMode.has(id) && getHiddenDescendantCount(id) > 0}
                 collapsedDescendantCount={getHiddenDescendantCount(id)}
-                isCollapsed={false}
+                isCollapsed={viewMode === 'compact' && expandedBranches.has(id)}
                 onClick={handleSelect}
                 onToggleCollapse={() => handleToggleCollapse(id)}
               />

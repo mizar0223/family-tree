@@ -3,7 +3,7 @@
     "title": "望月李氏家谱",
     "source": "characters/望月李氏家谱.md",
     "poem": "玄景渊清，曦月承明。周行绛阙，遂语青元。玉京映象，唯见灵初。",
-    "totalPersons": 74,
+    "totalPersons": 77,
     "generations": [
       {
         "generation": 10,
@@ -276,6 +276,13 @@
         },
         {
           "id": "gen11_liyuanwan"
+        },
+        {
+          "id": "gen11_liyuandu"
+        },
+        {
+          "id": "gen14_libaotuo",
+          "isAdopted": true
         }
       ],
       "cultivation": {
@@ -803,12 +810,12 @@
       "name": "李曦遏",
       "gender": "male",
       "generation": 12,
-      "branch": "zhong",
+      "branch": "bo",
       "status": "alive",
       "char": "曦",
       "childIds": [
         {
-          "id": "phantom_zhong_gen13_lixie_eldest_son"
+          "id": "phantom_bo_gen13_lixie_eldest_son"
         },
         {
           "id": "gen13_lichengwai"
@@ -821,7 +828,8 @@
         "族老",
         "渊笃西邸"
       ],
-      "notes": "爱惜羽毛偏袒血脉，为李承㞧之父辈"
+      "notes": "爱惜羽毛偏袒血脉，为李承㞧之父辈",
+      "fatherId": "gen11_liyuandu"
     },
     "gen13_lichengliao": {
       "id": "gen13_lichengliao",
@@ -883,7 +891,7 @@
       "name": "李承㞧",
       "gender": "male",
       "generation": 13,
-      "branch": "zhong",
+      "branch": "bo",
       "status": "deceased",
       "char": "承",
       "fatherId": "gen12_lixie",
@@ -1148,7 +1156,7 @@
       "name": "李周达",
       "gender": "male",
       "generation": 14,
-      "branch": "zhong",
+      "branch": "bo",
       "status": "alive",
       "char": "周",
       "cultivation": {
@@ -1161,10 +1169,10 @@
         "渊笃西邸"
       ],
       "notes": "李承㞧亲侄子，性格暴烈直率，继承雷法道统与【六雷玄罚令】。查处李遂晴贪墨案。在李玄宣葬礼上趴在台阶前哭得撕心裂肺。",
-      "fatherId": "phantom_zhong_gen13_lixie_eldest_son",
+      "fatherId": "phantom_bo_gen13_lixie_eldest_son",
       "childIds": [
         {
-          "id": "phantom_zhong_gen15_zhouda_son"
+          "id": "phantom_bo_gen15_zhouda_son"
         }
       ]
     },
@@ -1173,7 +1181,7 @@
       "name": "李周昉",
       "gender": "male",
       "generation": 14,
-      "branch": "zhong",
+      "branch": "bo",
       "status": "alive",
       "char": "周",
       "childIds": [
@@ -1191,14 +1199,14 @@
         "周行大兄"
       ],
       "notes": "性格老实木讷",
-      "fatherId": "phantom_zhong_gen13_lixie_eldest_son"
+      "fatherId": "phantom_bo_gen13_lixie_eldest_son"
     },
     "gen14_lizhouyang": {
       "id": "gen14_lizhouyang",
       "name": "李周旸",
       "gender": "male",
       "generation": 14,
-      "branch": "zhong",
+      "branch": "bo",
       "status": "alive",
       "char": "周",
       "cultivation": {
@@ -1206,7 +1214,7 @@
         "subLevel": "后期"
       },
       "notes": "与李周昉一母同胞亲兄弟",
-      "fatherId": "phantom_zhong_gen13_lixie_eldest_son"
+      "fatherId": "phantom_bo_gen13_lixie_eldest_son"
     },
     "gen14_lizhouhuan": {
       "id": "gen14_lizhouhuan",
@@ -1244,7 +1252,7 @@
       },
       "isAdoptedInto": "bo",
       "adoptedFatherId": "gen13_lichengpan",
-      "fatherId": "phantom_zhong_gen13_lixie_eldest_son",
+      "fatherId": "phantom_bo_gen13_lixie_eldest_son",
       "notes": "本为仲脉周昉兄弟亲弟，被过继给伯脉李承盘继承香火。在荒野与魔修斗法中战死。",
       "ending": "在荒野与魔修斗法中战死"
     },
@@ -1299,7 +1307,7 @@
       "name": "李行赛",
       "gender": "female",
       "generation": 14,
-      "branch": "zhong",
+      "branch": "bo",
       "status": "deceased",
       "char": "行",
       "fatherId": "gen13_lichengwai",
@@ -1508,6 +1516,9 @@
       "childIds": [
         {
           "id": "gen16_lisuiqing"
+        },
+        {
+          "id": "phantom_bo_gen16_jiangzong_child"
         }
       ],
       "cultivation": {
@@ -1675,7 +1686,7 @@
       "name": "李语遥",
       "gender": "female",
       "generation": 16,
-      "branch": "zhong",
+      "branch": "bo",
       "status": "alive",
       "char": "语",
       "title": [
@@ -1685,14 +1696,14 @@
         "盈儿"
       ],
       "notes": "仲脉承㞧支，大父李周达",
-      "fatherId": "phantom_zhong_gen15_zhouda_son"
+      "fatherId": "phantom_bo_gen15_zhouda_son"
     },
     "gen16_liyujia": {
       "id": "gen16_liyujia",
       "name": "李语迦",
       "gender": "female",
       "generation": 16,
-      "branch": "zhong",
+      "branch": "bo",
       "status": "alive",
       "char": "语",
       "title": [
@@ -1702,7 +1713,7 @@
         "裘儿"
       ],
       "notes": "仲脉承㞧支，大父李周达",
-      "fatherId": "phantom_zhong_gen15_zhouda_son"
+      "fatherId": "phantom_bo_gen15_zhouda_son"
     },
     "gen16_lizhier": {
       "id": "gen16_lizhier",
@@ -1778,7 +1789,8 @@
       "title": [
         "伯脉小宗"
       ],
-      "notes": "凡人，系李叶生之子李谢文一脉的过继后人，李阙宛生父"
+      "notes": "凡人，系李叶生之子李谢文一脉的过继后人，李阙宛生父",
+      "adoptedFatherId": "gen10_lixuanxuan"
     },
     "gen12_lifuchao": {
       "id": "gen12_lifuchao",
@@ -1797,12 +1809,31 @@
       "adoptedFatherId": "gen11_liyuanqin",
       "notes": "李渊钦继子，过继承继叔脉香火。不从曦字偏旁，叔脉男丁偏旁不同。"
     },
-    "phantom_zhong_gen13_lixie_eldest_son": {
-      "id": "phantom_zhong_gen13_lixie_eldest_son",
+    "gen11_liyuandu": {
+      "id": "gen11_liyuandu",
+      "name": "李渊笃",
+      "gender": "male",
+      "generation": 11,
+      "branch": "bo",
+      "status": "deceased",
+      "char": "渊",
+      "title": [
+        "西邸始祖"
+      ],
+      "notes": "李玄宣庶子，西邸开创者。渊笃一支凡人小宗逆袭成第一显脉，代代出修士，雷火交织。",
+      "childIds": [
+        {
+          "id": "gen12_lixie"
+        }
+      ],
+      "fatherId": "gen10_lixuanxuan"
+    },
+    "phantom_bo_gen13_lixie_eldest_son": {
+      "id": "phantom_bo_gen13_lixie_eldest_son",
       "name": "李承某",
       "gender": "male",
       "generation": 13,
-      "branch": "zhong",
+      "branch": "bo",
       "status": "deceased",
       "char": "承",
       "fatherId": "gen12_lixie",
@@ -1830,12 +1861,12 @@
       "notes": "李曦遏长子，李承㞧亲哥哥，全名未载。早亡。",
       "isPhantom": true
     },
-    "phantom_zhong_gen15_zhouda_son": {
-      "id": "phantom_zhong_gen15_zhouda_son",
+    "phantom_bo_gen15_zhouda_son": {
+      "id": "phantom_bo_gen15_zhouda_son",
       "name": "李绛某",
       "gender": "male",
       "generation": 15,
-      "branch": "zhong",
+      "branch": "bo",
       "status": "alive",
       "char": "绛",
       "fatherId": "gen14_lizhouda",
@@ -1855,6 +1886,33 @@
       ],
       "notes": "李周达之子，李语遥/李语迦之父",
       "isPhantom": true
+    },
+    "phantom_bo_gen16_jiangzong_child": {
+      "id": "phantom_bo_gen16_jiangzong_child",
+      "name": "李遂某",
+      "gender": "male",
+      "generation": 16,
+      "branch": "bo",
+      "status": "unknown",
+      "char": "遂",
+      "fatherId": "gen15_lijiangzong",
+      "specialTag": "身份未详",
+      "childIds": [
+        {
+          "id": "gen17_liyuanwu"
+        }
+      ]
+    },
+    "gen17_liyuanwu": {
+      "id": "gen17_liyuanwu",
+      "name": "李元晤",
+      "gender": "female",
+      "generation": 17,
+      "branch": "bo",
+      "status": "alive",
+      "char": "元",
+      "fatherId": "phantom_bo_gen16_jiangzong_child",
+      "notes": "绛宗孙女，萧家联姻候选人"
     }
   }
 }

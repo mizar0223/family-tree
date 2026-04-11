@@ -350,6 +350,15 @@ export function computeLayout(data: GenealogyData): LayoutResult {
   }
 
   // 4. 找根节点
+  // 4a. 先把跨代过继子节点移到 childrenMap 末尾（视觉上排最右，避免连线穿越）
+  for (const [parentId, kids] of childrenMap.entries()) {
+    const crossKids = kids.filter(k => crossGenAdoptions.has(k));
+    if (crossKids.length > 0 && crossKids.length < kids.length) {
+      const normalKids = kids.filter(k => !crossGenAdoptions.has(k));
+      childrenMap.set(parentId, [...normalKids, ...crossKids]);
+    }
+  }
+
   const referenced = new Set<string>();
   for (const kids of childrenMap.values()) {
     for (const kid of kids) referenced.add(kid);

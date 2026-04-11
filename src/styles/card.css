@@ -211,31 +211,60 @@
   background: #f0ede7;
 }
 
-/* ---------- 折叠指示器（▾ +N） ---------- */
-.collapse-badge {
+/* ---------- 展开/收起按钮（卡片下方独立按钮） ---------- */
+.tree-node-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.expand-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 2px;
-  padding: 0 5px;
-  margin-left: 4px;
+  margin-top: 3px;
+  padding: 2px 10px;
   font-size: 10px;
   font-weight: 600;
+  font-family: var(--font-body);
   color: #6b5c4e;
-  background: rgba(180, 160, 120, 0.15);
-  border: 1px solid rgba(180, 160, 120, 0.3);
-  border-radius: 8px;
-  line-height: 16px;
+  background: rgba(184, 146, 58, 0.10);
+  border: 1px solid rgba(184, 146, 58, 0.30);
+  border-radius: 10px;
   cursor: pointer;
   white-space: nowrap;
+  line-height: 16px;
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
     color 0.2s ease,
-    transform 0.15s ease;
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
 }
-.collapse-badge:hover {
-  background: rgba(180, 160, 120, 0.28);
-  border-color: rgba(180, 160, 120, 0.5);
+.expand-btn:hover {
+  background: rgba(184, 146, 58, 0.22);
+  border-color: rgba(184, 146, 58, 0.55);
   color: #4a3d32;
-  transform: scale(1.05);
+  transform: scale(1.08);
+  box-shadow: 0 1px 4px rgba(184, 146, 58, 0.18);
+}
+.expand-btn-icon {
+  font-size: 11px;
+  line-height: 1;
+}
+.expand-btn-text {
+  font-size: 10px;
+}
+
+/* 收起按钮：略有区分 */
+.expand-btn-collapse {
+  color: #8a7a6e;
+  background: rgba(140, 130, 118, 0.08);
+  border-color: rgba(140, 130, 118, 0.25);
+}
+.expand-btn-collapse:hover {
+  background: rgba(140, 130, 118, 0.18);
+  border-color: rgba(140, 130, 118, 0.45);
+  color: #5a5045;
 }

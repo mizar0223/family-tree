@@ -60,11 +60,46 @@
 
 .conn-hl path,
 .conn-hl line {
-  filter: drop-shadow(0 0 3px rgba(201, 168, 76, 0.35));
+  filter: drop-shadow(0 0 4px rgba(204, 107, 98, 0.35));
 }
 
 .conn-faded {
   opacity: 0.1;
+}
+
+/* ---------- 血脉流光动画 ---------- */
+@keyframes bloodline-flow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -52; }
+}
+
+.bloodline-flow {
+  animation: bloodline-flow 1.2s linear infinite;
+  opacity: 0.85;
+}
+
+/* ---------- 月光呼吸动画 ---------- */
+@keyframes moon-breath {
+  0%, 100% { opacity: 0.15; r: 10; }
+  50% { opacity: 0.3; r: 14; }
+}
+@keyframes moon-breath-inner {
+  0%, 100% { opacity: 0.35; r: 6; }
+  50% { opacity: 0.55; r: 8; }
+}
+@keyframes moon-breath-core {
+  0%, 100% { opacity: 0.9; r: 3; }
+  50% { opacity: 1; r: 3.5; }
+}
+
+.moon-outer {
+  animation: moon-breath 4s ease-in-out infinite;
+}
+.moon-inner {
+  animation: moon-breath-inner 4s ease-in-out infinite;
+}
+.moon-core {
+  animation: moon-breath-core 4s ease-in-out infinite;
 }
 
 /* ---------- 小地图占位 ---------- */
