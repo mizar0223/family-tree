@@ -83,6 +83,19 @@ export const ConnectionLines = memo(function ConnectionLines({
     }));
   }, [connections, visibleIds, nodeOffsets]);
 
+  // 跨代过继独立虚线（不参与 T 形组，直连），同时应用偏移
+  const crossGenLines = useMemo(() => {
+    const offsetX = (id: string): number => nodeOffsets.get(id)?.dx ?? 0;
+    return connections.filter(c => c.isCrossGen && !c.isBirthParent && visibleIds.has(c.parentId) && visibleIds.has(c.childId))
+    .map(c => ({
+      ...c,
+      x1: c.x1 + offsetX(c.parentId),
+      y1: c.y1,
+      x2: c.x2 + offsetX(c.childId),
+      y2: c.y2,
+    }));
+  }, [connections, visibleIds, nodeOffsets]);
+
   return (
     <svg className="connection-svg" aria-hidden="true">
       <defs>
@@ -150,6 +163,48 @@ export const ConnectionLines = memo(function ConnectionLines({
                 跨代过继
               </text>
             )}
+          </g>
+        );
+      })}
+
+      {/* 跨代过继独立虚线（紫色长短交替虚线直连，不参与 T 形横线） */}
+      {crossGenLines.map((conn) => {
+        const parentInPath = bloodlinePath.has(conn.parentId);
+        const childInPath = bloodlinePath.has(conn.childId);
+        const isHighlighted = isHighlightMode && parentInPath && childInPath;
+        const isFaded = isHighlightMode && !isHighlighted;
+
+        const stroke = isHighlighted ? '#b8963a' : '#9a6fbf';
+        const strokeWidth = isHighlighted ? 2 : 1.2;
+        const opacity = isFaded ? 0.1 : 0.85;
+
+        // 直连虚线：从父底部到子顶部
+        const midY = (conn.y1 + conn.y2) / 2;
+
+        return (
+          <g
+            key={conn.id}
+            className="conn-group"
+            style={{ opacity, transition: 'opacity 0.25s ease' }}
+          >
+            <path
+              d={`M ${conn.x1} ${conn.y1} L ${conn.x1} ${midY} L ${conn.x2} ${midY} L ${conn.x2} ${conn.y2}`}
+              stroke={stroke}
+              strokeWidth={strokeWidth}
+              fill="none"
+              strokeDasharray="8 4 2 4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <text
+              x={Math.min(conn.x1, conn.x2) + 8}
+              y={midY - 4}
+              fill={stroke}
+              fontSize={10}
+              opacity={0.8}
+            >
+              过继
+            </text>
           </g>
         );
       })}

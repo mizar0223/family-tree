@@ -1,7 +1,7 @@
 // ============================================================
-// 望月李氏家谱 · 树形布局引擎（传统世系表风格 v5）
+// 望月李氏家谱 · 树形布局引擎（传统世系表风格 v6）
 // ============================================================
-// v5 新增：虚拟父节点（phantom）+ 赘婿配偶并排
+// v6: 过继关系统一紫色虚线（父子过继=短虚线，跨代过继=长虚线）
 
 import type { Person, GenealogyData, Branch } from '../data/types';
 
@@ -24,8 +24,8 @@ export interface ConnectionLine {
   y1: number;
   x2: number;
   y2: number;
-  isAdopted?: boolean;      // 过继关系
-  isCrossGen?: boolean;     // 跨代过继
+  isAdopted?: boolean;      // 过继关系（紫色虚线）
+  isCrossGen?: boolean;     // 跨代过继（紫色长短交替虚线）
   isBirthParent?: boolean;  // 生父→过继子（灰色虚线）
 }
 
@@ -290,6 +290,7 @@ export function computeLayout(data: GenealogyData): LayoutResult {
 
   // 3. 构建父→子映射（排除赘婿作为独立节点）
   //    对于过继人物：使用 adoptedFatherId 作为树形关系（而非生父 fatherId）
+  //    所有子节点（含过继）都参与布局计算
   const childrenMap = new Map<string, string[]>();
   const adoptedChildIds = new Set<string>(); // 过继的子节点 ID
   const crossGenAdoptions = new Set<string>(); // 跨代过继的子节点 ID
@@ -507,7 +508,13 @@ export function computeLayout(data: GenealogyData): LayoutResult {
     currentY += CARD_H + GAP_Y;
   }
 
-  // 9. 连线组（按子节点世代分组，避免跨代差巨大的子节点混在同一组导致 midY 错位）
+  // 9. 连线组
+  //    核心逻辑：
+  //    - 所有子节点（含过继）都参与布局（childrenMap）
+  //    - 过继子节点（adoptedChildIds）用紫色虚线
+  //    - 跨代过继子节点（crossGenAdoptions）不参与 T 形横线组，走独立直连虚线
+  //    - 父子过继（如李赴潮 gen12→gen11）参与 T 形横线组，但标记 isAdopted
+  //    - 非过继子节点正常 T 形实线
   const connectionGroups: ConnectionGroup[] = [];
   const connections: ConnectionLine[] = [];
 
@@ -520,55 +527,79 @@ export function computeLayout(data: GenealogyData): LayoutResult {
 
     const parentBottomY = parentPos.y + CARD_H / 2;
 
-    // 按子节点世代分组，同世代的子节点共享 T 形横线
-    const genGroups = new Map<number, string[]>();
+    // 分离：T 形连线组（非过继 + 父子过继）vs 跨代过继（独立虚线直连）
+    const tGroupKids: string[] = [];
+    const crossGenKids: string[] = [];
+
     for (const kid of validKids) {
-      const kidGen = nodes.get(kid)!.generation;
-      if (!genGroups.has(kidGen)) genGroups.set(kidGen, []);
-      genGroups.get(kidGen)!.push(kid);
+      if (crossGenAdoptions.has(kid)) {
+        crossGenKids.push(kid);
+      } else {
+        tGroupKids.push(kid);
+      }
     }
 
-    let groupIdx = 0;
-    for (const [, genKids] of genGroups.entries()) {
-      const childPositions = genKids.map(kid => nodes.get(kid)!);
-      const childrenTopY = Math.min(...childPositions.map(cp => cp.y - CARD_H / 2));
-      const midY = (parentBottomY + childrenTopY) / 2;
-
-      // 检测这组连线是否全是过继
-      const allAdopted = genKids.every(k => adoptedChildIds.has(k));
-      const hasCrossGen = genKids.some(k => crossGenAdoptions.has(k));
-
-      connectionGroups.push({
-        groupKey: `${parentId}_gen${genKids[0]}`,
-        parentId,
-        parentX: parentPos.x,
-        parentBottomY,
-        childrenX: childPositions.map(cp => cp.x),
-        childrenTopY,
-        childIds: genKids,
-        midY,
-        ...(allAdopted ? { isAdopted: true } : {}),
-        ...(hasCrossGen ? { isCrossGen: true } : {}),
-      });
-
-      for (const kid of genKids) {
-        const childPos = nodes.get(kid)!;
-        const isAdopted = adoptedChildIds.has(kid);
-        const isCrossGen = crossGenAdoptions.has(kid);
-        connections.push({
-          id: `${parentId}_${kid}`,
-          parentId,
-          childId: kid,
-          x1: parentPos.x,
-          y1: parentBottomY,
-          x2: childPos.x,
-          y2: childPos.y - CARD_H / 2,
-          ...(isAdopted ? { isAdopted: true } : {}),
-          ...(isCrossGen ? { isCrossGen: true } : {}),
-        });
+    // T 形连线组：同世代共享 T 形横线
+    // 过继子节点（非跨代，如李赴潮）也参与，但整组标记 isAdopted
+    if (tGroupKids.length > 0) {
+      const genGroups = new Map<number, string[]>();
+      for (const kid of tGroupKids) {
+        const kidGen = nodes.get(kid)!.generation;
+        if (!genGroups.has(kidGen)) genGroups.set(kidGen, []);
+        genGroups.get(kidGen)!.push(kid);
       }
 
-      groupIdx++;
+      for (const [, genKids] of genGroups.entries()) {
+        const childPositions = genKids.map(kid => nodes.get(kid)!);
+        const childrenTopY = Math.min(...childPositions.map(cp => cp.y - CARD_H / 2));
+        const midY = (parentBottomY + childrenTopY) / 2;
+
+        // 检测这组连线是否包含过继
+        const allAdopted = genKids.every(k => adoptedChildIds.has(k));
+
+        connectionGroups.push({
+          groupKey: `${parentId}_gen${genKids[0]}`,
+          parentId,
+          parentX: parentPos.x,
+          parentBottomY,
+          childrenX: childPositions.map(cp => cp.x),
+          childrenTopY,
+          childIds: genKids,
+          midY,
+          ...(allAdopted ? { isAdopted: true } : {}),
+        });
+
+        for (const kid of genKids) {
+          const childPos = nodes.get(kid)!;
+          const isAdopted = adoptedChildIds.has(kid);
+          connections.push({
+            id: `${parentId}_${kid}`,
+            parentId,
+            childId: kid,
+            x1: parentPos.x,
+            y1: parentBottomY,
+            x2: childPos.x,
+            y2: childPos.y - CARD_H / 2,
+            ...(isAdopted ? { isAdopted: true } : {}),
+          });
+        }
+      }
+    }
+
+    // 跨代过继：独立虚线直连（不参与 T 形横线）
+    for (const kid of crossGenKids) {
+      const childPos = nodes.get(kid)!;
+      connections.push({
+        id: `${parentId}_${kid}`,
+        parentId,
+        childId: kid,
+        x1: parentPos.x,
+        y1: parentBottomY,
+        x2: childPos.x,
+        y2: childPos.y - CARD_H / 2,
+        isAdopted: true,
+        isCrossGen: true,
+      });
     }
   }
 
