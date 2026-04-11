@@ -587,6 +587,9 @@
       "motherName": "宁和棉",
       "childIds": [
         {
+          "id": "gen12_lifuchao"
+        },
+        {
           "id": "gen17_liqinggong"
         },
         {
@@ -1791,7 +1794,8 @@
       "title": [
         "叔脉"
       ],
-      "notes": "Fandom Wiki收录的叔脉成员，详情待补。不从曦字偏旁，叔脉男丁偏旁不同。"
+      "adoptedFatherId": "gen11_liyuanqin",
+      "notes": "李渊钦继子，过继承继叔脉香火。不从曦字偏旁，叔脉男丁偏旁不同。"
     },
     "phantom_zhong_gen13_lixie_eldest_son": {
       "id": "phantom_zhong_gen13_lixie_eldest_son",
