@@ -26,6 +26,8 @@ const CARD_W = 120;  // 必须与 theme.css --card-width 一致
 const CARD_H = 36;
 const SLOT_W = CARD_W + 28; // 与 layoutEngine 保持一致
 const SIBLING_GAP = 16;
+const PADDING_X = 30;
+const GEN_LABEL_W = 72;
 
 /** hover 时节点的偏移量（像素） */
 export interface NodeOffset {
@@ -409,6 +411,50 @@ export default function App() {
   // ---------- 高亮模式 ----------
   const isHighlightMode = hoveredId !== null && bloodlinePath.size > 0;
 
+  // 折叠模式下重新计算紧凑坐标（每代可见节点紧密排列，不留隐藏节点的空位）
+  const compactLayout = useMemo(() => {
+    if (!layout) return null;
+    if (viewMode === 'full') return null; // 全展开模式不需要压缩
+
+    const SLOT_W = CARD_W + GAP_X; // 148
+    const SPOUSE_SLOT = CARD_W + 28; // 配偶占用宽度
+
+    // 按代分组可见节点，保持原始顺序
+    const genNodes = new Map<number, Array<{ id: string; pos: typeof layout.nodes extends Map<string, infer T> ? T : never }>>();
+    for (const [id, pos] of layout.nodes.entries()) {
+      if (!visibleIds.has(id)) continue;
+      const gen = pos.generation;
+      if (!genNodes.has(gen)) genNodes.set(gen, []);
+      genNodes.get(gen)!.push({ id, pos });
+    }
+
+    // 为每代计算新的紧凑 x 坐标
+    const newXMap = new Map<string, number>();
+    for (const [, nodes] of genNodes) {
+      let x = PADDING_X + GEN_LABEL_W;
+      for (const { id } of nodes) {
+        newXMap.set(id, x);
+        // 如果此人有配偶且配偶也可见，额外加配偶槽宽
+        const person = allPersons[id];
+        const hasVisibleSpouse = person?.spouses?.some(s => visibleIds.has(s.id)) ?? false;
+        x += SLOT_W + (hasVisibleSpouse ? SPOUSE_SLOT - GAP_X : 0); // 配偶紧挨着
+      }
+    }
+
+    return { newXMap, totalWidth: x + PADDING_X };
+  }, [layout, viewMode, visibleIds, allPersons]);
+
+  // 获取节点最终 x 坐标（折叠模式用紧凑坐标，全展开用原始坐标）
+  const getNodeX = useCallback((id: string): number => {
+    if (compactLayout?.newXMap.has(id)) {
+      return compactLayout.newXMap.get(id)!;
+    }
+    return layout.nodes.get(id)?.x ?? 0;
+  }, [compactLayout, layout]);
+
+  // 紧凑模式下的画布宽度
+  const effectiveWidth = compactLayout?.totalWidth ?? layout.totalWidth;
+
   return (
     <div className="app-container">
       {/* 头部区域 */}
@@ -433,7 +479,7 @@ export default function App() {
       <main
         id="tree-container"
         className="tree-canvas"
-        style={{ width: layout.totalWidth, height: layout.totalHeight }}
+        style={{ width: effectiveWidth, height: layout.totalHeight }}
       >
         {/* SVG 连线层 */}
         <ConnectionLines
@@ -444,6 +490,7 @@ export default function App() {
           bloodlinePath={bloodlinePath}
           hoveredId={hoveredId}
           nodeOffsets={hoverOffsets}
+          compactNodeXMap={compactLayout?.newXMap}
         />
 
         {/* 世代标签 */}
@@ -464,6 +511,7 @@ export default function App() {
           // 折叠模式：不在 visibleIds 中的节点不渲染
           if (!visibleIds.has(id)) return null;
 
+          const finalX = getNodeX(id);
           const isInBloodline = isHighlightMode && bloodlinePath.has(id);
           const isBloodlineFaded = isHighlightMode && !isInBloodline;
           const offset = hoverOffsets.get(id);
@@ -473,7 +521,7 @@ export default function App() {
               key={id}
               className={`tree-node${offset ? ' tree-node-offset' : ''}`}
               style={{
-                left: pos.x - CARD_W / 2,
+                left: finalX - CARD_W / 2,
                 top: pos.y - CARD_H / 2,
                 ...(offset ? { transform: `translateX(${offset.dx}px)` } : {}),
               }}

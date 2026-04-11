@@ -2,7 +2,7 @@
 // 望月李氏家谱 · SVG 连接线层（v5 — T形连线 + 过继/跨代视觉区分）
 // ============================================================
 
-import { memo, useMemo } from 'react';
+import { memo, useMemo, useCallback } from 'react';
 import type { ConnectionLine, ConnectionGroup, SpouseLink } from '../utils/layoutEngine';
 import type { NodeOffset } from '../App';
 
@@ -14,6 +14,8 @@ interface ConnectionLinesProps {
   bloodlinePath: Set<string>;
   hoveredId: string | null;
   nodeOffsets: Map<string, NodeOffset>;
+  /** 折叠模式下节点的紧凑 x 坐标映射（id → newX），用于覆盖原始布局坐标 */
+  compactNodeXMap?: Map<string, number>;
 }
 
 /**
@@ -53,48 +55,55 @@ export const ConnectionLines = memo(function ConnectionLines({
   bloodlinePath,
   hoveredId,
   nodeOffsets,
+  compactNodeXMap,
 }: ConnectionLinesProps) {
   const isHighlightMode = hoveredId !== null && bloodlinePath.size > 0;
 
-  // 过滤正常连线组（非生父关系的），同时应用偏移
+  // 获取节点的最终 x 坐标（紧凑模式优先）
+  const getX = useCallback((id: string, originalX: number): number => {
+    if (compactNodeXMap?.has(id)) return compactNodeXMap.get(id)!;
+    return originalX;
+  }, [compactNodeXMap]);
+
+  // 过滤正常连线组（非生父关系的），同时应用偏移和紧凑坐标
   const filtered = useMemo(() => {
     const offsetX = (id: string): number => nodeOffsets.get(id)?.dx ?? 0;
     return connectionGroups.filter(g =>
       visibleIds.has(g.parentId) && g.childIds.some(cid => visibleIds.has(cid))
     ).map(g => ({
       ...g,
-      parentX: g.parentX + offsetX(g.parentId),
+      parentX: getX(g.parentId, g.parentX) + offsetX(g.parentId),
       parentBottomY: g.parentBottomY,
-      childrenX: g.childrenX.map((cx, i) => cx + offsetX(g.childIds[i])),
+      childrenX: g.childrenX.map((cx, i) => getX(g.childIds[i], cx) + offsetX(g.childIds[i])),
       childrenTopY: g.childrenTopY,
     }));
-  }, [connectionGroups, visibleIds, nodeOffsets]);
+  }, [connectionGroups, visibleIds, nodeOffsets, getX]);
 
-  // 生父→过继子的灰色虚线（单独渲染），同时应用偏移
+  // 生父→过继子的灰色虚线（单独渲染），同时应用偏移和紧凑坐标
   const birthParentLines = useMemo(() => {
     const offsetX = (id: string): number => nodeOffsets.get(id)?.dx ?? 0;
     return connections.filter(c => c.isBirthParent && visibleIds.has(c.parentId) && visibleIds.has(c.childId))
     .map(c => ({
       ...c,
-      x1: c.x1 + offsetX(c.parentId),
+      x1: getX(c.parentId, c.x1) + offsetX(c.parentId),
       y1: c.y1,
-      x2: c.x2 + offsetX(c.childId),
+      x2: getX(c.childId, c.x2) + offsetX(c.childId),
       y2: c.y2,
     }));
-  }, [connections, visibleIds, nodeOffsets]);
+  }, [connections, visibleIds, nodeOffsets, getX]);
 
-  // 跨代过继独立虚线（不参与 T 形组，直连），同时应用偏移
+  // 跨代过继独立虚线（不参与 T 形组，直连），同时应用偏移和紧凑坐标
   const crossGenLines = useMemo(() => {
     const offsetX = (id: string): number => nodeOffsets.get(id)?.dx ?? 0;
     return connections.filter(c => c.isCrossGen && !c.isBirthParent && visibleIds.has(c.parentId) && visibleIds.has(c.childId))
     .map(c => ({
       ...c,
-      x1: c.x1 + offsetX(c.parentId),
+      x1: getX(c.parentId, c.x1) + offsetX(c.parentId),
       y1: c.y1,
-      x2: c.x2 + offsetX(c.childId),
+      x2: getX(c.childId, c.x2) + offsetX(c.childId),
       y2: c.y2,
     }));
-  }, [connections, visibleIds, nodeOffsets]);
+  }, [connections, visibleIds, nodeOffsets, getX]);
 
   return (
     <svg className="connection-svg" aria-hidden="true">
