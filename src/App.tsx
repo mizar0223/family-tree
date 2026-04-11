@@ -75,23 +75,24 @@ export default function App() {
   const hiddenInCompactMode = useMemo(() => {
     if (viewMode === 'full') return new Set<string>();
     const hidden = new Set<string>();
-    const isExpanded = (id: string): boolean => {
-      if (expandedBranches.has(id)) return true;
-      const person = allPersons[id];
-      if (!person) return false;
-      if (person.generation <= COMPACT_MAX_GEN) return true;
-      return false;
+
+    // isExpanded 只检查显式展开的分支（expandedBranches），
+    // 不再把 gen <= COMPACT_MAX_GEN 视为"展开"——gen<=10 只是基准可见层，
+    // 它们的后代仍需默认折叠。
+    const isExplicitlyExpanded = (id: string): boolean => {
+      return expandedBranches.has(id);
     };
+
     const shouldHide = (id: string): boolean => {
       if (hidden.has(id)) return true;
       const person = allPersons[id];
       if (!person) return false;
-      // gen <= COMPACT_MAX_GEN 始终可见
+      // gen <= COMPACT_MAX_GEN 始终可见（基准层）
       if (person.generation <= COMPACT_MAX_GEN) return false;
-      // 检查是否被展开的祖先覆盖
+      // gen > COMPACT_MAX_GEN：检查是否有显式展开的祖先
       let current = person.fatherId || person.adoptedFatherId;
       while (current) {
-        if (isExpanded(current)) return false;
+        if (isExplicitlyExpanded(current)) return false;
         current = allPersons[current]?.fatherId || allPersons[current]?.adoptedFatherId;
       }
       return true;
