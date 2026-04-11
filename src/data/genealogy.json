@@ -3,7 +3,7 @@
     "title": "望月李氏家谱",
     "source": "characters/望月李氏家谱.md",
     "poem": "玄景渊清，曦月承明。周行绛阙，遂语青元。玉京映象，唯见灵初。",
-    "totalPersons": 70,
+    "totalPersons": 74,
     "generations": [
       {
         "generation": 10,
@@ -285,8 +285,8 @@
       "title": [
         "谨慎家主"
       ],
-      "ending": "一百多岁于雷雨冬夜宗祠中含笑长辞",
-      "notes": "李长湖遗腹子",
+      "ending": "一百多岁于雷雨冬夜宗祠中剜出续命金丸含笑长辞",
+      "notes": "李长湖遗腹子，剜出续命金丸含笑长辞。最偏爱小辈李绛淳，常一站一两个时辰看他练剑。",
       "isCore": true
     },
     "gen10_lixuanling": {
@@ -435,7 +435,9 @@
       "title": [
         "足智多谋"
       ],
-      "ending": "被郁家郁慕高派死士暗杀粉身碎骨"
+      "ending": "被郁家郁慕高派死士暗杀粉身碎骨",
+      "notes": "早亡，其子嗣由他人抚养",
+      "childIds": []
     },
     "gen11_liyuanping": {
       "id": "gen11_liyuanping",
@@ -499,8 +501,8 @@
       "title": [
         "泾龙王"
       ],
-      "ending": "持青尺剑入蜃镜天斩杀郁慕仙，法身化为青雨而亡",
-      "notes": "伯脉庶出过继季脉继嗣，妻萧归鸾殉情兵解",
+      "ending": "持青尺剑入蜃镜天斩杀郁慕仙，被唐摄都重创，法身化为青雨而亡",
+      "notes": "伯脉庶出过继季脉继嗣，妻萧归鸾殉情兵解。被唐摄都重创后法身化为青雨而亡。",
       "isCore": true,
       "isAdoptedInto": "ji",
       "adoptedFatherId": "gen09_lichijing"
@@ -546,7 +548,7 @@
         "雷修",
         "天地雷霆所钟爱的天女"
       ],
-      "notes": "登临紫府化为雷身，镇守列海玄霄雷池，终生未嫁",
+      "notes": "登临紫府化为雷身，镇守列海玄霄雷池，终生未嫁。入龙腹搏杀成就紫府。",
       "isCore": true
     },
     "gen11_liyuanyun": {
@@ -634,7 +636,7 @@
       "title": [
         "余山一脉掌舵人"
       ],
-      "notes": "远嫁萧氏余山一脉，夫萧宪被魔修杀害后逃回望月湖，终成余山一脉掌舵人"
+      "notes": "远嫁萧氏余山一脉，夫萧宪被魔修杀害后逃回望月湖，终成余山一脉掌舵人。李渊平/渊蛟等人的表妹。"
     },
     "gen12_liximing": {
       "id": "gen12_liximing",
@@ -655,7 +657,7 @@
         {
           "name": "孟灼云",
           "role": "concubine",
-          "note": "妾室"
+          "note": "妾室，海外散修炼器师孟泰志之女；因被认为阻碍曦明成紫府之道，被李曦峻私下诛杀"
         }
       ],
       "childIds": [
@@ -670,7 +672,7 @@
         "昭景真人"
       ],
       "daoName": "昭景",
-      "notes": "术神通成就紫府，李家唯一紫府修士，斩杀大蛟参渌馥清算九世血仇，从日部",
+      "notes": "术神通成就紫府，李家唯一紫府修士，斩杀大蛟参渌馥清算九世血仇，从日部。好渔色。",
       "isCore": true
     },
     "gen12_lixizhi": {
@@ -759,10 +761,11 @@
         "realm": "练气"
       },
       "title": [
-        "唯一女性烈士"
+        "唯一女性烈士",
+        "季脉幺女"
       ],
-      "ending": "力战至粉身碎骨",
-      "notes": "终身未婚无子女，干练果敢"
+      "ending": "力战而亡（非自焚）——称水陵大败后收拢兵马遇魔修与释修追杀，力战至粉身碎骨",
+      "notes": "终身未婚无丈夫无子女，干练果敢，唯一女性烈士。力战至粉身碎骨，废墟中只留一把断剑与几段纤细骨头。"
     },
     "gen12_lixixuan_fan": {
       "id": "gen12_lixixuan_fan",
@@ -801,6 +804,9 @@
       "status": "alive",
       "char": "曦",
       "childIds": [
+        {
+          "id": "phantom_zhong_gen13_lixie_eldest_son"
+        },
         {
           "id": "gen13_lichengwai"
         }
@@ -910,7 +916,13 @@
         "忠厚良将"
       ],
       "ending": "随承㞧血战江北被释修一棒击中壮烈殉族",
-      "notes": "自小被李承㞧抚养"
+      "notes": "自小被李承㞧抚养，忠厚良将，常年驻守西岸。曾承㞧以命担保其清白。收养过继子李周垦。",
+      "childIds": [
+        {
+          "id": "gen14_lizhouken",
+          "isAdopted": true
+        }
+      ]
     },
     "gen13_lichengzhi": {
       "id": "gen13_lichengzhi",
@@ -1071,7 +1083,7 @@
         "白麒麟",
         "明煌"
       ],
-      "notes": "天生金眸降生时伴白麟异象，平定江淮受封大宋魏王，修五品明华煌元经，无正妻",
+      "notes": "天生金眸降生时伴白麟异象，平定江淮受封大宋魏王，修五品明华煌元经，无正妻。以一人之威镇压族运的盖世豪杰。",
       "isCore": true
     },
     "gen14_lizhouming": {
@@ -1145,7 +1157,13 @@
       "title": [
         "渊笃西邸"
       ],
-      "notes": "李承㞧亲侄子，性格暴烈直率，继承雷法道统"
+      "notes": "李承㞧亲侄子，性格暴烈直率，继承雷法道统与【六雷玄罚令】。查处李遂晴贪墨案。在李玄宣葬礼上趴在台阶前哭得撕心裂肺。",
+      "fatherId": "phantom_zhong_gen13_lixie_eldest_son",
+      "childIds": [
+        {
+          "id": "phantom_zhong_gen15_zhouda_son"
+        }
+      ]
     },
     "gen14_lizhoufang": {
       "id": "gen14_lizhoufang",
@@ -1169,7 +1187,8 @@
       "title": [
         "周行大兄"
       ],
-      "notes": "性格老实木讷"
+      "notes": "性格老实木讷",
+      "fatherId": "phantom_zhong_gen13_lixie_eldest_son"
     },
     "gen14_lizhouyang": {
       "id": "gen14_lizhouyang",
@@ -1183,7 +1202,8 @@
         "realm": "练气",
         "subLevel": "后期"
       },
-      "notes": "与李周昉一母同胞亲兄弟"
+      "notes": "与李周昉一母同胞亲兄弟",
+      "fatherId": "phantom_zhong_gen13_lixie_eldest_son"
     },
     "gen14_lizhouhuan": {
       "id": "gen14_lizhouhuan",
@@ -1212,13 +1232,17 @@
       "name": "李周垦",
       "gender": "male",
       "generation": 14,
-      "branch": "zhong",
+      "branch": "bo",
       "status": "deceased",
       "char": "周",
       "cultivation": {
         "realm": "练气",
         "subLevel": "初期"
       },
+      "isAdoptedInto": "bo",
+      "adoptedFatherId": "gen13_lichengpan",
+      "fatherId": "phantom_zhong_gen13_lixie_eldest_son",
+      "notes": "本为仲脉周昉兄弟亲弟，被过继给伯脉李承盘继承香火。在荒野与魔修斗法中战死。",
       "ending": "在荒野与魔修斗法中战死"
     },
     "gen14_lizhoutui": {
@@ -1233,7 +1257,7 @@
         "realm": "练气",
         "subLevel": "初期"
       },
-      "notes": "被周达夺去道统继承权"
+      "notes": "李承㞧血脉最亲的侄子之一，本为继承雷法道统头号人选，因丧事上\"喧宾夺主的一哭\"引起反感，被李周达夺去道统继承权。"
     },
     "gen14_lizhouxun": {
       "id": "gen14_lizhouxun",
@@ -1247,7 +1271,7 @@
         "realm": "练气",
         "subLevel": "初期"
       },
-      "notes": "极有自知之明主动放弃争夺"
+      "notes": "李承㞧远房侄子，极有自知之明主动放弃争夺，退守灵田闭关静修，人品颇得认可。"
     },
     "gen14_lixinghan": {
       "id": "gen14_lixinghan",
@@ -1265,7 +1289,7 @@
       "title": [
         "前线剑修"
       ],
-      "notes": "从小习剑见血杀人极为利索，与庄平野有情愫"
+      "notes": "从小习剑见血杀人极为利索，与庄平野有情愫。父亲为伯脉庸碌嫡系（胎息四层）。修郁家古法《玉道合真诀》，仙基\"道合真\"。法剑【寒廪】（重九十二斤，李周洛所赐）。"
     },
     "gen14_lixingsai": {
       "id": "gen14_lixingsai",
@@ -1281,7 +1305,7 @@
         "subLevel": "巅峰"
       },
       "ending": "在荒野与魔修斗法中陨落",
-      "notes": "李承㞧独女"
+      "notes": "李承㞧独女，在荒野与魔修斗法中陨落，留有一遗孤。其死给李承㞧造成极大打击。"
     },
     "gen15_lijiangao": {
       "id": "gen15_lijiangao",
@@ -1322,7 +1346,7 @@
         "公开长子"
       ],
       "daoName": "昶离",
-      "notes": "天生金眸天资卓绝，修六品天离日昃经，李氏双紫府之一",
+      "notes": "天生金眸天资卓绝，修六品天离日昃经，仙基\"大离书\"，定道号\"昶离\"，李氏双紫府之一。心智极度成熟冷酷深沉不择手段。",
       "isCore": true
     },
     "gen15_lijianglong": {
@@ -1441,7 +1465,7 @@
       "title": [
         "剑仙"
       ],
-      "notes": "清朗出尘纯粹钟情于剑，十年杀出滁仪天跻身紫府真人，常年一身白衣",
+      "notes": "清朗出尘纯粹钟情于剑，十年杀出滁仪天跻身紫府真人，常年一身白衣。剑意\"青乡\"（青月见合万璘归乡剑），剑元\"弦月\"，法器青尺剑+太阴仙剑薜荔。庭州一剑斩飞蜀国紫府嫡孙头颅。",
       "isCore": true
     },
     "gen15_lijiangwu": {
@@ -1489,6 +1513,7 @@
         "fairyBase": "雉离行"
       },
       "title": [
+        "伯脉渊笃支",
         "宽厚恭谨"
       ],
       "notes": "伯脉最出色男丁，代行家主之权"
@@ -1513,8 +1538,9 @@
       "aliases": [
         "李殊宛"
       ],
-      "notes": "六岁被李清虹接入大宗，全丹一道，李氏核心紫府之一",
-      "isCore": true
+      "notes": "六岁被李清虹接入大宗，全丹一道，仙基\"候神殊\"，修六品《候殊金书》+《玄巫道术》。定道号\"素韫\"，李氏核心紫府之一。毂郡大战中以太阴灵宝牵制大真人庆济方救下李周达。",
+      "isCore": true,
+      "fatherId": "gen14_libaotuo"
     },
     "gen15_liquyi": {
       "id": "gen15_liquyi",
@@ -1571,7 +1597,7 @@
         "天素子",
         "阵道奇才"
       ],
-      "notes": "三世轮回，身合秘境玄韬化为鬼神，寿命八百年以上",
+      "notes": "三世轮回，身合秘境玄韬化为鬼神，寿命八百年以上。表面练气五层，暗中仙基\"神布序\"（兜玄司天道统），秘境内紫府初期实力。远变真人刘长迭记名弟子。",
       "isCore": true,
       "specialTag": "三世轮回"
     },
@@ -1655,7 +1681,8 @@
       "aliases": [
         "盈儿"
       ],
-      "notes": "仲脉承㞧支，大父李周达"
+      "notes": "仲脉承㞧支，大父李周达",
+      "fatherId": "phantom_zhong_gen15_zhouda_son"
     },
     "gen16_liyujia": {
       "id": "gen16_liyujia",
@@ -1671,7 +1698,8 @@
       "aliases": [
         "裘儿"
       ],
-      "notes": "仲脉承㞧支，大父李周达"
+      "notes": "仲脉承㞧支，大父李周达",
+      "fatherId": "phantom_zhong_gen15_zhouda_son"
     },
     "gen16_lizhier": {
       "id": "gen16_lizhier",
@@ -1727,6 +1755,102 @@
       "isAdoptedInto": "shu",
       "fatherId": "gen11_liyuanqin",
       "adoptedFatherId": "gen11_liyuanqin"
+    },
+    "gen14_libaotuo": {
+      "id": "gen14_libaotuo",
+      "name": "李宝驮",
+      "gender": "male",
+      "generation": 14,
+      "branch": "bo",
+      "status": "alive",
+      "char": "周",
+      "childIds": [
+        {
+          "id": "gen15_liquewan"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "伯脉小宗"
+      ],
+      "notes": "凡人，系李叶生之子李谢文一脉的过继后人，李阙宛生父"
+    },
+    "gen12_lifuchao": {
+      "id": "gen12_lifuchao",
+      "name": "李赴潮",
+      "gender": "male",
+      "generation": 12,
+      "branch": "shu",
+      "status": "alive",
+      "char": "曦",
+      "cultivation": {
+        "realm": "练气"
+      },
+      "title": [
+        "叔脉"
+      ],
+      "notes": "Fandom Wiki收录的叔脉成员，详情待补。不从曦字偏旁，叔脉男丁偏旁不同。"
+    },
+    "phantom_zhong_gen13_lixie_eldest_son": {
+      "id": "phantom_zhong_gen13_lixie_eldest_son",
+      "name": "李承某",
+      "gender": "male",
+      "generation": 13,
+      "branch": "zhong",
+      "status": "deceased",
+      "char": "承",
+      "fatherId": "gen12_lixie",
+      "childIds": [
+        {
+          "id": "gen14_lizhouda"
+        },
+        {
+          "id": "gen14_lizhoufang"
+        },
+        {
+          "id": "gen14_lizhouyang"
+        },
+        {
+          "id": "gen14_lizhouken",
+          "isAdopted": true
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "渊笃西邸"
+      ],
+      "notes": "李曦遏长子，李承㞧亲哥哥，全名未载。早亡。",
+      "isPhantom": true
+    },
+    "phantom_zhong_gen15_zhouda_son": {
+      "id": "phantom_zhong_gen15_zhouda_son",
+      "name": "李绛某",
+      "gender": "male",
+      "generation": 15,
+      "branch": "zhong",
+      "status": "alive",
+      "char": "绛",
+      "fatherId": "gen14_lizhouda",
+      "childIds": [
+        {
+          "id": "gen16_liyuyao"
+        },
+        {
+          "id": "gen16_liyujia"
+        }
+      ],
+      "cultivation": {
+        "realm": "凡人"
+      },
+      "title": [
+        "承㞧支"
+      ],
+      "notes": "李周达之子，李语遥/李语迦之父",
+      "isPhantom": true
     }
   }
 }
