@@ -255,7 +255,7 @@ p("gen12_liximing", "李曦明", 12, "male", "bo", char="曦", realm="紫府",
   title=["昭景真人"], dao_hao="昭景",
   spouse="安氏（正妻）、孟灼云（妾室）",
   father="gen11_liyuanping", mother="任氏女",
-  children=["gen13_lichengzhi"], is_core=True,
+  children=["gen13_lichengzhi", "gen13_lichenghui"], is_core=True,
   notes="术神通成就紫府，李家唯一紫府修士，斩杀大蛟参渌馥清算九世血仇，从日部")
 
 p("gen12_lixizhi", "李曦治", 12, "male", "ji", char="曦",

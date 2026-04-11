@@ -14,11 +14,11 @@ interface PersonCardProps {
   isBloodlineFaded?: boolean;
   isHovered?: boolean;
   isPhantom?: boolean;
-  hasCollapsedChildren?: boolean;
-  collapsedDescendantCount?: number;
-  isCollapsed?: boolean;
+  // [折叠功能已暂时注释] hasCollapsedChildren?: boolean;
+  // [折叠功能已暂时注释] collapsedDescendantCount?: number;
+  // [折叠功能已暂时注释] isCollapsed?: boolean;
   onClick: (id: string) => void;
-  onToggleCollapse?: () => void;
+  // [折叠功能已暂时注释] onToggleCollapse?: () => void;
 }
 
 const RealmBadge = ({ realm }: { realm: Realm }) => {
@@ -44,11 +44,11 @@ export const PersonCard = memo(function PersonCard({
   isBloodlineFaded = false,
   isHovered = false,
   isPhantom = false,
-  hasCollapsedChildren = false,
-  collapsedDescendantCount = 0,
-  isCollapsed = false,
+  // [折叠功能已暂时注释] hasCollapsedChildren = false,
+  // [折叠功能已暂时注释] collapsedDescendantCount = 0,
+  // [折叠功能已暂时注释] isCollapsed = false,
   onClick,
-  onToggleCollapse,
+  // [折叠功能已暂时注释] onToggleCollapse,
 }: PersonCardProps) {
   const isFemale = person.gender === 'female';
   const isDeceased = person.status === 'deceased';
@@ -101,8 +101,8 @@ export const PersonCard = memo(function PersonCard({
         </div>
       </div>
 
-      {/* 折叠/展开按钮 — 独立于卡片下方，更醒目更容易点击 */}
-      {hasCollapsedChildren && !isCollapsed && (
+      {/* [折叠功能已暂时注释] 折叠/展开按钮 — 独立于卡片下方，更醒目更容易点击 */}
+      {/* {hasCollapsedChildren && !isCollapsed && (
         <button
           className="expand-btn"
           onClick={(e) => { e.stopPropagation(); onToggleCollapse?.(); }}
@@ -121,7 +121,7 @@ export const PersonCard = memo(function PersonCard({
           <span className="expand-btn-icon">▴</span>
           <span className="expand-btn-text">收起</span>
         </button>
-      )}
+      )} */}
     </div>
   );
 });
