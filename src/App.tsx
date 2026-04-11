@@ -70,26 +70,8 @@ export default function App() {
     return map;
   }, [allPersons]);
 
-  /** 某个可见节点有多少个后代被折叠隐藏了 */
-  const getHiddenDescendantCount = useCallback((id: string): number => {
-    if (viewMode !== 'full' && hiddenInCompactMode.size > 0) {
-      let count = 0;
-      const collectHidden = (pid: string) => {
-        const p = allPersons[pid];
-        if (!p?.childIds) return;
-        for (const child of p.childIds) {
-          if (hiddenInCompactMode.has(child.id)) count++;
-          // 即使子节点没被隐藏，它的后代可能也被隐藏
-          collectHidden(child.id);
-        }
-      };
-      collectHidden(id);
-      return count;
-    }
-    return 0;
-  }, [allPersons, viewMode, hiddenInCompactMode]);
-
   // ---------- 折叠模式：判定哪些节点应被隐藏（compact 模式） ----------
+  // 注意：必须定义在 getHiddenDescendantCount 之前，后者依赖此变量
   const hiddenInCompactMode = useMemo(() => {
     if (viewMode === 'full') return new Set<string>();
     const hidden = new Set<string>();
@@ -119,6 +101,25 @@ export default function App() {
     }
     return hidden;
   }, [viewMode, expandedBranches, allPersons]);
+
+  /** 某个可见节点有多少个后代被折叠隐藏了 */
+  const getHiddenDescendantCount = useCallback((id: string): number => {
+    if (viewMode !== 'full' && hiddenInCompactMode.size > 0) {
+      let count = 0;
+      const collectHidden = (pid: string) => {
+        const p = allPersons[pid];
+        if (!p?.childIds) return;
+        for (const child of p.childIds) {
+          if (hiddenInCompactMode.has(child.id)) count++;
+          // 即使子节点没被隐藏，它的后代可能也被隐藏
+          collectHidden(child.id);
+        }
+      };
+      collectHidden(id);
+      return count;
+    }
+    return 0;
+  }, [allPersons, viewMode, hiddenInCompactMode]);
 
   // ---------- 折叠 toggle 回调 ----------
   const handleToggleCollapse = useCallback((id: string) => {
