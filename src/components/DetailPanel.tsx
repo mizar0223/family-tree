@@ -68,7 +68,7 @@ export const DetailPanel = memo(function DetailPanel({ person, allPersons, onClo
           )}
 
           {/* 修行档案 */}
-          {cul && cul.realm !== 'mortal' && (
+          {cul && cul.realm !== Realm.MORTAL && (
             <section className="panel-section">
               <h3 className="section-label">⚡ 修行档案</h3>
               <div className="cultivation-grid">

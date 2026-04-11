@@ -31,8 +31,7 @@ const PADDING_X = 30;
 const GEN_LABEL_W = 72;
 
 // layout 是静态数据的纯函数结果，提升为模块级常量，避免 useMemo([], []) 的误导性写法
-const layout = computeLayout(genealogyData as Parameters<typeof computeLayout>[0]);
-
+const layout = computeLayout(genealogyData as unknown as Parameters<typeof computeLayout>[0]);
 export default function App() {
   // ---------- 状态 ----------
   const [selectedId, setSelectedId] = useState<string | null>(null);

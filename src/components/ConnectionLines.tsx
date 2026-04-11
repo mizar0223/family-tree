@@ -4,7 +4,7 @@
 
 import { memo, useMemo, useCallback } from 'react';
 import type { ConnectionLine, ConnectionGroup, SpouseLink } from '../utils/layoutEngine';
-import type { NodeOffset } from '../App';
+import type { NodeOffset } from '../hooks/useHoverOffsets';
 import type { Person } from '../data/types';
 
 interface ConnectionLinesProps {
@@ -429,7 +429,7 @@ export const ConnectionLines = memo(function ConnectionLines({
                   dur={`${dur}s`}
                   repeatCount="indefinite"
                 >
-                  <mpath href={`#bp-${leafId}`} />
+                  <mpath href={`#bp-${leafId}`} xlinkHref={`#bp-${leafId}`} />
                 </animateMotion>
               </circle>
               {/* 内层光晕 */}
@@ -438,7 +438,7 @@ export const ConnectionLines = memo(function ConnectionLines({
                   dur={`${dur}s`}
                   repeatCount="indefinite"
                 >
-                  <mpath href={`#bp-${leafId}`} />
+                  <mpath href={`#bp-${leafId}`} xlinkHref={`#bp-${leafId}`} />
                 </animateMotion>
               </circle>
               {/* 银白色实心圆点 */}
@@ -447,7 +447,7 @@ export const ConnectionLines = memo(function ConnectionLines({
                   dur={`${dur}s`}
                   repeatCount="indefinite"
                 >
-                  <mpath href={`#bp-${leafId}`} />
+                  <mpath href={`#bp-${leafId}`} xlinkHref={`#bp-${leafId}`} />
                 </animateMotion>
               </circle>
             </g>

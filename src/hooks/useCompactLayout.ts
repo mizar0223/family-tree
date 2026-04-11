@@ -81,10 +81,9 @@ export function useCompactLayout(
       let w = 0;
       for (const { id } of nodes) {
         const person = allPersons[id];
-        const hasVisibleSpouse = person?.spouses?.some(s => visibleIds.has(s.id)) ?? false;
+        const hasVisibleSpouse = (person?.spouses?.length ?? 0) > 0;
         w += SLOT_W + (hasVisibleSpouse ? SPOUSE_SLOT : 0);
-      }
-      genWidths.set(gen, w);
+      }      genWidths.set(gen, w);
     }
 
     let maxGenWidth = 0;
@@ -102,10 +101,9 @@ export function useCompactLayout(
       for (const { id } of nodes) {
         newXMap.set(id, x + CARD_W / 2);
         const person = allPersons[id];
-        const hasVisibleSpouse = person?.spouses?.some(s => visibleIds.has(s.id)) ?? false;
+        const hasVisibleSpouse = (person?.spouses?.length ?? 0) > 0;
         x += SLOT_W + (hasVisibleSpouse ? SPOUSE_SLOT : 0);
-      }
-    }
+      }    }
 
     return { newXMap, totalWidth };
   }, [layout, viewMode, visibleIds, allPersons]);
