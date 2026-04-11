@@ -430,6 +430,7 @@ export default function App() {
 
     // 为每代计算新的紧凑 x 坐标
     const newXMap = new Map<string, number>();
+    let maxTotalX = PADDING_X + GEN_LABEL_W; // 跟踪最宽一代的总宽度
     for (const [, nodes] of genNodes) {
       let x = PADDING_X + GEN_LABEL_W;
       for (const { id } of nodes) {
@@ -439,9 +440,10 @@ export default function App() {
         const hasVisibleSpouse = person?.spouses?.some(s => visibleIds.has(s.id)) ?? false;
         x += SLOT_W + (hasVisibleSpouse ? SPOUSE_SLOT - GAP_X : 0); // 配偶紧挨着
       }
+      if (x > maxTotalX) maxTotalX = x; // 记录最宽一代
     }
 
-    return { newXMap, totalWidth: x + PADDING_X };
+    return { newXMap, totalWidth: maxTotalX + PADDING_X };
   }, [layout, viewMode, visibleIds, allPersons]);
 
   // 获取节点最终 x 坐标（折叠模式用紧凑坐标，全展开用原始坐标）
