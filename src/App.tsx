@@ -456,10 +456,12 @@ export default function App() {
           </div>
         ))}
 
-        {/* 所有节点（扁平渲染） */}
+        {/* 所有节点（扁平渲染，仅渲染可见节点） */}
         {Array.from(layout.nodes.entries()).map(([id, pos]) => {
           const person = allPersons[id];
           if (!person) return null;
+          // 折叠模式：不在 visibleIds 中的节点不渲染
+          if (!visibleIds.has(id)) return null;
 
           const isInBloodline = isHighlightMode && bloodlinePath.has(id);
           const isBloodlineFaded = isHighlightMode && !isInBloodline;
