@@ -31,7 +31,8 @@ export interface ConnectionLine {
 
 /** 一个父节点到其所有子节点的连接组（用于画 T 形连线） */
 export interface ConnectionGroup {
-  parentId: string;
+  groupKey: string;          // 唯一标识（用于 React key）
+  parentId: string;          // 实际父节点 ID（用于可见性检查和偏移）
   parentX: number;
   parentBottomY: number;
   childrenX: number[];
@@ -506,7 +507,7 @@ export function computeLayout(data: GenealogyData): LayoutResult {
     currentY += CARD_H + GAP_Y;
   }
 
-  // 9. 连线组
+  // 9. 连线组（按子节点世代分组，避免跨代差巨大的子节点混在同一组导致 midY 错位）
   const connectionGroups: ConnectionGroup[] = [];
   const connections: ConnectionLine[] = [];
 
@@ -518,41 +519,56 @@ export function computeLayout(data: GenealogyData): LayoutResult {
     if (validKids.length === 0) continue;
 
     const parentBottomY = parentPos.y + CARD_H / 2;
-    const childPositions = validKids.map(kid => nodes.get(kid)!);
-    const childrenTopY = Math.min(...childPositions.map(cp => cp.y - CARD_H / 2));
-    const midY = (parentBottomY + childrenTopY) / 2;
 
-    // 检测这组连线是否全是过继
-    const allAdopted = validKids.every(k => adoptedChildIds.has(k));
-    const hasCrossGen = validKids.some(k => crossGenAdoptions.has(k));
-
-    connectionGroups.push({
-      parentId,
-      parentX: parentPos.x,
-      parentBottomY,
-      childrenX: childPositions.map(cp => cp.x),
-      childrenTopY,
-      childIds: validKids,
-      midY,
-      ...(allAdopted ? { isAdopted: true } : {}),
-      ...(hasCrossGen ? { isCrossGen: true } : {}),
-    });
-
+    // 按子节点世代分组，同世代的子节点共享 T 形横线
+    const genGroups = new Map<number, string[]>();
     for (const kid of validKids) {
-      const childPos = nodes.get(kid)!;
-      const isAdopted = adoptedChildIds.has(kid);
-      const isCrossGen = crossGenAdoptions.has(kid);
-      connections.push({
-        id: `${parentId}_${kid}`,
+      const kidGen = nodes.get(kid)!.generation;
+      if (!genGroups.has(kidGen)) genGroups.set(kidGen, []);
+      genGroups.get(kidGen)!.push(kid);
+    }
+
+    let groupIdx = 0;
+    for (const [, genKids] of genGroups.entries()) {
+      const childPositions = genKids.map(kid => nodes.get(kid)!);
+      const childrenTopY = Math.min(...childPositions.map(cp => cp.y - CARD_H / 2));
+      const midY = (parentBottomY + childrenTopY) / 2;
+
+      // 检测这组连线是否全是过继
+      const allAdopted = genKids.every(k => adoptedChildIds.has(k));
+      const hasCrossGen = genKids.some(k => crossGenAdoptions.has(k));
+
+      connectionGroups.push({
+        groupKey: `${parentId}_gen${genKids[0]}`,
         parentId,
-        childId: kid,
-        x1: parentPos.x,
-        y1: parentBottomY,
-        x2: childPos.x,
-        y2: childPos.y - CARD_H / 2,
-        ...(isAdopted ? { isAdopted: true } : {}),
-        ...(isCrossGen ? { isCrossGen: true } : {}),
+        parentX: parentPos.x,
+        parentBottomY,
+        childrenX: childPositions.map(cp => cp.x),
+        childrenTopY,
+        childIds: genKids,
+        midY,
+        ...(allAdopted ? { isAdopted: true } : {}),
+        ...(hasCrossGen ? { isCrossGen: true } : {}),
       });
+
+      for (const kid of genKids) {
+        const childPos = nodes.get(kid)!;
+        const isAdopted = adoptedChildIds.has(kid);
+        const isCrossGen = crossGenAdoptions.has(kid);
+        connections.push({
+          id: `${parentId}_${kid}`,
+          parentId,
+          childId: kid,
+          x1: parentPos.x,
+          y1: parentBottomY,
+          x2: childPos.x,
+          y2: childPos.y - CARD_H / 2,
+          ...(isAdopted ? { isAdopted: true } : {}),
+          ...(isCrossGen ? { isCrossGen: true } : {}),
+        });
+      }
+
+      groupIdx++;
     }
   }
 

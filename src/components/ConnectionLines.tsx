@@ -122,7 +122,7 @@ export const ConnectionLines = memo(function ConnectionLines({
 
         return (
           <g
-            key={group.parentId}
+            key={group.groupKey}
             className={`conn-group${isGroupHighlighted ? ' conn-hl' : ''}${isGroupFaded ? ' conn-faded' : ''}`}
             style={{ opacity, transition: 'opacity 0.25s ease' }}
           >
