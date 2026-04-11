@@ -4,6 +4,7 @@
 
 import { memo, useMemo } from 'react';
 import type { ConnectionLine, ConnectionGroup, SpouseLink } from '../utils/layoutEngine';
+import type { NodeOffset } from '../App';
 
 interface ConnectionLinesProps {
   connections: ConnectionLine[];
@@ -12,6 +13,7 @@ interface ConnectionLinesProps {
   visibleIds: Set<string>;
   bloodlinePath: Set<string>;
   hoveredId: string | null;
+  nodeOffsets: Map<string, NodeOffset>;
 }
 
 /**
@@ -50,22 +52,36 @@ export const ConnectionLines = memo(function ConnectionLines({
   visibleIds,
   bloodlinePath,
   hoveredId,
+  nodeOffsets,
 }: ConnectionLinesProps) {
   const isHighlightMode = hoveredId !== null && bloodlinePath.size > 0;
 
-  // 过滤正常连线组（非生父关系的）
-  const filtered = useMemo(
-    () => connectionGroups.filter(g =>
+  // 过滤正常连线组（非生父关系的），同时应用偏移
+  const filtered = useMemo(() => {
+    const offsetX = (id: string): number => nodeOffsets.get(id)?.dx ?? 0;
+    return connectionGroups.filter(g =>
       visibleIds.has(g.parentId) && g.childIds.some(cid => visibleIds.has(cid))
-    ),
-    [connectionGroups, visibleIds]
-  );
+    ).map(g => ({
+      ...g,
+      parentX: g.parentX + offsetX(g.parentId),
+      parentBottomY: g.parentBottomY,
+      childrenX: g.childrenX.map((cx, i) => cx + offsetX(g.childIds[i])),
+      childrenTopY: g.childrenTopY,
+    }));
+  }, [connectionGroups, visibleIds, nodeOffsets]);
 
-  // 生父→过继子的灰色虚线（单独渲染）
-  const birthParentLines = useMemo(
-    () => connections.filter(c => c.isBirthParent && visibleIds.has(c.parentId) && visibleIds.has(c.childId)),
-    [connections, visibleIds]
-  );
+  // 生父→过继子的灰色虚线（单独渲染），同时应用偏移
+  const birthParentLines = useMemo(() => {
+    const offsetX = (id: string): number => nodeOffsets.get(id)?.dx ?? 0;
+    return connections.filter(c => c.isBirthParent && visibleIds.has(c.parentId) && visibleIds.has(c.childId))
+    .map(c => ({
+      ...c,
+      x1: c.x1 + offsetX(c.parentId),
+      y1: c.y1,
+      x2: c.x2 + offsetX(c.childId),
+      y2: c.y2,
+    }));
+  }, [connections, visibleIds, nodeOffsets]);
 
   return (
     <svg className="connection-svg" aria-hidden="true">
@@ -180,19 +196,23 @@ export const ConnectionLines = memo(function ConnectionLines({
       })}
 
       {/* 配偶连接横线（赘婿） */}
-      {spouseLinks.map((link, i) => (
-        <line
-          key={`spouse-${i}`}
-          x1={link.personX}
-          y1={link.y}
-          x2={link.spouseX}
-          y2={link.y}
-          stroke="#b8963a"
-          strokeWidth={1}
-          strokeDasharray="4 3"
-          opacity={0.6}
-        />
-      ))}
+      {spouseLinks.map((link, i) => {
+        // 配偶连线也应用偏移（需要找到对应的节点 ID）
+        // spouseLinks 没有携带 ID，暂时不做偏移（赘婿节点一般不在子树内）
+        return (
+          <line
+            key={`spouse-${i}`}
+            x1={link.personX}
+            y1={link.y}
+            x2={link.spouseX}
+            y2={link.y}
+            stroke="#b8963a"
+            strokeWidth={1}
+            strokeDasharray="4 3"
+            opacity={0.6}
+          />
+        );
+      })}
     </svg>
   );
 });
