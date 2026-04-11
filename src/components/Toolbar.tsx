@@ -11,13 +11,15 @@ interface ToolbarProps {
   onFiltersChange: (f: FilterState) => void;
   totalPersons: number;
   visibleCount: number;
+  viewMode?: 'full' | 'compact';
+  onViewModeChange?: (mode: 'full' | 'compact') => void;
 }
 
 const BRANCHES: (Branch | 'all')[] = ['all', 'bo', 'zhong', 'shu', 'ji'];
 const GENDER_OPTS = ['all', 'male', 'female'] as const;
 const REALM_OPTS: (Realm | 'all')[] = ['all', 'mortal', 'tai_xi', 'lian_qi', 'zhu_ji', 'zi_fu'];
 
-export function Toolbar({ filters, onFiltersChange, totalPersons, visibleCount }: ToolbarProps) {
+export function Toolbar({ filters, onFiltersChange, totalPersons, visibleCount, viewMode = 'full', onViewModeChange }: ToolbarProps) {
   const [searchFocused, setSearchFocused] = useState(false);
 
   return (
@@ -87,6 +89,17 @@ export function Toolbar({ filters, onFiltersChange, totalPersons, visibleCount }
         <div className="stat-badge">
           <span className="stat-num">{visibleCount}</span> / {totalPersons} 人
         </div>
+
+        {/* 模式切换按钮 */}
+        {onViewModeChange && (
+          <button
+            className="view-mode-btn"
+            onClick={() => onViewModeChange(viewMode === 'full' ? 'compact' : 'full')}
+            title={viewMode === 'full' ? '切换到缩起模式' : '切换到全展开模式'}
+          >
+            {viewMode === 'full' ? '⊟ 缩起' : '⊞ 全展开'}
+          </button>
+        )}
       </div>
     </div>
   );

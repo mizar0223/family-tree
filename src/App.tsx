@@ -33,11 +33,18 @@ export interface NodeOffset {
   dy: number;
 }
 
+/** 缩起模式：默认展开到的最大世代（十世） */
+const COMPACT_MAX_GEN = 10;
+
 export default function App() {
   // ---------- 状态 ----------
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+
+  // 折叠模式
+  const [viewMode, setViewMode] = useState<'full' | 'compact'>('compact');
+  const [expandedBranches, setExpandedBranches] = useState<Set<string>>(new Set());
 
   // ---------- 布局计算（含虚拟节点注入） ----------
   const layout = useMemo(() => computeLayout(genealogyData), []);
@@ -45,11 +52,90 @@ export default function App() {
   // 布局引擎已注入虚拟父节点和赘婿处理，直接使用完整人物表
   const allPersons = layout.allPersons;
 
-  // ---------- 筛选逻辑 ----------
+  // ---------- 折叠模式：后代计数 ----------
+  const descendantCountMap = useMemo(() => {
+    const map = new Map<string, number>();
+    const count = (id: string): number => {
+      if (map.has(id)) return map.get(id)!;
+      const p = allPersons[id];
+      if (!p?.childIds || p.childIds.length === 0) { map.set(id, 0); return 0; }
+      let total = 0;
+      for (const child of p.childIds) {
+        total += 1 + count(child.id);
+      }
+      map.set(id, total);
+      return total;
+    };
+    for (const id of Object.keys(allPersons)) count(id);
+    return map;
+  }, [allPersons]);
+
+  /** 某个可见节点有多少个后代被折叠隐藏了 */
+  const getHiddenDescendantCount = useCallback((id: string): number => {
+    if (viewMode !== 'full' && hiddenInCompactMode.size > 0) {
+      let count = 0;
+      const collectHidden = (pid: string) => {
+        const p = allPersons[pid];
+        if (!p?.childIds) return;
+        for (const child of p.childIds) {
+          if (hiddenInCompactMode.has(child.id)) count++;
+          // 即使子节点没被隐藏，它的后代可能也被隐藏
+          collectHidden(child.id);
+        }
+      };
+      collectHidden(id);
+      return count;
+    }
+    return 0;
+  }, [allPersons, viewMode, hiddenInCompactMode]);
+
+  // ---------- 折叠模式：判定哪些节点应被隐藏（compact 模式） ----------
+  const hiddenInCompactMode = useMemo(() => {
+    if (viewMode === 'full') return new Set<string>();
+    const hidden = new Set<string>();
+    const isExpanded = (id: string): boolean => {
+      if (expandedBranches.has(id)) return true;
+      const person = allPersons[id];
+      if (!person) return false;
+      if (person.generation <= COMPACT_MAX_GEN) return true;
+      return false;
+    };
+    const shouldHide = (id: string): boolean => {
+      if (hidden.has(id)) return true;
+      const person = allPersons[id];
+      if (!person) return false;
+      // gen <= COMPACT_MAX_GEN 始终可见
+      if (person.generation <= COMPACT_MAX_GEN) return false;
+      // 检查是否被展开的祖先覆盖
+      let current = person.fatherId || person.adoptedFatherId;
+      while (current) {
+        if (isExpanded(current)) return false;
+        current = allPersons[current]?.fatherId || allPersons[current]?.adoptedFatherId;
+      }
+      return true;
+    };
+    for (const id of Object.keys(allPersons)) {
+      if (shouldHide(id)) hidden.add(id);
+    }
+    return hidden;
+  }, [viewMode, expandedBranches, allPersons]);
+
+  // ---------- 折叠 toggle 回调 ----------
+  const handleToggleCollapse = useCallback((id: string) => {
+    setExpandedBranches(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  }, []);
+
+  // ---------- 筛选逻辑（含折叠模式隐藏） ----------
   const visibleIds = useMemo(() => {
     const ids = new Set<string>();
 
     for (const [id, person] of Object.entries(allPersons)) {
+      // 折叠模式下隐藏的节点直接跳过
+      if (hiddenInCompactMode.has(id)) continue;
       if (filters.branch !== 'all' && person.branch !== filters.branch) continue;
       if (filters.gender !== 'all' && person.gender !== filters.gender) continue;
       if (filters.realm !== 'all' && (!person.cultivation || person.cultivation.realm !== filters.realm)) continue;
@@ -80,7 +166,7 @@ export default function App() {
     }
 
     return ids;
-  }, [filters, allPersons, layout]);
+  }, [filters, allPersons, layout, hiddenInCompactMode]);
 
   const dimmedIds = useMemo(() => {
     if (filters.searchQuery || filters.branch !== 'all' || filters.gender !== 'all' || filters.realm !== 'all') {
@@ -336,6 +422,8 @@ export default function App() {
           onFiltersChange={setFilters}
           totalPersons={genealogyData.meta.totalPersons}
           visibleCount={visibleIds.size}
+          viewMode={viewMode}
+          onViewModeChange={setViewMode}
         />
       </header>
 
@@ -396,7 +484,11 @@ export default function App() {
                 isBloodlineFaded={isBloodlineFaded}
                 isHovered={hoveredId === id}
                 isPhantom={pos.isPhantom || false}
+                hasCollapsedChildren={viewMode === 'compact' && !hiddenInCompactMode.has(id) && getHiddenDescendantCount(id) > 0}
+                collapsedDescendantCount={getHiddenDescendantCount(id)}
+                isCollapsed={false}
                 onClick={handleSelect}
+                onToggleCollapse={() => handleToggleCollapse(id)}
               />
             </div>
           );

@@ -14,7 +14,11 @@ interface PersonCardProps {
   isBloodlineFaded?: boolean;
   isHovered?: boolean;
   isPhantom?: boolean;
+  hasCollapsedChildren?: boolean;
+  collapsedDescendantCount?: number;
+  isCollapsed?: boolean;
   onClick: (id: string) => void;
+  onToggleCollapse?: () => void;
 }
 
 const RealmBadge = ({ realm }: { realm: Realm }) => {
@@ -40,7 +44,11 @@ export const PersonCard = memo(function PersonCard({
   isBloodlineFaded = false,
   isHovered = false,
   isPhantom = false,
+  hasCollapsedChildren = false,
+  collapsedDescendantCount = 0,
+  isCollapsed = false,
   onClick,
+  onToggleCollapse,
 }: PersonCardProps) {
   const isFemale = person.gender === 'female';
   const isDeceased = person.status === 'deceased';
@@ -88,6 +96,15 @@ export const PersonCard = memo(function PersonCard({
             <RealmBadge realm={person.cultivation.realm} />
           )}
           {person.daoName && <span className="card-daoname">{person.daoName}</span>}
+          {hasCollapsedChildren && (
+            <button
+              className="collapse-badge"
+              onClick={(e) => { e.stopPropagation(); onToggleCollapse?.(); }}
+              title={`展开 ${collapsedDescendantCount} 个后代`}
+            >
+              ▾ +{collapsedDescendantCount}
+            </button>
+          )}
         </div>
       </div>
     </div>
