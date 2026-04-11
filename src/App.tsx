@@ -416,8 +416,9 @@ export default function App() {
     if (!layout) return null;
     if (viewMode === 'full') return null; // 全展开模式不需要压缩
 
-    const SLOT_W = CARD_W + GAP_X; // 148
+    // 使用已有的常量（SLOT_W = CARD_W + 28 已在文件顶部定义）
     const SPOUSE_SLOT = CARD_W + 28; // 配偶占用宽度
+    // 注意：紧凑布局中配偶紧挨着人物卡片，额外宽度 = 配偶卡片宽（不需要额外间距）
 
     // 按代分组可见节点，保持原始顺序
     const genNodes = new Map<number, Array<{ id: string; pos: typeof layout.nodes extends Map<string, infer T> ? T : never }>>();
@@ -438,7 +439,7 @@ export default function App() {
         // 如果此人有配偶且配偶也可见，额外加配偶槽宽
         const person = allPersons[id];
         const hasVisibleSpouse = person?.spouses?.some(s => visibleIds.has(s.id)) ?? false;
-        x += SLOT_W + (hasVisibleSpouse ? SPOUSE_SLOT - GAP_X : 0); // 配偶紧挨着
+        x += SLOT_W + (hasVisibleSpouse ? SPOUSE_SLOT : 0); // 配偶紧挨着
       }
       if (x > maxTotalX) maxTotalX = x; // 记录最宽一代
     }
