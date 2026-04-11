@@ -455,16 +455,18 @@ export const ConnectionLines = memo(function ConnectionLines({
         });
       })()}
 
-      {/* 配偶连接横线（赘婿） */}
+      {/* 配偶连接横线（婚姻线） */}
       {spouseLinks.map((link, i) => {
-        // 配偶连线也应用偏移（需要找到对应的节点 ID）
-        // spouseLinks 没有携带 ID，暂时不做偏移（赘婿节点一般不在子树内）
+        // 通过 spouseId 查配偶节点偏移，通过 spouseOfId 查李氏成员偏移
+        const spouseDx = link.spouseId ? (nodeOffsets.get(link.spouseId)?.dx ?? 0) : 0;
+        const partnerId = link.spouseId && allPersons ? allPersons[link.spouseId]?.spouseOfId : undefined;
+        const partnerDx = partnerId ? (nodeOffsets.get(partnerId)?.dx ?? 0) : 0;
         return (
           <line
             key={`spouse-${i}`}
-            x1={link.personX}
+            x1={link.personX + partnerDx}
             y1={link.y}
-            x2={link.spouseX}
+            x2={link.spouseX + spouseDx}
             y2={link.y}
             stroke="#b8963a"
             strokeWidth={1}

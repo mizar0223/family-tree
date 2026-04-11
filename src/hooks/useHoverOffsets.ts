@@ -153,6 +153,18 @@ export function useHoverOffsets(
     // 从 hover 节点开始向下递归布局子孙
     assignSubtreeX(hoveredId, hoveredX);
 
+    // === 配偶节点同步偏移 ===
+    // 配偶节点的 X 坐标在布局引擎中是相对于其 spouseOfId（李氏成员）静态计算的，
+    // 因此当李氏成员获得 hover 偏移时，其所有配偶节点必须继承相同的 dx。
+    for (const [id, person] of Object.entries(allPersons)) {
+      if ((person.isSpouseNode || person.isExternal) && person.spouseOfId) {
+        const partnerOffset = offsets.get(person.spouseOfId);
+        if (partnerOffset && Math.abs(partnerOffset.dx) > 0.5) {
+          offsets.set(id, { dx: partnerOffset.dx, dy: 0 });
+        }
+      }
+    }
+
     return offsets;
   }, [hoveredId, layout, allPersons]);
 }

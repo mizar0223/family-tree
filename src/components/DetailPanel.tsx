@@ -5,6 +5,7 @@
 import { memo, useEffect } from 'react';
 import type { Person } from '../data/types';
 import { Realm, BRANCH_LABELS, REALM_ORDER } from '../data/types';
+import { inferLegitimacy, getSpousePartner, getChildrenByMother } from '../utils/spouseUtils';
 
 interface DetailPanelProps {
   person: Person | null;
@@ -137,43 +138,117 @@ export const DetailPanel = memo(function DetailPanel({ person, allPersons, onClo
                 <RelationItem label="嗣父（过继）" id={person.adoptedFatherId} allPersons={allPersons} onNav={onNavigate} />
               )}
 
+              {/* 嫡庶出身（子女自身面板中显示） */}
+              {person.fatherId && person.motherName && (() => {
+                const father = allPersons[person.fatherId];
+                if (!father) return null;
+                const legitimacy = inferLegitimacy(person, father);
+                if (!legitimacy) return null;
+                return (
+                  <div className="relation-item">
+                    <span className="rel-label">出身</span>
+                    <span className={`legitimacy-badge ${legitimacy}`}>
+                      {legitimacy === 'legitimate' ? '嫡出' : '庶出'}
+                    </span>
+                  </div>
+                );
+              })()}
+
               {/* 配偶 */}
               {person.spouses?.length > 0 && (
                 <div className="relation-group">
                   <span className="rel-label">配偶</span>
                   <div className="rel-list">
                     {person.spouses.map((s, i) => (
-                      <span key={i} className={`spouse-tag ${s.role}`}>
-                        {s.name}{s.role === 'concubine' ? '（妾）' : s.role === 'husband' ? '（赘婿）' : ''}
-                        {s.note && <small className="note">{s.note}</small>}
-                      </span>
+                      s.personId && allPersons[s.personId] ? (
+                        <span
+                          key={i}
+                          className={`spouse-tag ${s.role} clickable-spouse`}
+                          onClick={() => onNavigate(s.personId!)}
+                          title="点击查看配偶详情"
+                        >
+                          {s.name}{s.role === 'concubine' ? '（妾）' : s.role === 'husband' ? '（赘婿）' : ''}
+                          {s.note && <small className="note">{s.note}</small>}
+                        </span>
+                      ) : (
+                        <span key={i} className={`spouse-tag ${s.role}`}>
+                          {s.name}{s.role === 'concubine' ? '（妾）' : s.role === 'husband' ? '（赘婿）' : ''}
+                          {s.note && <small className="note">{s.note}</small>}
+                        </span>
+                      )
                     ))}
                   </div>
                 </div>
               )}
+
+              {/* 配偶节点：显示其配偶关系 */}
+              {person.isSpouseNode && person.spouseOfId && (() => {
+                const partner = allPersons[person.spouseOfId];
+                if (!partner) return null;
+                const roleLabel = person.spouseRole === 'concubine' ? '妾室' : person.spouseRole === 'husband' ? '赘婿' : '正妻';
+                return (
+                  <>
+                    <div className="relation-item clickable" onClick={() => onNavigate(person.spouseOfId!)}>
+                      <span className="rel-label">配偶</span>
+                      <span className="rel-name link-name" title="点击跳转查看">{partner.name}</span>
+                      <span className="spouse-role-inline">{roleLabel}</span>
+                    </div>
+                  </>
+                );
+              })()}
 
               {/* 子女 */}
               {person.childIds?.length > 0 && (
                 <div className="relation-group">
                   <span className="rel-label">子女</span>
                   <div className="rel-list children-list">
-                    {person.childIds.map((c, i) => (
-                      <RelationItem
-                        key={c.id}
-                        id={c.id}
-                        allPersons={allPersons}
-                        onNav={onNavigate}
-                        suffix={
-                          <>
-                            {c.birthOrder && `#${c.birthOrder}`}
-                            {c.isAdopted && <span className="adopt-mark">过继出</span>}
-                          </>
-                        }
-                      />
-                    ))}
+                    {person.childIds.map((c, i) => {
+                      const child = allPersons[c.id];
+                      const legitimacy = child ? inferLegitimacy(child, person) : null;
+                      return (
+                        <RelationItem
+                          key={c.id}
+                          id={c.id}
+                          allPersons={allPersons}
+                          onNav={onNavigate}
+                          suffix={
+                            <>
+                              {legitimacy && (
+                                <span className={`legitimacy-badge ${legitimacy}`}>
+                                  {legitimacy === 'legitimate' ? '嫡' : '庶'}
+                                </span>
+                              )}
+                              {c.birthOrder && `#${c.birthOrder}`}
+                              {c.isAdopted && <span className="adopt-mark">过继出</span>}
+                            </>
+                          }
+                        />
+                      );
+                    })}
                   </div>
                 </div>
               )}
+
+              {/* 配偶节点：显示所生子女 */}
+              {person.isSpouseNode && (() => {
+                const children = getChildrenByMother(person, allPersons);
+                if (children.length === 0) return null;
+                return (
+                  <div className="relation-group">
+                    <span className="rel-label">所生子女</span>
+                    <div className="rel-list children-list">
+                      {children.map(child => (
+                        <RelationItem
+                          key={child.id}
+                          id={child.id}
+                          allPersons={allPersons}
+                          onNav={onNavigate}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
           </section>
 

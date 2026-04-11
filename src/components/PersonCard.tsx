@@ -14,6 +14,8 @@ interface PersonCardProps {
   isBloodlineFaded?: boolean;
   isHovered?: boolean;
   isPhantom?: boolean;
+  isSpouseCard?: boolean;  // 配偶卡片模式（正妻/妾室）
+  spouseRole?: 'wife' | 'husband' | 'concubine'; // 配偶角色（用于显示徽章）
   // [折叠功能已暂时注释] hasCollapsedChildren?: boolean;
   // [折叠功能已暂时注释] collapsedDescendantCount?: number;
   // [折叠功能已暂时注释] isCollapsed?: boolean;
@@ -44,6 +46,8 @@ export const PersonCard = memo(function PersonCard({
   isBloodlineFaded = false,
   isHovered = false,
   isPhantom = false,
+  isSpouseCard = false,
+  spouseRole,
   // [折叠功能已暂时注释] hasCollapsedChildren = false,
   // [折叠功能已暂时注释] collapsedDescendantCount = 0,
   // [折叠功能已暂时注释] isCollapsed = false,
@@ -69,7 +73,14 @@ export const PersonCard = memo(function PersonCard({
     isBloodlineFaded && 'bloodline-faded',
     isHovered && 'hovered-origin',
     isPhantom && 'phantom',
+    isSpouseCard && 'spouse-card',
+    isSpouseCard && spouseRole === 'concubine' && 'spouse-concubine',
   ].filter(Boolean).join(' ');
+
+  // 配偶角色徽章文字
+  const spouseBadge = isSpouseCard
+    ? (spouseRole === 'concubine' ? '妾' : spouseRole === 'husband' ? '赘婿' : '正妻')
+    : null;
 
   return (
     <div className="tree-node-wrapper">
@@ -97,6 +108,8 @@ export const PersonCard = memo(function PersonCard({
               <RealmBadge realm={person.cultivation.realm} />
             )}
             {person.daoName && <span className="card-daoname">{person.daoName}</span>}
+            {/* 配偶角色徽章 */}
+            {spouseBadge && <span className="spouse-role-badge">{spouseBadge}</span>}
           </div>
         </div>
       </div>

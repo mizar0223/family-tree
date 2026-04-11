@@ -58,6 +58,7 @@ export interface Spouse {
   name: string;
   role: 'wife' | 'husband' | 'concubine'; // 正妻 / 赘婿 / 妾室
   note?: string;
+  personId?: string;  // 关联独立配偶档案的 Person ID（有值则在树上渲染卡片）
 }
 
 /** 子嗣引用 */
@@ -112,7 +113,10 @@ export interface Person {
   // 特殊标记
   isAdoptedInto?: Branch; // 从其他脉过继到当前脉
   isExternal?: boolean;   // 外姓人物（赘婿等）
-  specialTag?: string;    // 特殊标签（如"三世轮回"、"存活未归"）
+  isSpouseNode?: boolean; // 配偶节点（非李氏家族成员，通过 personId 关联）
+  spouseRole?: 'wife' | 'husband' | 'concubine'; // 配偶节点的角色（正妻/赘婿/妾室）
+  spouseOfId?: string;    // 配偶节点所属的李氏成员 ID
+  specialTag?: string;    // 特殊标签（如"身份未详"）
 }
 
 /** 世代数据（该代所有人物的有序列表） */

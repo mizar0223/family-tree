@@ -48,6 +48,8 @@ export interface SpouseLink {
   personX: number;
   spouseX: number;
   y: number;    // 中心 Y
+  spouseId?: string;   // 配偶节点 ID（有 personId 的配偶）
+  spouseRole?: 'wife' | 'husband' | 'concubine'; // 配偶角色
 }
 
 /** 布局引擎返回值 */
@@ -130,11 +132,11 @@ function injectPhantomNodes(
     Object.keys(result).filter(id => result[id].isExternal)
   );
 
-  // 找孤儿（无 fatherId、非始祖世代、非赘婿、非过继人物）
+  // 找孤儿（无 fatherId、非始祖世代、非赘婿、非过继人物、非配偶节点）
   // 过继人物已有 fatherId 或 adoptedFatherId，不需要虚拟链条
   const orphans: Person[] = [];
   for (const [id, p] of Object.entries(result)) {
-    if (!p.fatherId && p.generation > minGen && !externalIds.has(id) && !p.adoptedFatherId) {
+    if (!p.fatherId && p.generation > minGen && !externalIds.has(id) && !p.adoptedFatherId && !p.isSpouseNode) {
       orphans.push(p);
     }
   }
@@ -248,17 +250,18 @@ function injectPhantomNodes(
   return result;
 }
 
-// ---------- 赘婿处理 ----------
+// ---------- 赘婿/配偶节点处理 ----------
 
 /**
- * 找出所有赘婿(isExternal)，返回 spouseId→配偶Id 的映射
+ * 找出所有配偶节点（赘婿 isExternal + 独立档案配偶 isSpouseNode），
+ * 返回 spouseNodeId → 李氏成员Id 的映射
  */
 function findSpouseMapping(persons: Record<string, Person>): Map<string, string> {
   const map = new Map<string, string>();
 
   for (const [id, p] of Object.entries(persons)) {
+    // 旧逻辑：赘婿（isExternal）通过 spouses[0].name 反查
     if (p.isExternal && p.spouses && p.spouses.length > 0) {
-      // 找配偶的 ID
       const spouseName = p.spouses[0].name;
       const spouseEntry = Object.entries(persons).find(
         ([, sp]) => sp.name === spouseName
@@ -266,6 +269,10 @@ function findSpouseMapping(persons: Record<string, Person>): Map<string, string>
       if (spouseEntry) {
         map.set(id, spouseEntry[0]);
       }
+    }
+    // 新逻辑：独立档案配偶节点（isSpouseNode）通过 spouseOfId 直接关联
+    if (p.isSpouseNode && p.spouseOfId && persons[p.spouseOfId]) {
+      map.set(id, p.spouseOfId);
     }
   }
 
@@ -374,16 +381,36 @@ export function computeLayout(data: GenealogyData): LayoutResult {
     return branchOrder(pa.branch) - branchOrder(pb.branch);
   });
 
-  // 5. 构建赘婿的反向映射：被配偶的ID → 赘婿ID
-  const hasSpouseMap = new Map<string, string>();
+  // 5. 构建赘婿的反向映射：被配偶的ID → [配偶节点ID列表]（支持多配偶）
+  // 排列顺序：正妻(wife)优先，妾室(concubine)依次向外，赘婿(husband)最后
+  const hasSpouseMap = new Map<string, string[]>();
   for (const [spouseId, partnerId] of spouseMap.entries()) {
-    hasSpouseMap.set(partnerId, spouseId);
+    const existing = hasSpouseMap.get(partnerId) || [];
+    existing.push(spouseId);
+    hasSpouseMap.set(partnerId, existing);
+  }
+  // 对每个李氏成员的配偶列表按角色排序：wife → concubine → husband
+  const roleOrder = (id: string): number => {
+    const p = persons[id];
+    if (!p) return 99;
+    if (p.isExternal) return 2; // 赘婿
+    const role = p.spouseRole;
+    if (role === 'wife') return 0;
+    if (role === 'concubine') return 1;
+    return 2;
+  };
+  for (const [partnerId, spouseIds] of hasSpouseMap.entries()) {
+    spouseIds.sort((a, b) => roleOrder(a) - roleOrder(b));
+    hasSpouseMap.set(partnerId, spouseIds);
   }
 
-  // 计算节点自身占用宽度（含配偶卡片）
+  // 计算节点自身占用宽度（含所有配偶卡片）
+  // 仅用于叶子节点或子树宽度的初始估算；
+  // 当节点有子节点时，buildSubTree 末尾会用真实 relX 重新修正 treeWidth。
   function selfWidth(id: string): number {
-    const extraForSpouse = hasSpouseMap.has(id) ? CARD_W + SPOUSE_GAP : 0;
-    return SLOT_W + extraForSpouse;
+    const spouseCount = hasSpouseMap.get(id)?.length ?? 0;
+    const extraForSpouses = spouseCount > 0 ? spouseCount * (CARD_W + SPOUSE_GAP) : 0;
+    return SLOT_W + extraForSpouses;
   }
 
   // 6. 递归构建子树
@@ -406,7 +433,7 @@ export function computeLayout(data: GenealogyData): LayoutResult {
     const childTrees = kids.map(kid => buildSubTree(kid));
     const gaps = childTrees.length > 1 ? (childTrees.length - 1) * SIBLING_GAP : 0;
     const totalChildrenWidth = childTrees.reduce((sum, c) => sum + c.width, 0) + gaps;
-    const treeWidth = Math.max(myWidth, totalChildrenWidth);
+    let treeWidth = Math.max(myWidth, totalChildrenWidth);
 
     const childGroupLeft = (treeWidth - totalChildrenWidth) / 2;
     let acc = childGroupLeft;
@@ -420,6 +447,22 @@ export function computeLayout(data: GenealogyData): LayoutResult {
     const firstCenter = childCenters[0];
     const lastCenter = childCenters[childCenters.length - 1];
     const parentRelX = (firstCenter + lastCenter) / 2;
+
+    // 修正 treeWidth：当节点有配偶时，配偶卡片排在 parentRelX 右侧，
+    // 实际右边缘可能超出按子节点宽度算出的 treeWidth，需要扩展。
+    const spouseCount = hasSpouseMap.get(id)?.length ?? 0;
+    if (spouseCount > 0) {
+      // 最后一个配偶卡片右边缘（相对子树左边缘）+ SPOUSE_GAP 作为右侧留白
+      const spouseRightEdge = parentRelX
+        + CARD_W / 2                              // 李氏成员右边缘
+        + SPOUSE_GAP                              // 李氏成员与第1个配偶之间的间距
+        + (spouseCount - 1) * (CARD_W + SPOUSE_GAP) // 中间配偶占用
+        + CARD_W                                  // 最后一个配偶卡片宽度
+        + SPOUSE_GAP;                             // 最后一个配偶卡片右侧留白
+      if (spouseRightEdge > treeWidth) {
+        treeWidth = spouseRightEdge;
+      }
+    }
 
     return { id, person: persons[id], children: childTrees, width: treeWidth, relX: parentRelX };
   }
@@ -463,14 +506,21 @@ export function computeLayout(data: GenealogyData): LayoutResult {
     cursor += SLOT_W;
   }
 
-  // 7. 赘婿 X 坐标 = 配偶 X + 卡片宽 + 间距
-  for (const [spouseId, partnerId] of spouseMap.entries()) {
+  // 7. 配偶节点 X 坐标 = 李氏成员 X + CARD_W/2 + SPOUSE_GAP + 依次偏移
+  //    多配偶按排序后的顺序从左到右（紧靠李氏成员右侧起）
+  for (const [partnerId, spouseIds] of hasSpouseMap.entries()) {
     const partnerX = xMap.get(partnerId);
     if (partnerX !== undefined) {
-      xMap.set(spouseId, partnerX + CARD_W + SPOUSE_GAP);
+      for (let i = 0; i < spouseIds.length; i++) {
+        // 第 i 个配偶的中心 X = 李氏成员中心 + CARD_W/2 + SPOUSE_GAP + i*(CARD_W+SPOUSE_GAP) + CARD_W/2
+        const spouseX = partnerX + CARD_W / 2 + SPOUSE_GAP + i * (CARD_W + SPOUSE_GAP) + CARD_W / 2;
+        xMap.set(spouseIds[i], spouseX);
+      }
     } else {
-      xMap.set(spouseId, cursor + SLOT_W / 2);
-      cursor += SLOT_W;
+      for (const sid of spouseIds) {
+        xMap.set(sid, cursor + SLOT_W / 2);
+        cursor += SLOT_W;
+      }
     }
   }
 
@@ -494,7 +544,7 @@ export function computeLayout(data: GenealogyData): LayoutResult {
     for (const person of genPersons) {
       const x = xMap.get(person.id) || 0;
       const isPhantom = person.id.startsWith('phantom_');
-      const isSpouseOf = spouseMap.get(person.id);
+      const isSpouseOf = spouseMap.get(person.id); // 赘婿或配偶节点 → 所属李氏成员 ID
       const pos: NodePosition = {
         id: person.id,
         x,
@@ -632,16 +682,28 @@ export function computeLayout(data: GenealogyData): LayoutResult {
     }
   }
 
-  // 10. 配偶横线
+  // 10. 配偶横线（婚姻线）
+  //     赘婿：李氏女右边缘 → 赘婿左边缘
+  //     正妻/妾室：李氏男右边缘 → 配偶左边缘（多配偶依次串联）
   const spouseLinks: SpouseLink[] = [];
-  for (const [spouseId, partnerId] of spouseMap.entries()) {
-    const sp = nodes.get(spouseId);
+  for (const [partnerId, spouseIds] of hasSpouseMap.entries()) {
     const pp = nodes.get(partnerId);
-    if (sp && pp) {
+    if (!pp) continue;
+    for (let i = 0; i < spouseIds.length; i++) {
+      const sid = spouseIds[i];
+      const sp = nodes.get(sid);
+      if (!sp) continue;
+      const spPerson = persons[sid];
+      // 连线起点：前一个卡片右边缘（第一个是李氏成员，后续是前一个配偶）
+      const fromX = i === 0
+        ? pp.x + CARD_W / 2
+        : (nodes.get(spouseIds[i - 1])?.x ?? pp.x) + CARD_W / 2;
       spouseLinks.push({
-        personX: pp.x + CARD_W / 2,
+        personX: fromX,
         spouseX: sp.x - CARD_W / 2,
         y: pp.y,
+        spouseId: sid,
+        spouseRole: spPerson?.isExternal ? 'husband' : (spPerson?.spouseRole ?? 'wife'),
       });
     }
   }

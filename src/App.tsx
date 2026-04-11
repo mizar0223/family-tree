@@ -91,6 +91,15 @@ export default function App() {
       }
     }
 
+    // 配偶节点：如果其关联的李氏成员可见，则配偶节点也可见
+    for (const [id, person] of Object.entries(allPersons)) {
+      if ((person.isSpouseNode || person.isExternal) && person.spouseOfId) {
+        if (ids.has(person.spouseOfId)) {
+          ids.add(id);
+        }
+      }
+    }
+
     return ids;
   }, [filters, allPersons, layout, hiddenInCompactMode]);
 
@@ -249,6 +258,9 @@ export default function App() {
           const isInBloodline = isHighlightMode && bloodlinePath.has(id);
           const isBloodlineFaded = isHighlightMode && !isInBloodline;
           const offset = hoverOffsets.get(id);
+          // 配偶节点标记
+          const isSpouseCard = person.isSpouseNode === true || person.isExternal === true;
+          const spouseRole = person.isExternal ? 'husband' : person.spouseRole;
 
           return (
             <div
@@ -270,6 +282,8 @@ export default function App() {
                 isBloodlineFaded={isBloodlineFaded}
                 isHovered={hoveredId === id}
                 isPhantom={pos.isPhantom || false}
+                isSpouseCard={isSpouseCard}
+                spouseRole={spouseRole}
                 // hasCollapsedChildren={...}  // 折叠模式已暂时禁用
                 // collapsedDescendantCount={...}
                 // isCollapsed={...}

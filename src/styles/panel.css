@@ -250,39 +250,46 @@
   font-size: 12px;
   min-width: 56px;
   flex-shrink: 0;
+  align-self: start;
+  padding-top: 2px;
 }
 .rel-name { color: var(--text-primary); font-weight: 500; }
 .link-name { color: var(--branch-bo); cursor: pointer; }
 
 .relation-group {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 0 8px;
   margin-top: 4px;
+  align-items: start;
 }
 .rel-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 4px;
-  padding-left: calc(var(--space-sm) + 56px);
+  flex-direction: column;
+  gap: 4px;
 }
 
 .spouse-tag {
   display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 2px 8px;
   border-radius: 10px;
   font-size: 12px;
   background: var(--bg-secondary);
   color: var(--text-primary);
   white-space: nowrap;
+  width: fit-content;
 }
 .spouse-tag.concubine { opacity: 0.75; font-size: 11px; }
-.spose-tag.husband {
+.spouse-tag.husband {
   background: linear-gradient(135deg, #eef3f9, #e0e8f2);
 }
 .spouse-tag .note {
-  display: block;
+  display: inline;
   font-size: 10px;
   color: var(--text-muted);
-  margin-top: 1px;
+  margin-top: 0;
 }
 
 .children-list .relation-item {
@@ -343,4 +350,52 @@
 .footer-hint {
   font-size: 11px;
   color: var(--text-muted);
+}
+
+/* ---------- 嫡庶标识徽章 ---------- */
+.legitimacy-badge {
+  display: inline-block;
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  border-radius: 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.legitimacy-badge.legitimate {
+  background: rgba(80, 120, 180, 0.15);
+  color: #3a5a9a;
+  border: 1px solid rgba(80, 120, 180, 0.30);
+}
+.legitimacy-badge.illegitimate {
+  background: rgba(140, 100, 60, 0.12);
+  color: #7a5a30;
+  border: 1px solid rgba(140, 100, 60, 0.25);
+}
+
+/* ---------- 可点击配偶标签 ---------- */
+.spouse-tag.clickable-spouse {
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.spouse-tag.clickable-spouse:hover {
+  background: rgba(160, 120, 60, 0.18);
+  border-color: rgba(160, 120, 60, 0.50);
+  color: #5a3a10;
+}
+
+/* ---------- 配偶角色内联标签 ---------- */
+.spouse-role-inline {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  border-radius: 3px;
+  background: rgba(160, 120, 60, 0.12);
+  color: #7a5a30;
+  border: 1px solid rgba(160, 120, 60, 0.25);
+  vertical-align: middle;
 }

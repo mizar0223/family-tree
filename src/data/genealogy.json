@@ -91,7 +91,8 @@
       "spouses": [
         {
           "name": "柳氏",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen08_limutian_1"
         }
       ],
       "childIds": [
@@ -128,7 +129,8 @@
       "spouses": [
         {
           "name": "任氏",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen09_lichanghu_1"
         }
       ],
       "childIds": [
@@ -158,7 +160,8 @@
       "spouses": [
         {
           "name": "柳柔绚",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen09_litongya_1"
         }
       ],
       "childIds": [
@@ -191,7 +194,8 @@
       "spouses": [
         {
           "name": "田芸",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen09_lixiangping_1"
         }
       ],
       "childIds": [
@@ -256,12 +260,14 @@
         {
           "name": "窦氏",
           "role": "wife",
-          "note": "正妻"
+          "note": "正妻",
+          "personId": "spouse_gen10_lixuanxuan_1"
         },
         {
           "name": "木芽鹿",
-          "role": "wife",
-          "note": "七夫人"
+          "role": "concubine",
+          "note": "七夫人",
+          "personId": "spouse_gen10_lixuanxuan_2"
         }
       ],
       "childIds": [
@@ -310,7 +316,8 @@
         {
           "name": "卢婉容",
           "role": "wife",
-          "note": "迢云卢家嫡女"
+          "note": "迂云卢家嫡女",
+          "personId": "spouse_gen10_lixuanling_1"
         }
       ],
       "childIds": [
@@ -320,8 +327,7 @@
         {
           "id": "gen11_liyuanyun"
         }
-      ],
-      "cultivation": {
+      ],      "cultivation": {
         "realm": "练气"
       },
       "title": [
@@ -342,8 +348,14 @@
       "motherName": "田芸",
       "spouses": [
         {
+          "name": "江渔女",
+          "role": "wife",
+          "personId": "spouse_gen10_lixuanfeng_0"
+        },
+        {
           "name": "宁和棉",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen10_lixuanfeng_1"
         }
       ],
       "childIds": [
@@ -459,7 +471,8 @@
       "spouses": [
         {
           "name": "任氏女",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen11_liyuanping_1"
         }
       ],
       "childIds": [
@@ -488,7 +501,8 @@
       "spouses": [
         {
           "name": "萧归鸾",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen11_liyuanjiao_1"
         }
       ],
       "childIds": [
@@ -603,6 +617,9 @@
           "id": "gen17_liqingduo"
         }
       ],
+      "cultivation": {
+        "realm": "未知"
+      },
       "notes": "在青池宗成长，表象轻佻纨绔实则隐忍自保"
     },
     "gen11_liyuanyu": {
@@ -662,12 +679,14 @@
         {
           "name": "安氏",
           "role": "wife",
-          "note": "正妻"
+          "note": "正妻",
+          "personId": "spouse_gen12_liximing_1"
         },
         {
           "name": "孟灼云",
           "role": "concubine",
-          "note": "妾室，海外散修炼器师孟泰志之女；因被认为阻碍曦明成紫府之道，被李曦峻私下诛杀"
+          "note": "妾室，海外散修炼器师孟泰志之女；因被认为阻碍曦明成紫府之道，被李曦峻私下诛杀",
+          "personId": "spouse_gen12_liximing_2"
         }
       ],
       "childIds": [
@@ -679,7 +698,8 @@
         }
       ],
       "cultivation": {
-        "realm": "紫府"
+        "realm": "紫府",
+        "subLevel": "真人"
       },
       "title": [
         "昭景真人"
@@ -701,7 +721,8 @@
       "spouses": [
         {
           "name": "杨宵儿",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen12_lixizhi_1"
         }
       ],
       "childIds": [
@@ -709,6 +730,9 @@
           "id": "gen13_lichenghuai"
         }
       ],
+      "cultivation": {
+        "luQi": "彩彻云衢"
+      },
       "title": [
         "天阁霞",
         "究天阁主"
@@ -728,7 +752,8 @@
       "spouses": [
         {
           "name": "田氏",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen12_lixicheng_1"
         }
       ],
       "childIds": [
@@ -736,6 +761,9 @@
           "id": "gen13_lichengliao"
         }
       ],
+      "cultivation": {
+        "realm": "未知"
+      },
       "title": [
         "家主十七年"
       ],
@@ -847,7 +875,8 @@
       "spouses": [
         {
           "name": "胡氏",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen13_lichengliao_1"
         }
       ],
       "childIds": [
@@ -857,7 +886,8 @@
       ],
       "cultivation": {
         "realm": "练气",
-        "subLevel": "巅峰"
+        "subLevel": "巅峰",
+        "method": "先修四品《金殿煌元诀》，后散功转修五品《明华煌元经》"
       },
       "title": [
         "前任家主"
@@ -1047,22 +1077,26 @@
         {
           "name": "许佩玉",
           "role": "concubine",
-          "note": "妾室"
+          "note": "妾室",
+          "personId": "spouse_gen14_lizhouwei_1"
         },
         {
           "name": "安氏",
           "role": "concubine",
-          "note": "妾室"
+          "note": "妾室",
+          "personId": "spouse_gen14_lizhouwei_2"
         },
         {
           "name": "田氏",
           "role": "concubine",
-          "note": "妾室"
+          "note": "妾室",
+          "personId": "spouse_gen14_lizhouwei_3"
         },
         {
           "name": "陈氏",
           "role": "concubine",
-          "note": "妾室"
+          "note": "妾室",
+          "personId": "spouse_gen14_lizhouwei_4"
         }
       ],
       "childIds": [
@@ -1112,7 +1146,8 @@
       "spouses": [
         {
           "name": "夏绶鱼",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen14_lizhouming_1"
         }
       ],
       "cultivation": {
@@ -1136,7 +1171,8 @@
       "spouses": [
         {
           "name": "庞云轻",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen14_lizhouluo_1"
         }
       ],
       "childIds": [
@@ -1428,7 +1464,8 @@
       "spouses": [
         {
           "name": "杨阗幽",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen15_lijiangliang_1"
         }
       ],
       "cultivation": {
@@ -1571,7 +1608,8 @@
       "spouses": [
         {
           "name": "司勋会",
-          "role": "wife"
+          "role": "husband",
+          "personId": "spouse_gen15_liquyi_1"
         }
       ],
       "cultivation": {
@@ -1614,6 +1652,9 @@
         "天素子",
         "阵道奇才"
       ],
+      "aliases": [
+        "天素子"
+      ],
       "notes": "三世轮回，身合秘境玄韬化为鬼神，寿命八百年以上。表面练气五层，暗中仙基\"神布序\"（兜玄司天道统），秘境内紫府初期实力。远变真人刘长迭记名弟子。",
       "isCore": true,
       "specialTag": "三世轮回"
@@ -1644,7 +1685,8 @@
       "spouses": [
         {
           "name": "丁予菁",
-          "role": "wife"
+          "role": "wife",
+          "personId": "spouse_gen16_lisuihuan_1"
         }
       ],
       "cultivation": {
@@ -1916,6 +1958,306 @@
       "char": "元",
       "fatherId": "phantom_bo_gen16_jiangzong_child",
       "notes": "绛宗孙女，萧家联姻候选人"
+    },
+    "spouse_gen15_liquyi_1": {
+      "id": "spouse_gen15_liquyi_1",
+      "name": "司勋会",
+      "gender": "male",
+      "generation": 15,
+      "branch": "bo",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "husband",
+      "spouseOfId": "gen15_liquyi",
+      "notes": "李阙宜道侣，青池司家嫡系、大梁司马氏后裔，琴瑟和鸣"
+    },
+    "spouse_gen15_lijiangliang_1": {
+      "id": "spouse_gen15_lijiangliang_1",
+      "name": "杨阗幽",
+      "gender": "female",
+      "generation": 15,
+      "branch": "zhong",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen15_lijiangliang",
+      "notes": "李绛梁正妻，大宋帝裔、四闵杨氏贵女，与绛梁一生一世一双人"
+    },
+    "spouse_gen16_lisuihuan_1": {
+      "id": "spouse_gen16_lisuihuan_1",
+      "name": "丁予菁",
+      "gender": "female",
+      "generation": 16,
+      "branch": "zhong",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen16_lisuihuan",
+      "notes": "李遂还正妻"
+    },
+    "spouse_gen14_lizhouwei_1": {
+      "id": "spouse_gen14_lizhouwei_1",
+      "name": "许佩玉",
+      "gender": "female",
+      "generation": 14,
+      "branch": "zhong",
+      "status": "deceased",
+      "isSpouseNode": true,
+      "spouseRole": "concubine",
+      "spouseOfId": "gen14_lizhouwei",
+      "notes": "李周巍首妾，许家女，给结绛遨后惨死榜上"
+    },
+    "spouse_gen14_lizhouwei_2": {
+      "id": "spouse_gen14_lizhouwei_2",
+      "name": "安氏",
+      "gender": "female",
+      "generation": 14,
+      "branch": "zhong",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "concubine",
+      "spouseOfId": "gen14_lizhouwei",
+      "notes": "李周巍妾室，绛迁与绛夏之母"
+    },
+    "spouse_gen14_lizhouwei_3": {
+      "id": "spouse_gen14_lizhouwei_3",
+      "name": "田氏",
+      "gender": "female",
+      "generation": 14,
+      "branch": "zhong",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "concubine",
+      "spouseOfId": "gen14_lizhouwei",
+      "notes": "李周巍妾室"
+    },
+    "spouse_gen14_lizhouwei_4": {
+      "id": "spouse_gen14_lizhouwei_4",
+      "name": "陈氏",
+      "gender": "female",
+      "generation": 14,
+      "branch": "zhong",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "concubine",
+      "spouseOfId": "gen14_lizhouwei",
+      "notes": "李周巍妾室，陈鸯同族，绛庇之母"
+    },
+    "spouse_gen14_lizhouming_1": {
+      "id": "spouse_gen14_lizhouming_1",
+      "name": "夏绶鱼",
+      "gender": "female",
+      "generation": 14,
+      "branch": "bo",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen14_lizhouming",
+      "notes": "李周暝正妻，大鸺葵观夏绶鱼"
+    },
+    "spouse_gen14_lizhouluo_1": {
+      "id": "spouse_gen14_lizhouluo_1",
+      "name": "庞云轻",
+      "gender": "female",
+      "generation": 14,
+      "branch": "ji",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen14_lizhouluo",
+      "notes": "李周洛正妻，东海纯一道治下竹溪岛庞氏出身，青池宗宁家弟子，绛淥之母"
+    },
+    "spouse_gen13_lichengliao_1": {
+      "id": "spouse_gen13_lichengliao_1",
+      "name": "胡氏",
+      "gender": "female",
+      "generation": 13,
+      "branch": "zhong",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen13_lichengliao",
+      "notes": "李承辽正妻，怀周巍时孕期长达十一个月、周身滚烫狂饮井水，生下周巍后虚弱沉睡"
+    },
+    "spouse_gen12_liximing_1": {
+      "id": "spouse_gen12_liximing_1",
+      "name": "安氏",
+      "gender": "female",
+      "generation": 12,
+      "branch": "bo",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen12_liximing",
+      "notes": "李曦明正妻，客卿安鸧言之女，练气修士，帷帽遥面温和恭敬"
+    },
+    "spouse_gen12_liximing_2": {
+      "id": "spouse_gen12_liximing_2",
+      "name": "孟灼云",
+      "gender": "female",
+      "generation": 12,
+      "branch": "bo",
+      "status": "deceased",
+      "isSpouseNode": true,
+      "spouseRole": "concubine",
+      "spouseOfId": "gen12_liximing",
+      "notes": "李曦明妾室，海外散修炼器师孟泰志之女，练气修士通晓炼丹；被李曦峻私下诛杀"
+    },
+    "spouse_gen12_lixizhi_1": {
+      "id": "spouse_gen12_lixizhi_1",
+      "name": "杨宵儿",
+      "gender": "female",
+      "generation": 12,
+      "branch": "ji",
+      "status": "alive",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen12_lixizhi",
+      "notes": "李曦治正妻，青池杨氏帝裔，筑基中期，仙基“蕴宝瓶”，常年闭关冲击生死关"
+    },
+    "spouse_gen12_lixicheng_1": {
+      "id": "spouse_gen12_lixicheng_1",
+      "name": "田氏",
+      "gender": "female",
+      "generation": 12,
+      "branch": "zhong",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen12_lixicheng",
+      "notes": "李曦峸正妻，黎泾镇外姓附幸田家女子，承辽之母"
+    },
+    "spouse_gen11_liyuanping_1": {
+      "id": "spouse_gen11_liyuanping_1",
+      "name": "任氏女",
+      "gender": "female",
+      "generation": 11,
+      "branch": "bo",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen11_liyuanping",
+      "notes": "李渊平正妻，灵窍女，李曦明之母"
+    },
+    "spouse_gen11_liyuanjiao_1": {
+      "id": "spouse_gen11_liyuanjiao_1",
+      "name": "萧归鸾",
+      "gender": "female",
+      "generation": 11,
+      "branch": "ji",
+      "status": "deceased",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen11_liyuanjiao",
+      "notes": "李渊蛟正妻，殖情兵解，曦治与月湘之母"
+    },
+    "spouse_gen10_lixuanling_1": {
+      "id": "spouse_gen10_lixuanling_1",
+      "name": "卢婉容",
+      "gender": "female",
+      "generation": 10,
+      "branch": "zhong",
+      "status": "deceased",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen10_lixuanling",
+      "notes": "李玄岭正妻，迂云卢家嫡女，政治联姻"
+    },
+    "spouse_gen10_lixuanfeng_0": {
+      "id": "spouse_gen10_lixuanfeng_0",
+      "name": "江渔女",
+      "gender": "female",
+      "generation": 10,
+      "branch": "shu",
+      "status": "deceased",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen10_lixuanfeng",
+      "notes": "李玄锋原配正妻，李渊渔之母"
+    },
+    "spouse_gen10_lixuanfeng_1": {
+      "id": "spouse_gen10_lixuanfeng_1",
+      "name": "宁和棉",
+      "gender": "female",
+      "generation": 10,
+      "branch": "shu",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen10_lixuanfeng",
+      "notes": "李玄锋续弦正妻，元素真人宁迂宵族女，赐婚，渊钉之母"
+    },
+    "spouse_gen08_limutian_1": {
+      "id": "spouse_gen08_limutian_1",
+      "name": "柳氏",
+      "gender": "female",
+      "generation": 8,
+      "branch": "main",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen08_limutian",
+      "notes": "李木田正妻，四兄弟之母"
+    },
+    "spouse_gen09_litongya_1": {
+      "id": "spouse_gen09_litongya_1",
+      "name": "柳柔绚",
+      "gender": "female",
+      "generation": 9,
+      "branch": "zhong",
+      "status": "deceased",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen09_litongya",
+      "notes": "李通崖正妻，孤女，两次冲击玉京轮失败后老死"
+    },
+    "spouse_gen09_lixiangping_1": {
+      "id": "spouse_gen09_lixiangping_1",
+      "name": "田芸",
+      "gender": "female",
+      "generation": 9,
+      "branch": "shu",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen09_lixiangping",
+      "notes": "李项平正妻，玄锋与景恬之母"
+    },
+    "spouse_gen09_lichanghu_1": {
+      "id": "spouse_gen09_lichanghu_1",
+      "name": "任氏",
+      "gender": "female",
+      "generation": 9,
+      "branch": "bo",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen09_lichanghu",
+      "notes": "李长湖正妻，李玄宣之母"
+    },
+    "spouse_gen10_lixuanxuan_1": {
+      "id": "spouse_gen10_lixuanxuan_1",
+      "name": "窦氏",
+      "gender": "female",
+      "generation": 10,
+      "branch": "bo",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "wife",
+      "spouseOfId": "gen10_lixuanxuan",
+      "notes": "李玄宣正妻，渊修、渊平之母"
+    },
+    "spouse_gen10_lixuanxuan_2": {
+      "id": "spouse_gen10_lixuanxuan_2",
+      "name": "木芽鹿",
+      "gender": "female",
+      "generation": 10,
+      "branch": "bo",
+      "status": "unknown",
+      "isSpouseNode": true,
+      "spouseRole": "concubine",
+      "spouseOfId": "gen10_lixuanxuan",
+      "notes": "李玄宣七夫人，渊蛟之母"
     }
   }
 }
