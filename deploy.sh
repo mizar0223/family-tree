@@ -1,8 +1,8 @@
 #!/bin/bash
 # ============================================================
 # 望月李氏家谱 — 一键部署脚本
-# 目标服务器: 21.214.75.44 (leoshixie-any1.devcloud.woa.com)
-# 访问地址: http://leoshixie-any1.devcloud.woa.com/family-tree/
+# 目标服务器: 21.214.75.44 (leoshixie.devcloud.woa.com)
+# 访问地址: http://leoshixie.devcloud.woa.com/family-tree/
 # 使用方式: bash deploy.sh
 # ============================================================
 
@@ -14,7 +14,7 @@ CVM_PORT="36000"
 CVM_USER="root"
 REMOTE_DIR="/data/www/family-tree"
 LOCAL_APP="/Users/leoshi/WorkBuddy/20260323190937/characters/genealogy-app"
-DOMAIN="leoshixie-any1.devcloud.woa.com"
+DOMAIN="leoshixie.devcloud.woa.com"
 # ------------------------
 
 GREEN='\033[0;32m'
@@ -66,7 +66,7 @@ echo "  ✓ 防火墙已关闭"
 cat > /etc/nginx/conf.d/family-tree.conf << 'NGINX_CONF'
 server {
     listen 80;
-    server_name leoshixie-any1.devcloud.woa.com _;
+    server_name leoshixie.devcloud.woa.com _;
 
     # 家谱页面 — 路径访问，无需申请域名
     location /family-tree/ {

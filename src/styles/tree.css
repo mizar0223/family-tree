@@ -14,11 +14,11 @@
 .tree-node {
   position: absolute;
   width: var(--card-width, 90px);
-  z-index: 1;
+  z-index: 3;  /* 高于圆球层(1)，卡片压住圆球 */
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .tree-node-offset {
-  z-index: 3;
+  z-index: 5;  /* hover偏移卡片最高 */
 }
 
 /* ---------- 世代标签（绝对定位，左侧固定） ---------- */
@@ -27,7 +27,7 @@
   left: 8px;
   width: 64px;
   text-align: center;
-  z-index: 2;
+  z-index: 2;  /* 世代标签在圆球层(1)之上，卡片(3)之下 */
 }
 .gen-label span {
   font-family: var(--font-display);
@@ -78,28 +78,223 @@
   opacity: 0.85;
 }
 
-/* ---------- 月光呼吸动画 ---------- */
-@keyframes moon-breath {
-  0%, 100% { opacity: 0.15; r: 10; }
-  50% { opacity: 0.3; r: 14; }
-}
-@keyframes moon-breath-inner {
-  0%, 100% { opacity: 0.35; r: 6; }
-  50% { opacity: 0.55; r: 8; }
-}
-@keyframes moon-breath-core {
-  0%, 100% { opacity: 0.9; r: 3; }
-  50% { opacity: 1; r: 3.5; }
+/* ---------- 血脉圆球 CSS offset-path 动画 ---------- */
+
+/* 圆球运动：沿 offset-path 路径匀速循环 */
+@keyframes moon-travel {
+  0%   { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
 }
 
-.moon-outer {
-  animation: moon-breath 4s ease-in-out infinite;
+/* 向上球：到达始祖后重新出发（1a 循环运动） */
+@keyframes moon-travel-upward {
+  0%   { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
 }
-.moon-inner {
-  animation: moon-breath-inner 4s ease-in-out infinite;
+
+/* 向下球：到达子节点后停止（2b 叶节点持续脉冲，非叶节点正常消失） */
+@keyframes moon-travel-downward {
+  0%   { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
 }
-.moon-core {
-  animation: moon-breath-core 4s ease-in-out infinite;
+
+/* 叶节点脉冲呼吸（向下球到达后持续发光） */
+@keyframes leaf-pulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.4); }
+}
+@keyframes leaf-pulse-inner {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 0.8; transform: translate(-50%, -50%) scale(1.3); }
+}
+@keyframes leaf-pulse-core {
+  0%, 100% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.2); }
+}
+
+/* 圆球呼吸光晕（叠加在运动上） */
+@keyframes moon-pulse-outer {
+  0%, 100% { opacity: 0.12; transform: translate(-50%, -50%) scale(1); }
+  50%       { opacity: 0.28; transform: translate(-50%, -50%) scale(1.35); }
+}
+@keyframes moon-pulse-inner {
+  0%, 100% { opacity: 0.32; transform: translate(-50%, -50%) scale(1); }
+  50%       { opacity: 0.55; transform: translate(-50%, -50%) scale(1.25); }
+}
+@keyframes moon-pulse-core {
+  0%, 100% { opacity: 0.88; transform: translate(-50%, -50%) scale(1); }
+  50%       { opacity: 1;    transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* 月光圆球容器：绝对定位在 tree-canvas 上，pointer-events 穿透 */
+/* z-index: 1 — 盖在SVG连线层(0)之上，低于卡片(3)，圆球从卡片下方穿行 */
+.moon-ball-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 单个圆球组（三层叠加）— 基础样式 */
+.moon-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  offset-rotate: 0deg;
+  offset-anchor: center center;
+}
+
+/* 向上追溯球：循环运动（1a），球从悬停节点出发到始祖后重新出发 */
+.moon-ball-upward {
+  animation: moon-travel-upward var(--moon-dur, 8s) linear var(--moon-delay, 0s) infinite;
+}
+
+/* ---- 向上球 · 天空蓝色覆盖 ---- */
+.moon-ball-upward .moon-ball-outer {
+  background: radial-gradient(circle, #87CEEB 0%, transparent 70%);
+  animation-name: moon-pulse-outer-sky;
+}
+.moon-ball-upward .moon-ball-inner {
+  background: radial-gradient(circle, #A8D8EA 0%, transparent 70%);
+  animation-name: moon-pulse-inner-sky;
+}
+.moon-ball-upward .moon-ball-core {
+  background: #87CEEB;
+  box-shadow: 0 0 6px 2px rgba(100, 180, 235, 0.8);
+  animation-name: moon-pulse-core-sky;
+}
+
+@keyframes moon-pulse-outer-sky {
+  0%, 100% { opacity: 0.14; transform: translate(-50%, -50%) scale(1); }
+  50%       { opacity: 0.32; transform: translate(-50%, -50%) scale(1.35); }
+}
+@keyframes moon-pulse-inner-sky {
+  0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(1); }
+  50%       { opacity: 0.6;  transform: translate(-50%, -50%) scale(1.25); }
+}
+@keyframes moon-pulse-core-sky {
+  0%, 100% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+  50%       { opacity: 1;   transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* ---- 始祖节点到达光晕 ---- */
+/* 向上球到达始祖后，在始祖位置留下的持续发光尾迹 */
+.ancestor-arrival-glow {
+  position: absolute;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+.ancestor-arrival-glow .arrival-outer {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(135, 206, 235, 0.35) 0%, rgba(135, 206, 235, 0.08) 50%, transparent 70%);
+  transform: translate(-50%, -50%);
+  filter: blur(5px);
+  animation: arrival-glow-outer 3s ease-in-out infinite;
+}
+.ancestor-arrival-glow .arrival-inner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 216, 234, 0.5) 0%, rgba(168, 216, 234, 0.12) 50%, transparent 70%);
+  transform: translate(-50%, -50%);
+  filter: blur(3px);
+  animation: arrival-glow-inner 3s ease-in-out infinite;
+}
+.ancestor-arrival-glow .arrival-core {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(135, 206, 235, 0.85);
+  box-shadow: 0 0 10px 3px rgba(100, 180, 235, 0.6);
+  transform: translate(-50%, -50%);
+  animation: arrival-glow-core 3s ease-in-out infinite;
+}
+
+@keyframes arrival-glow-outer {
+  0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 0.8; transform: translate(-50%, -50%) scale(1.5); }
+}
+@keyframes arrival-glow-inner {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 0.9; transform: translate(-50%, -50%) scale(1.35); }
+}
+@keyframes arrival-glow-core {
+  0%, 100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.25); }
+}
+
+/* 向下扩散球：循环运动，到达子节点后重新从父节点出发 */
+.moon-ball-downward {
+  animation: moon-travel-downward var(--moon-dur, 1.8s) linear var(--moon-delay, 0s) infinite;
+}
+
+/* 向下球-叶节点：循环运动 + 到达后光晕持续脉冲（2b 持续脉冲） */
+.moon-ball-downward.moon-ball-leaf {
+  animation: moon-travel-downward var(--moon-dur, 1.8s) linear var(--moon-delay, 0s) infinite;
+}
+
+/* 叶节点球到达后的持续脉冲 — 通过 animationend 事件或 CSS 层叠 */
+/* 利用 forwards 停在终点 + 光晕持续呼吸 */
+.moon-ball-leaf .moon-ball-outer {
+  animation: moon-pulse-outer 4s ease-in-out infinite,
+             leaf-pulse 2s ease-in-out infinite;
+  background: radial-gradient(circle, #d4e5f7 0%, transparent 70%);
+}
+.moon-ball-leaf .moon-ball-inner {
+  animation: moon-pulse-inner 4s ease-in-out infinite,
+             leaf-pulse-inner 2s ease-in-out infinite;
+  background: radial-gradient(circle, #e8f0fa 0%, transparent 70%);
+}
+.moon-ball-leaf .moon-ball-core {
+  animation: moon-pulse-core 4s ease-in-out infinite,
+             leaf-pulse-core 2s ease-in-out infinite;
+}
+
+/* 最外层光晕 */
+.moon-ball-outer {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d4e5f7 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  filter: blur(4px);
+  animation: moon-pulse-outer 4s ease-in-out infinite;
+}
+
+/* 中层光晕 */
+.moon-ball-inner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e8f0fa 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  filter: blur(2px);
+  animation: moon-pulse-inner 4s ease-in-out infinite;
+}
+
+/* 核心实心圆点 */
+.moon-ball-core {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f5f9ff;
+  box-shadow: 0 0 6px 2px rgba(200, 220, 255, 0.8);
+  transform: translate(-50%, -50%);
+  animation: moon-pulse-core 4s ease-in-out infinite;
 }
 
 /* ---------- 小地图占位 ---------- */

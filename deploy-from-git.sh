@@ -17,7 +17,7 @@ CVM_IP="21.214.75.44"
 CVM_PORT="36000"
 CVM_USER="root"
 REMOTE_DIR="/data/www/family-tree"
-DOMAIN="leoshixie-any1.devcloud.woa.com"
+DOMAIN="leoshixie.devcloud.woa.com"
 # 服务器上的临时构建目录
 REMOTE_BUILD_DIR="/tmp/family-tree-build"
 # -----------------------------------

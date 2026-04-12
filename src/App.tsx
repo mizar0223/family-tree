@@ -10,6 +10,8 @@ import genealogyData from './data/genealogy.json';
 import { computeLayout } from './utils/layoutEngine';
 import { useHoverOffsets } from './hooks/useHoverOffsets';
 import type { NodeOffset } from './hooks/useHoverOffsets';
+import { computeBloodlineBallPaths } from './components/ConnectionLines';
+import type { BloodlineBallPath } from './components/ConnectionLines';
 // import { useHiddenInCompactMode, useCompactLayout } from './hooks/useCompactLayout';
 import { PersonCard } from './components/PersonCard';
 import { ConnectionLines } from './components/ConnectionLines';
@@ -185,6 +187,19 @@ export default function App() {
   // ---------- 高亮模式 ----------
   const isHighlightMode = hoveredId !== null && bloodlinePath.size > 0;
 
+  // ---------- 血脉圆球路径（向上追溯 + 向下扩散） ----------
+  const bloodlineBallPaths = useMemo(() => {
+    if (!isHighlightMode || !hoveredId) return [];
+    return computeBloodlineBallPaths(
+      bloodlinePath,
+      allPersons,
+      layout.nodes,
+      hoverOffsets,
+      layout.connections,
+      hoveredId,
+    );
+  }, [isHighlightMode, bloodlinePath, allPersons, layout.nodes, hoverOffsets, layout.connections, hoveredId]);
+
   // ---------- 折叠模式紧凑坐标（已暂时禁用，全展开直接用原始坐标） ----------
   // const compactLayout = useCompactLayout(layout, viewMode, visibleIds, allPersons);
 
@@ -222,6 +237,51 @@ export default function App() {
         className="tree-canvas"
         style={{ width: effectiveWidth, height: layout.totalHeight }}
       >
+        {/* 血脉圆球层（向上追溯 + 向下扩散） */}
+        <div className="moon-ball-layer" aria-hidden="true">
+          {bloodlineBallPaths.map((ball) => {
+            const isUpward = ball.type === 'upward';
+            const isDownwardLeaf = ball.type === 'downward' && ball.isLeaf;
+            const delay = ball.type === 'downward' ? ball.level * 0.3 : 0;
+
+            return (
+              <div
+                key={ball.id}
+                className={`moon-ball ${isUpward ? 'moon-ball-upward' : 'moon-ball-downward'}${isDownwardLeaf ? ' moon-ball-leaf' : ''}`}
+                style={{
+                  offsetPath: `path('${ball.d}')`,
+                  ['--moon-dur' as string]: `${ball.dur}s`,
+                  ['--moon-delay' as string]: `${delay}s`,
+                } as React.CSSProperties}
+              >
+                <div className="moon-ball-outer" />
+                <div className="moon-ball-inner" />
+                <div className="moon-ball-core" />
+              </div>
+            );
+          })}
+
+          {/* 始祖节点到达光晕：向上球到达始祖后留下的持续天蓝色光晕 */}
+          {isHighlightMode && hoveredId && bloodlineBallPaths.some(b => b.type === 'upward') && (() => {
+            const ANCESTOR_ID = 'gen07_ligenshui';
+            const ancestorPos = layout.nodes.get(ANCESTOR_ID);
+            const ancestorOffset = hoverOffsets.get(ANCESTOR_ID);
+            if (!ancestorPos) return null;
+            const ax = ancestorPos.x + (ancestorOffset?.dx ?? 0);
+            const ay = ancestorPos.y;
+            return (
+              <div
+                className="ancestor-arrival-glow"
+                style={{ left: ax, top: ay }}
+              >
+                <div className="arrival-outer" />
+                <div className="arrival-inner" />
+                <div className="arrival-core" />
+              </div>
+            );
+          })()}
+        </div>
+
         {/* SVG 连线层 */}
         <ConnectionLines
           connections={layout.connections}

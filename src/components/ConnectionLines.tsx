@@ -23,6 +23,237 @@ interface ConnectionLinesProps {
   nodePositions?: Map<string, { x: number; y: number; generation: number }>;
 }
 
+/** 血脉圆球动画路径数据 */
+export interface BloodlineBallPath {
+  /** 路径唯一标识（用于 React key） */
+  id: string;
+  /** SVG path d 字符串，供 CSS offset-path 使用 */
+  d: string;
+  /** 动画时长（秒） */
+  dur: number;
+  /** 方向：'upward' 从悬停节点→始祖，'downward' 从父→子 */
+  type: 'upward' | 'downward';
+  /** 向下扩散层级（0=悬停节点的子女，1=孙辈…），仅 downward 有效 */
+  level: number;
+  /** 是否为叶节点球（到达后持续脉冲），仅 downward 有效 */
+  isLeaf: boolean;
+}
+
+/**
+ * 计算血脉圆球动画路径列表（向上追溯 + 向下扩散）。
+ * 提取为独立函数，供 App.tsx 渲染 HTML 圆球层使用。
+ *
+ * 向上追溯：从悬停节点出发，沿血脉路径回溯到七世始祖（gen07_ligenshui），
+ *          发射一个月白色圆球，方向为 悬停节点→始祖（从下往上）。
+ *          8b双重源流：若某人同时有 fatherId 和 adoptedFatherId 且两者都在
+ *          bloodlinePath 中，则同时生成两条向上路径。
+ *
+ * 向下扩散：从悬停节点出发，逐级分裂圆球飞向每个直系后代，
+ *          每级延迟 0.3s，叶节点处持续脉冲。
+ *
+ * @param connections 连线数据，用于判断某段父子关系是否为跨代过继（isCrossGen），
+ *                    以便圆球路径与实际绘制的连线完全吻合。
+ */
+export function computeBloodlineBallPaths(
+  bloodlinePath: Set<string>,
+  allPersons: Record<string, Person>,
+  nodePositions: Map<string, { x: number; y: number; generation: number }>,
+  nodeOffsets: Map<string, NodeOffset>,
+  connections: ConnectionLine[],
+  hoveredId: string,
+  compactNodeXMap?: Map<string, number>,
+): BloodlineBallPath[] {
+  if (bloodlinePath.size === 0 || !hoveredId) return [];
+
+  const CARD_H = 36;
+  const CROSS_GEN_GAP_Y = 56;
+  const ANCESTOR_ID = 'gen07_ligenshui'; // 七世始祖李根水
+
+  // 跨代过继连线集合
+  const crossGenSet = new Set<string>(
+    connections
+      .filter(c => c.isCrossGen && !c.isBirthParent)
+      .map(c => `${c.parentId}|${c.childId}`)
+  );
+
+  const offsetX = (id: string): number => nodeOffsets.get(id)?.dx ?? 0;
+  const getNodeFinalX = (id: string): number => {
+    const pos = nodePositions.get(id);
+    if (!pos) return 0;
+    const cx = compactNodeXMap?.has(id) ? compactNodeXMap.get(id)! : pos.x;
+    return cx + offsetX(id);
+  };
+  const getNodeY = (id: string): number => nodePositions.get(id)?.y ?? 0;
+
+  // 构建单段父子→SVG折线（父底→midY→子顶）
+  const buildSegmentD = (parentId: string, childId: string, needMoveTo: boolean): string => {
+    const px = getNodeFinalX(parentId);
+    const py = getNodeY(parentId) + CARD_H / 2;
+    const cx = getNodeFinalX(childId);
+    const cy = getNodeY(childId) - CARD_H / 2;
+    const isCrossGenSeg = crossGenSet.has(`${parentId}|${childId}`);
+    const midY = isCrossGenSeg
+      ? py + CROSS_GEN_GAP_Y / 2
+      : py + (cy - py) * 0.4;
+
+    const segs: string[] = [];
+    if (needMoveTo) segs.push(`M ${px} ${py}`);
+    segs.push(`L ${px} ${midY}`);
+    segs.push(`L ${cx} ${midY}`);
+    segs.push(`L ${cx} ${cy}`);
+    return segs.join(' ');
+  };
+
+  // 判断节点是否有后代在血脉路径中
+  const hasChildInPath = (id: string): boolean => {
+    const p = allPersons[id];
+    return p?.childIds?.some(c => bloodlinePath.has(c.id)) ?? false;
+  };
+
+  const results: BloodlineBallPath[] = [];
+
+  // ======================== 向上追溯路径 ========================
+  // 从悬停节点 H 沿血脉路径回溯到始祖，构建 H→始祖 的完整路径
+  // 8b双重源流：同时走生父线和嗣父线
+  const buildUpwardPath = (startId: string, traceKey: 'fatherId' | 'adoptedFatherId'): string[] => {
+    const chain: string[] = [];
+    let cur: string | undefined = startId;
+    const visited = new Set<string>();
+    while (cur && bloodlinePath.has(cur) && !visited.has(cur)) {
+      visited.add(cur);
+      chain.unshift(cur); // 始祖在前，悬停节点在后
+      const p = allPersons[cur];
+      if (!p) break;
+      // 优先走指定类型的父节点
+      const nextId = traceKey === 'adoptedFatherId' ? p.adoptedFatherId : p.fatherId;
+      if (nextId && bloodlinePath.has(nextId)) {
+        cur = nextId;
+      } else if (traceKey === 'adoptedFatherId' && p.fatherId && bloodlinePath.has(p.fatherId)) {
+        // 嗣父线不通时尝试生父线
+        cur = p.fatherId;
+      } else if (traceKey === 'fatherId' && p.adoptedFatherId && bloodlinePath.has(p.adoptedFatherId)) {
+        // 生父线不通时尝试嗣父线
+        cur = p.adoptedFatherId;
+      } else {
+        break;
+      }
+    }
+    return chain;
+  };
+
+  const hoveredPerson = allPersons[hoveredId];
+  const hasBothParents = hoveredPerson?.fatherId
+    && hoveredPerson.adoptedFatherId
+    && bloodlinePath.has(hoveredPerson.fatherId)
+    && bloodlinePath.has(hoveredPerson.adoptedFatherId);
+
+  const upwardChains: Array<{ chain: string[]; label: string }> = [];
+
+  if (hasBothParents) {
+    // 8b双重源流：同时走生父线和嗣父线
+    upwardChains.push({ chain: buildUpwardPath(hoveredId, 'fatherId'), label: 'bio' });
+    upwardChains.push({ chain: buildUpwardPath(hoveredId, 'adoptedFatherId'), label: 'adopt' });
+  } else {
+    // 单一源流：优先嗣父线（过继关系优先），其次生父线
+    const chain = buildUpwardPath(hoveredId, hoveredPerson?.adoptedFatherId ? 'adoptedFatherId' : 'fatherId');
+    upwardChains.push({ chain, label: 'main' });
+  }
+
+  for (const { chain, label } of upwardChains) {
+    if (chain.length < 2) continue;
+    // 路径方向：chain[0]=始祖 ... chain[last]=悬停节点
+    // 动画方向：悬停→始祖（从下往上），所以从 chain 末尾向开头遍历
+    // 每段：当前节点(childId,靠下) 顶部 → 父节点(parentId,靠上) 底部
+    const segments: string[] = [];
+    for (let i = chain.length - 1; i >= 1; i--) {
+      const childId = chain[i];     // 靠下的节点
+      const parentId = chain[i - 1]; // 靠上的节点
+
+      // 当前节点的中心x和顶部y（起点）
+      const cx = getNodeFinalX(childId);
+      const cy = getNodeY(childId) - CARD_H / 2;
+      // 父节点的中心x和底部y（终点）
+      const px = getNodeFinalX(parentId);
+      const py = getNodeY(parentId) + CARD_H / 2;
+
+      const isCrossGenSeg = crossGenSet.has(`${parentId}|${childId}`);
+      // 向上方向的 midY：与实际连线拐弯点一致
+      const midY = isCrossGenSeg
+        ? py + CROSS_GEN_GAP_Y / 2
+        : py + (cy - py) * 0.4;
+
+      if (i === chain.length - 1) {
+        // 首段：从悬停节点顶部出发
+        segments.push(`M ${cx} ${cy}`);
+      } else {
+        // 非首段：上段终点在 parentId 底部 (px_prev, py_prev)
+        // 本段起点应该是同一节点(childId)的顶部
+        // childId === 上段的 parentId，所以需要从上段终点(底部)连到本段起点(顶部)
+        // 即从节点底部垂直到节点顶部
+        const prevPx = getNodeFinalX(childId);
+        const prevPy = getNodeY(childId) + CARD_H / 2; // 节点底部（上段终点）
+        // 如果 x 坐标一致，直接从底部垂直上移到顶部
+        if (Math.abs(prevPx - cx) < 1 && Math.abs(prevPy - cy) < CARD_H + 1) {
+          segments.push(`L ${cx} ${cy}`);
+        } else {
+          segments.push(`M ${cx} ${cy}`);
+        }
+      }
+      segments.push(`L ${cx} ${midY}`);
+      segments.push(`L ${px} ${midY}`);
+      segments.push(`L ${px} ${py}`);
+    }
+    const d = segments.join(' ');
+    if (!d) continue;
+    const dur = Math.max(3, chain.length * 2.0);
+    results.push({
+      id: `up-${hoveredId}-${label}`,
+      d,
+      dur,
+      type: 'upward',
+      level: 0,
+      isLeaf: false,
+    });
+  }
+
+  // ======================== 向下扩散路径 ========================
+  // 从悬停节点出发，每个子节点一段路径，逐级分裂
+  const LEVEL_DELAY = 0.3; // 每级延迟0.3s
+
+  const buildDownwardPaths = (parentId: string, level: number) => {
+    const p = allPersons[parentId];
+    if (!p?.childIds) return;
+
+    const childrenInPath = p.childIds.filter(c => bloodlinePath.has(c.id));
+    for (const childRef of childrenInPath) {
+      const childId = childRef.id;
+      // 构建从 parent 底部 → child 顶部 的单段路径
+      const d = buildSegmentD(parentId, childId, true);
+      if (!d) continue;
+
+      const childIsLeaf = !hasChildInPath(childId);
+      const dur = 1.8; // 4a: 各级相同速度
+
+      results.push({
+        id: `down-${childId}-L${level}`,
+        d,
+        dur,
+        type: 'downward',
+        level,
+        isLeaf: childIsLeaf,
+      });
+
+      // 如果子节点不是叶节点，继续递归
+      if (!childIsLeaf) {
+        buildDownwardPaths(childId, level + 1);
+      }
+    }
+  };
+
+  buildDownwardPaths(hoveredId, 0);
+
+  return results;
+}
 /**
  * 为一个父→多子连接组生成 T 形折线路径
  */
@@ -123,16 +354,6 @@ export const ConnectionLines = memo(function ConnectionLines({
           <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        {/* 月光光晕滤镜 — 银白色柔光 */}
-        <filter id="moonGlow" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur1" />
-          <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur2" />
-          <feMerge>
-            <feMergeNode in="blur2" />
-            <feMergeNode in="blur1" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
@@ -239,8 +460,6 @@ export const ConnectionLines = memo(function ConnectionLines({
         const strokeWidth = isHighlighted ? 2.5 : 1.2;
         const opacity = isFaded ? 0.1 : 0.85;
 
-        // 跨代过继连线：midY 与父节点 T 形连线组的横线齐平
-        // 从横线水平延伸到最右再垂直下连，和兄弟节点共享同一横线高度
         const GAP_Y = 56;
         const midY = conn.y1 + GAP_Y / 2;
 
@@ -303,7 +522,6 @@ export const ConnectionLines = memo(function ConnectionLines({
         const isInBloodline = isHighlightMode &&
           bloodlinePath.has(conn.parentId) && bloodlinePath.has(conn.childId);
 
-        // 默认隐藏，hover 到父或子时显示，血脉高亮且在路径中也显示
         const show = isHovered || isInBloodline;
         const opacity = show ? 0.6 : 0;
 
@@ -335,129 +553,8 @@ export const ConnectionLines = memo(function ConnectionLines({
         );
       })}
 
-      {/* 血脉路径圆点动画 */}
-      {isHighlightMode && allPersons && nodePositions && (() => {
-        // 构建血脉路径的树结构：从 hoveredId 向上到根 + 向下到叶
-        // 找出所有"分支路径"（根→叶），每条路径一个圆点
-        const offsetX = (id: string): number => nodeOffsets.get(id)?.dx ?? 0;
-        const getNodeFinalX = (id: string): number => {
-          const pos = nodePositions.get(id);
-          if (!pos) return 0;
-          const cx = compactNodeXMap?.has(id) ? compactNodeXMap.get(id)! : pos.x;
-          return cx + offsetX(id);
-        };
-        const getNodeY = (id: string): number => nodePositions.get(id)?.y ?? 0;
-        const CARD_H = 36;
-
-        // 从 bloodlinePath 中找到根节点（没有父亲在路径中的）
-        const pathIds = Array.from(bloodlinePath);
-        const roots: string[] = [];
-        const leaves: string[] = [];
-
-        for (const id of pathIds) {
-          const p = allPersons[id];
-          if (!p) continue;
-          const parentInPath = (p.fatherId && bloodlinePath.has(p.fatherId)) ||
-                              (p.adoptedFatherId && bloodlinePath.has(p.adoptedFatherId));
-          if (!parentInPath) roots.push(id);
-
-          // 叶子：没有子节点在路径中
-          const hasChildInPath = p.childIds?.some(c => bloodlinePath.has(c.id)) ?? false;
-          if (!hasChildInPath) leaves.push(id);
-        }
-
-        // 从根到每个叶子构建路径
-        const buildPathToLeaf = (leafId: string): string[] => {
-          // 从叶子向上追溯到根
-          const chain: string[] = [];
-          let cur: string | undefined = leafId;
-          while (cur && bloodlinePath.has(cur)) {
-            chain.unshift(cur);
-            const p = allPersons[cur];
-            if (!p) break;
-            // 优先走嗣父（adoptedFatherId），如果在路径中
-            if (p.adoptedFatherId && bloodlinePath.has(p.adoptedFatherId)) {
-              cur = p.adoptedFatherId;
-            } else if (p.fatherId && bloodlinePath.has(p.fatherId)) {
-              cur = p.fatherId;
-            } else {
-              break;
-            }
-          }
-          return chain;
-        };
-
-        // 把节点链转换为 SVG path（沿 T 形连线走，父底→midY→子顶）
-        const chainToSvgPath = (chain: string[]): string => {
-          if (chain.length < 2) return '';
-          const segments: string[] = [];
-          for (let i = 0; i < chain.length - 1; i++) {
-            const parentId = chain[i];
-            const childId = chain[i + 1];
-            const px = getNodeFinalX(parentId);
-            const py = getNodeY(parentId) + CARD_H / 2; // 父底
-            const cx = getNodeFinalX(childId);
-            const cy = getNodeY(childId) - CARD_H / 2; // 子顶
-            const midY = py + (cy - py) * 0.4; // 中间横线 Y
-
-            if (i === 0) {
-              segments.push(`M ${px} ${py}`);
-            }
-            // 父底 → 下到 midY → 横移到子 X → 下到子顶
-            segments.push(`L ${px} ${midY}`);
-            segments.push(`L ${cx} ${midY}`);
-            segments.push(`L ${cx} ${cy}`);
-          }
-          return segments.join(' ');
-        };
-
-        const animPaths = leaves.map(leafId => ({
-          leafId,
-          d: chainToSvgPath(buildPathToLeaf(leafId)),
-        })).filter(p => p.d.length > 0);
-
-        // 根据路径长度计算动画时长（每代约0.8秒）
-        return animPaths.map(({ leafId, d }) => {
-          const chain = buildPathToLeaf(leafId);
-          const dur = Math.max(3, chain.length * 2.5);
-          return (
-            <g key={`dot-${leafId}`}>
-              <path id={`bp-${leafId}`} d={d} fill="none" stroke="none" />
-              {/* 月光光晕（最外层，大而柔） */}
-              <circle className="moon-outer" r="10" fill="#d4e5f7" opacity="0.15" filter="url(#moonGlow)">
-                <animateMotion
-                  dur={`${dur}s`}
-                  repeatCount="indefinite"
-                >
-                  <mpath href={`#bp-${leafId}`} xlinkHref={`#bp-${leafId}`} />
-                </animateMotion>
-              </circle>
-              {/* 内层光晕 */}
-              <circle className="moon-inner" r="6" fill="#e8f0fa" opacity="0.35" filter="url(#moonGlow)">
-                <animateMotion
-                  dur={`${dur}s`}
-                  repeatCount="indefinite"
-                >
-                  <mpath href={`#bp-${leafId}`} xlinkHref={`#bp-${leafId}`} />
-                </animateMotion>
-              </circle>
-              {/* 银白色实心圆点 */}
-              <circle className="moon-core" r="3" fill="#f5f9ff" opacity="0.95" filter="url(#bloodlineGlow)">
-                <animateMotion
-                  dur={`${dur}s`}
-                  repeatCount="indefinite"
-                >
-                  <mpath href={`#bp-${leafId}`} xlinkHref={`#bp-${leafId}`} />
-                </animateMotion>
-              </circle>
-            </g>
-          );
-        });
-      })()}
-
       {/* 配偶连接横线（婚姻线） */}
       {spouseLinks.map((link, i) => {
-        // 通过 spouseId 查配偶节点偏移，通过 spouseOfId 查李氏成员偏移
         const spouseDx = link.spouseId ? (nodeOffsets.get(link.spouseId)?.dx ?? 0) : 0;
         const partnerId = link.spouseId && allPersons ? allPersons[link.spouseId]?.spouseOfId : undefined;
         const partnerDx = partnerId ? (nodeOffsets.get(partnerId)?.dx ?? 0) : 0;
