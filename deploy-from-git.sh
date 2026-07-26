@@ -3,7 +3,7 @@
 # 望月李氏家谱 — 从工蜂仓库一键部署脚本
 # 流程：SSH 到 CVM → 拉取工蜂 main 分支 → 服务器端构建 → 部署 → nginx 重载
 # 前提：服务器 SSH 公钥已添加到工蜂账号
-#       https://git.woa.com/-/profile/keys
+#       https://github.com/-/profile/keys
 # 使用方式：bash deploy-from-git.sh
 # ================================================================
 
@@ -11,13 +11,13 @@ set -e
 
 # -------- 配置区（按需修改）--------
 # SSH 方式克隆（需要服务器公钥已添加到工蜂）
-GIT_REPO="git@git.woa.com:leoshixie/family-tree.git"
+GIT_REPO="git@github.com:mizar0223/family-tree.git"
 GIT_BRANCH="main"
-CVM_IP="21.214.75.44"
+CVM_IP="YOUR_SERVER_IP"
 CVM_PORT="36000"
 CVM_USER="root"
 REMOTE_DIR="/data/www/family-tree"
-DOMAIN="leoshixie.devcloud.woa.com"
+DOMAIN="YOUR_SERVER"
 # 服务器上的临时构建目录
 REMOTE_BUILD_DIR="/tmp/family-tree-build"
 # -----------------------------------
@@ -28,7 +28,7 @@ NC='\033[0m'
 
 echo -e "${GREEN}================================================================${NC}"
 echo -e "${GREEN}  望月李氏家谱 — 工蜂仓库一键部署${NC}"
-echo -e "${GREEN}  仓库：https://git.woa.com/leoshixie/family-tree  分支：${GIT_BRANCH}${NC}"
+echo -e "${GREEN}  仓库：https://github.com/mizar0223/family-tree  分支：${GIT_BRANCH}${NC}"
 echo -e "${GREEN}  目标：${CVM_USER}@${CVM_IP}:${CVM_PORT}${NC}"
 echo -e "${GREEN}================================================================${NC}"
 echo ""
@@ -44,8 +44,8 @@ export NVM_DIR="\$HOME/.nvm"
 echo "  → Node: \$(node -v)"
 echo "  → npm:  \$(npm -v)"
 
-# 信任 git.woa.com 主机（首次连接自动接受）
-ssh-keyscan -H git.woa.com >> ~/.ssh/known_hosts 2>/dev/null
+# 信任 github.com 主机（首次连接自动接受）
+ssh-keyscan -H github.com >> ~/.ssh/known_hosts 2>/dev/null
 
 # 拉取最新代码
 echo "  → 拉取工蜂仓库（SSH）..."
@@ -85,5 +85,5 @@ echo -e "  📌 访问地址："
 echo -e "     http://${DOMAIN}/family-tree/"
 echo ""
 echo -e "  📌 查看访问日志："
-echo -e "     ssh -p ${CVM_PORT} ${CVM_USER}@${CVM_IP} 'tail -f /var/log/nginx/leoshixie_access.log'"
+echo -e "     ssh -p ${CVM_PORT} ${CVM_USER}@${CVM_IP} 'tail -f /var/log/nginx/access.log'"
 echo ""

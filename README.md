@@ -304,11 +304,11 @@ npm run preview    # 预览生产构建结果
 cd characters/genealogy-app
 
 # 仓库地址（HTTPS + Token）
-git remote origin https://L4Pfs1tawR2oATJm14Ua@git.woa.com/leoshixie/family-tree.git
+git remote origin https://github.com/mizar0223/family-tree.git
 
 # 用户配置
-git config user.name "leoshixie"
-git config user.email "leoshixie@tencent.com"
+git config user.name "leoxie"
+git config user.email "mizar0223@users.noreply.github.com"
 
 # 一键推送（main 分支）
 git add -A && git commit -m "update" && git push origin main
