@@ -13,7 +13,7 @@ CVM_IP="21.214.75.44"
 CVM_PORT="36000"
 CVM_USER="root"
 REMOTE_DIR="/data/www/family-tree"
-LOCAL_APP="/Users/leoshi/WorkBuddy/20260323190937/characters/genealogy-app"
+LOCAL_APP="/Users/leoxie/WorkBuddy/20260323190937/characters/genealogy-app"
 DOMAIN="leoshixie.devcloud.woa.com"
 # ------------------------
 
