@@ -13,7 +13,7 @@ CVM_IP="YOUR_SERVER_IP"
 CVM_PORT="36000"
 CVM_USER="root"
 REMOTE_DIR="/data/www/family-tree"
-LOCAL_APP="/Users/leoxie/AI-workspace/xuanjian-yearbook/characters/genealogy-app"
+LOCAL_APP="/Users/leoxie/AI-workspace/family-tree"
 DOMAIN="YOUR_SERVER"
 # ------------------------
 

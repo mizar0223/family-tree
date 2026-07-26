@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>望月李氏家谱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ========== CSS Variables ========== */
+:root {
+  --bg-primary: #f8f4eb;
+  --bg-secondary: #ede6d6;
+  --bg-card: #fffdf8;
+  --ink-black: #2a2520;
+  --ink-light: #6b5d4d;
+  --ink-muted: #9a8b7a;
+  --blue-male: #3a5a7a;
+  --blue-male-bg: #eaf0f8;
+  --blue-male-border: #4a6a8a;
+  --red-female: #a04040;
+  --red-female-bg: #f8eaea;
+  --red-female-border: #c05050;
+  --gold-purple: #8b6914;
+  --gold-glow: #d4a82a;
+  --purple-glow: #7b5aa0;
+  --line-color: #c4b8a0;
+  --line-color-strong: #a09880;
+  --accent: #6b4a2a;
+  --shadow-sm: 0 1px 3px rgba(42,37,32,0.08);
+  --shadow-md: 0 4px 12px rgba(42,37,32,0.12);
+  --shadow-lg: 0 8px 30px rgba(42,37,32,0.16);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== Reset & Base ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Serif SC', serif;
+  background: var(--bg-primary);
+  color: var(--ink-black);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+/* Paper texture */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(212,168,42,0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(123,90,160,0.03) 0%, transparent 50%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ========== Header ========== */
+.header {
+  position: relative; z-index: 10;
+  background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  border-bottom: 2px solid var(--line-color);
+  padding: 24px 32px 20px;
+  text-align: center;
+}
+.header-inner { max-width: 1400px; margin: 0 auto; }
+.header h1 {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: var(--ink-black);
+  letter-spacing: 0.15em;
+  margin-bottom: 6px;
+}
+.header .subtitle {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  font-weight: 300;
+}
+
+/* Poem Banner */
+.poem-banner {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 28px;
+  background: linear-gradient(135deg, rgba(139,105,20,0.06), rgba(123,90,160,0.06));
+  border: 1px solid rgba(139,105,20,0.15);
+  border-radius: 20px;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.15rem;
+  color: var(--accent);
+  letter-spacing: 0.25em;
+}
+
+/* ========== Toolbar ========== */
+.toolbar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(248,244,235,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-color);
+  padding: 10px 32px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.toolbar-section { display: flex; align-items: center; gap: 8px; }
+.toolbar-label {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.75rem; color: var(--ink-muted); font-weight: 500;
+  white-space: nowrap;
+}
+.toolbar select, .toolbar input {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.82rem;
+  padding: 5px 10px;
+  border: 1px solid var(--line-color);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--ink-black);
+  outline: none;
+  transition: border-color var(--transition);
+}
+.toolbar select:focus, .toolbar input:focus { border-color: var(--gold-glow); }
+.branch-tabs { display: flex; gap: 4px; }
+.branch-tab {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.8rem; padding: 5px 14px;
+  border: 1px solid var(--line-color); border-radius: 6px;
+  background: transparent; cursor: pointer;
+  color: var(--ink-light); transition: all var(--transition);
+}
+.branch-tab:hover { background: var(--bg-secondary); }
+.branch-tab.active {
+  background: linear-gradient(135deg, rgba(139,105,20,0.1), rgba(123,90,160,0.1));
+  border-color: var(--gold-glow);
+  color: var(--accent); font-weight: 500;
+}
+.search-box {
+  width: 180px; padding: 5px 12px 5px 30px !important;
+  border-radius: 20px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239a8b7a' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 10px center;
+  background-size: 14px;
+}
+.spacer { flex: 1; }
+
+/* ========== Main Tree Container ========== */
+.main-content { position: relative; z-index: 1; padding: 20px 0 60px; }
+.tree-container {
+  max-width: 100%; overflow: auto;
+  padding: 20px 40px;
+  min-height: 70vh;
+}
+.tree-svg {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+}
+.tree-svg path { fill: none; stroke: var(--line-color); stroke-width: 1.5; }
+
+/* Generation Row */
+.gen-row {
+  display: flex; justify-content: center; align-items: flex-start;
+  position: relative; padding: 8px 0 20px; min-height: 80px;
+}
+.gen-label {
+  position: absolute; left: -30px; top: 50%; transform: translateY(-50%) rotate(-90deg);
+  transform-origin: center;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.68rem; color: var(--ink-muted);
+  white-space: nowrap; letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+.gen-label-text {
+  writing-mode: vertical-rl; text-orientation: mixed;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.72rem; color: var(--ink-muted);
+  position: absolute; left: -24px; top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.65; white-space: nowrap;
+}
+
+/* Node positioning in row */
+.node-wrapper {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0 6px;
+  transition: opacity var(--transition), filter var(--transition);
+}
+.node-wrapper.dimmed { opacity: 0.22; filter: grayscale(0.5); }
+.node-wrapper.highlighted { z-index: 5; }
+
+/* ========== Person Node Card ========== */
+.person-card {
+  cursor: pointer;
+  position: relative;
+  padding: 7px 14px 6px;
+  border-radius: var(--radius);
+  border: 1.5px solid;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+  text-align: center;
+  min-width: 64px; max-width: 130px;
+  user-select: none;
+  white-space: nowrap;
+}
+.person-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+}
+.person-card.selected {
+  box-shadow: 0 0 0 3px var(--gold-glow), var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Gender colors */
+.person-card.male {
+  border-color: var(--blue-male-border);
+  background: linear-gradient(135deg, var(--blue-male-bg), #f5f8fc);
+}
+.person-card.female {
+  border-color: var(--red-female-border);
+  background: linear-gradient(135deg, var(--red-female-bg), #fdf5f5);
+}
+/* Purple tier (Zifu cultivators) */
+.person-card.tier-zifu {
+  border-width: 2px;
+  border-color: var(--purple-glow) !important;
+  box-shadow: 0 0 12px rgba(123,90,160,0.2);
+}
+.person-card.tier-zifu::after {
+  content: '☯';
+  position: absolute; top: -8px; right: -8px;
+  font-size: 0.75rem;
+  background: linear-gradient(135deg, var(--purple-glow), var(--gold-glow));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+}
+/* Gold highlight (key figures) */
+.person-card.tier-key {
+  border-color: var(--gold-glow) !important;
+}
+/* Deceased */
+.person-card.deceased { opacity: 0.62; }
+.person-card.deceased .card-name { text-decoration: line-through; text-decoration-color: rgba(0,0,0,0.15); }
+
+.card-name {
+  font-weight: 600; font-size: 0.92rem;
+  line-height: 1.3;
+}
+.card-gen { font-family: 'Noto Sans SC', sans-serif; font-size: 0.65rem; color: var(--ink-muted); margin-top: 2px; }
+.card-badge {
+  display: inline-block; font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.55rem; padding: 1px 6px; border-radius: 8px;
+  margin-top: 3px; letter-spacing: 0.02em;
+}
+.badge-cultivation { background: rgba(139,105,20,0.1); color: var(--gold-purple); }
+.badge-title { background: rgba(123,90,160,0.08); color: var(--purple-glow); }
+.badge-branch { background: rgba(58,90,122,0.08); color: var(--blue-male); }
+
+/* Connector dots */
+.connector-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--line-color-strong);
+  margin: 4px auto 0;
+}
+
+/* ========== Detail Panel ========== */
+.detail-overlay {
+  position: fixed; inset: 0;
+  background: rgba(42,37,32,0.35);
+  z-index: 100; display: none;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+.detail-overlay.open { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.detail-panel {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  max-width: 520px; width: 92%;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s cubic-bezier(0.16,1,0.3,1);
+  border: 1px solid var(--line-color);
+}
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.detail-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--line-color);
+  position: sticky; top: 0; background: var(--bg-card); z-index: 1;
+}
+.detail-title {
+  font-family: 'Ma Shan Zheng', cursive; font-size: 1.6rem;
+  color: var(--ink-black);
+}
+.detail-close {
+  width: 32px; height: 32px; border: none; border-radius: 50%;
+  background: var(--bg-secondary); cursor: pointer;
+  font-size: 1.1rem; color: var(--ink-muted);
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.detail-close:hover { background: var(--red-female-bg); color: var(--red-female); }
+
+.detail-body { padding: 18px 24px 24px; }
+.detail-section { margin-bottom: 16px; }
+.detail-section h3 {
+  font-size: 0.82rem; font-weight: 600; color: var(--ink-muted);
+  margin-bottom: 6px; letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.detail-row {
+  display: flex; gap: 8px; margin-bottom: 4px;
+  font-size: 0.88rem; line-height: 1.6;
+}
+.detail-label { color: var(--ink-muted); white-space: nowrap; min-width: 52px; }
+.detail-value { color: var(--ink-black); }
+.detail-value.tag {
+  display: inline-block; padding: 1px 8px; border-radius: 4px;
+  font-family: 'Noto Sans SC', sans-serif; font-size: 0.76rem;
+  font-weight: 500;
+}
+.tag-zifu { background: linear-gradient(135deg, rgba(123,90,160,0.12), rgba(139,105,20,0.08)); color: var(--purple-glow); }
+.tag-zhuji { background: rgba(58,90,122,0.1); color: var(--blue-male); }
+.tag-lianqi { background: rgba(107,74,42,0.08); color: var(--accent); }
+.tag-taixi { background: rgba(154,139,122,0.1); color: var(--ink-light); }
+.tag-fanren { background: rgba(200,190,170,0.3); color: var(--ink-muted); }
+.tag-dead { color: var(--red-female); }
+
+.detail-note {
+  font-size: 0.85rem; line-height: 1.75;
+  color: var(--ink-light);
+  padding: 10px 14px; background: var(--bg-secondary);
+  border-radius: var(--radius); border-left: 3px solid var(--gold-glow);
+}
+
+/* Related persons links */
+.related-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.related-link {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.78rem; padding: 4px 10px;
+  border: 1px solid var(--line-color); border-radius: 14px;
+  background: var(--bg-card); color: var(--ink-light);
+  cursor: pointer; transition: all var(--transition);
+  text-decoration: none;
+}
+.related-link:hover { border-color: var(--gold-glow); color: var(--accent); }
+
+/* ========== Stats Bar ========== */
+.stats-bar {
+  display: flex; gap: 20px; justify-content: center;
+  padding: 8px 0 16px; flex-wrap: wrap;
+}
+.stat-item { text-align: center; }
+.stat-num { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+.stat-label { font-family: 'Noto Sans SC', sans-serif; font-size: 0.68rem; color: var(--ink-muted); }
+
+/* ========== Footer ========== */
+.footer {
+  text-align: center; padding: 20px;
+  font-family: 'Noto Sans SC', sans-serif; font-size: 0.72rem;
+  color: var(--ink-muted); border-top: 1px solid var(--line-color);
+}
+
+/* ========== Scrollbar ========== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--line-color-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  html { font-size: 13px; }
+  .header { padding: 16px 16px 14px; }
+  .header h1 { font-size: 1.8rem; }
+  .toolbar { padding: 8px 12px; gap: 8px; }
+  .search-box { width: 120px; }
+  .branch-tab { padding: 4px 8px; font-size: 0.75rem; }
+  .tree-container { padding: 10px 8px; }
+  .person-card { min-width: 52px; max-width: 100px; padding: 5px 8px 4px; }
+  .card-name { font-size: 0.82rem; }
+  .detail-panel { width: 96%; max-height: 90vh; }
+  .detail-body { padding: 14px 16px 18px; }
+  .gen-label-text { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-inner">
+    <h1>望月李氏家谱</h1>
+    <div class="subtitle">源自《接引法》· 七世至十七世 · 四脉传承</div>
+    <div class="poem-banner">玄景渊清，曦月承明。周行绛阙，遂语青元。</div>
+  </div>
+</header>
+
+<!-- ===== TOOLBAR ===== -->
+<nav class="toolbar" id="toolbar">
+  <div class="toolbar-section">
+    <span class="toolbar-label">脉系</span>
+    <div class="branch-tabs" id="branchTabs">
+      <button class="branch-tab active" data-branch="all">全部</button>
+      <button class="branch-tab" data-branch="伯">伯脉</button>
+      <button class="branch-tab" data-branch="仲">仲脉</button>
+      <button class="branch-tab" data-branch="叔">叔脉</button>
+      <button class="branch-tab" data-branch="季">季脉</button>
+    </div>
+  </div>
+  <div class="toolbar-section">
+    <span class="toolbar-label">世代</span>
+    <select id="genSelect">
+      <option value="all">全部世代</option>
+      <option value="7">七世</option><option value="8">八世</option><option value="9">九世</option>
+      <option value="10">十世</option><option value="11">十一世</option><option value="12">十二世</option>
+      <option value="13">十三世</option><option value="14">十四世</option><option value="15">十五世</option>
+      <option value="16">十六世</option><option value="17">十七世</option>
+    </select>
+  </div>
+  <div class="toolbar-section">
+    <span class="toolbar-label">性别</span>
+    <select id="genderSelect">
+      <option value="all">全部</option>
+      <option value="male">男丁</option>
+      <option value="female">女丁</option>
+    </select>
+  </div>
+  <input type="text" class="search-box" id="searchInput" placeholder="搜索人物...">
+  <div class="spacer"></div>
+  <div class="stats-bar" style="padding:0;">
+    <div class="stat-item"><span class="stat-num" id="statTotal">0</span><span class="stat-label">人物</span></div>
+    <div class="stat-item"><span class="stat-num" id="statMale">0</span><span class="stat-label">男丁</span></div>
+    <div class="stat-item"><span class="stat-num" id="statFemale">0</span><span class="stat-label">女丁</span></div>
+  </div>
+</nav>
+
+<!-- ===== MAIN TREE ===== -->
+<main class="main-content">
+  <div class="tree-container" id="treeContainer"></div>
+</main>
+
+<!-- ===== DETAIL OVERLAY ===== -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-panel" id="detailPanel">
+    <div class="detail-header">
+      <span class="detail-title" id="detailTitle"></span>
+      <button class="detail-close" onclick="closeDetail()">&#x2715;</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">望月李氏家谱 · 可交互版本 v1.0 · 数据源：望月李氏家谱.md（v3）</footer>
+
+<!-- ===== DATA ===== -->
+<script type="application/json" id="genealogyData">
+{
+  "meta": {
+    "title": "望月李氏家谱",
+    "source": "《接引法》",
+    "poem": "玄景渊清，曦月承明。周行绛阙，遂语青元。玉京映象，唯见灵初。",
+    "generationRange": [7, 17]
+  },
+  "persons": [
+    {
+      "id": "p_genshui", "name": "李根水", "generation": 7, "gender": "male", "branch": null,
+      "ziBei": "", "cultivation": "未知",
+      "title": "",
+      "father": null, "mother": null,
+      "spouse": [], "children": ["p_mutian"],
+      "note": "Fandom Wiki 记录的李家更早一代先祖，详情待补。"
+    },
+    {
+      "id": "p_mutian", "name": "李木田", "generation": 8, "gender": "male", "branch": "始祖",
+      "ziBei": "木", "cultivation": "凡人",
+      "title": "",
+      "father": "p_genshui", "mother": null,
+      "spouse": ["柳氏"], "children": ["p_changhu", "p_tongya", "p_xiangping", "p_chijing"],
+      "note": "大黎山北麓黎泾村农户，李氏始祖。定字辈排行\"玄景渊清\"。名言：\"掌事者若是不够狠辣则轻易覆亡。\"",
+      "deceased": true
+    },
+    {
+      "id": "p_changhu", "name": "李长湖", "generation": 9, "gender": "male", "branch": "伯",
+      "ziBei": "", "cultivation": "凡人（白毫三寸）",
+      "title": "温顺可怜如良鹿",
+      "father": "p_mutian", "mother": "任氏",
+      "spouse": ["任氏"], "children": ["p_xuanxuan"],
+      "note": "九世嫡长子，伯脉始祖。21岁被元家余孽刺杀于村口。",
+      "deceased": true
+    },
+    {
+      "id": "p_tongya", "name": "李通崖", "generation": 9, "gender": "male", "branch": "仲",
+      "ziBei": "", "cultivation": "筑基前期",
+      "title": "月阙剑 / 宛若角落的乌梢蛇",
+      "father": "p_mutian", "mother": null,
+      "spouse": ["柳柔绚"], "children": ["p_xuanling"],
+      "xianJi": "浩瀚海（古称泾龙王）", "baiLu": "重海长鲸",
+      "note": "九世嫡次子，仲脉始祖。七十余岁吞华觞果退敌后含笑坐化，身化灵材。",
+      "deceased": true
+    },
+    {
+      "id": "p_xiangping", "name": "李项平", "generation": 9, "gender": "male", "branch": "叔",
+      "ziBei": "", "cultivation": "胎息巅峰",
+      "title": "奸毒狠厉同饿狼 / 暗金赭狼",
+      "father": "p_mutian", "mother": null,
+      "spouse": ["田芸"], "children": ["p_xuanfeng", "p_jingtian"],
+      "note": "九世嫡三子，叔脉始祖。39岁被山越紫府大巫咒杀，呕血吐蝗而薨。",
+      "deceased": true
+    },
+    {
+      "id": "p_chijing", "name": "李尺泾", "generation": 9, "gender": "male", "branch": "季",
+      "ziBei": "", "cultivation": "筑基前期",
+      "title": "青穗剑仙 / 聪慧俊秀是白狐",
+      "father": "p_mutian", "mother": null,
+      "spouse": [], "children": [],
+      "xianJi": "湖月秋", "faQi": "青尺剑",
+      "note": "九世嫡四子（幼弟），季脉始祖。三十余岁被青池宗迟家交予大蛟参渌馥活活炼成人丹。",
+      "deceased": true, "noHeir": true
+    },
+
+    {"id":"p_xuanxuan","name":"李玄宣","generation":10,"gender":"male","branch":"伯",
+     "ziBei":"玄","cultivation":"练气九层","title":"谨慎家主",
+     "father":"p_changhu","mother":"任氏",
+     "spouse":["窦氏（正妻）","木芽鹿等"],"children":["p_yuanxiu","p_yuanping","p_yuanjiao","p_yuanwan"],
+     "huiLu":"持盈保泰","note":"十世伯脉嫡长（李长湖遗腹子）。终生未筑基。一百多岁于雷雨冬夜宗祠中剜出续命金丸含笑长辞。",
+     "deceased":true},
+    {"id":"p_xuanling","name":"李玄岭","generation":10,"gender":"male","branch":"仲",
+     "ziBei":"玄","cultivation":"练气三层","title":"温厚继嗣 / 稳如江河",
+     "father":"p_tongya","mother":"柳柔绚",
+     "spouse":["卢婉容"],"children":["p_qinghong","p_yuanyun"],
+     "note":"十世仲脉嫡长（李通崖独子）。被忿怒摩诃转世法慧和尚于边燕山打死，尸骨四分五裂。",
+     "deceased":true},
+    {"id":"p_xuanfeng","name":"李玄锋","generation":10,"gender":"male","branch":"叔",
+     "ziBei":"玄","cultivation":"筑基巅峰（双仙基）","title":"金庚罡弦 / 边燕仙弓 / 金甲战神",
+     "father":"p_xiangping","mother":"田芸",
+     "spouse":["宁和棉"],"children":["p_yuanqin","p_yuanyu"],
+     "xianJi":["镂金石","天金冑"],"huiLu":"力贯千钧",
+     "note":"十世叔脉嫡长（李项平嫡子）。江北孤拒魔释力战后含笑坐化，与兄长李玄宣宗祠对饮诀别。",
+     "deceased":true},
+    {"id":"p_jingtian","name":"李景恬","generation":10,"gender":"female","branch":"叔",
+     "ziBei":"景","cultivation":"凡人","title":"",
+     "father":"p_xiangping","mother":"田芸",
+     "spouse":["陈冬河（赘婿）"],"children":["p_qingxiao"],
+     "note":"十世叔脉嫡女（李项平嫡女），李玄锋双胞胎姐妹。温婉聪慧，主笔族谱。",
+     "deceased":true},
+    {"id":"p_chendonghe","name":"陈冬河","generation":10,"gender":"male","branch":"叔",
+     "ziBei":"","cultivation":"练气九层","title":"",
+     "father":null,"mother":null,
+     "spouse":["李景恬"],"children":["p_qingxiao"],
+     "note":"赘婿入赘李家。忠心耿耿，李项平死前为其画出东归路线。",
+     "deceased":true},
+
+    {"id":"p_yuanxiu","name":"李渊修","generation":11,"gender":"male","branch":"伯",
+     "ziBei":"渊","cultivation":"胎息二层","title":"足智多谋",
+     "father":"p_xuanxuan","mother":"窦氏（正妻）",
+     "spouse":[],"children":[],
+     "note":"十一世伯脉嫡长。被郁家郁慕高派死士以筑基级别符箓/雷珠暗杀，粉身碎骨。",
+     "deceased":true},
+    {"id":"p_yuanping","name":"李渊平","generation":11,"gender":"male","branch":"伯",
+     "ziBei":"渊","cultivation":"胎息五层","title":"铁腕家主",
+     "father":"p_xuanxuan","mother":"窦氏（正妻）",
+     "spouse":["任氏女"],"children":["p_ximing"],
+     "note":"十一世伯脉嫡次。先天不足，油尽灯枯寿终。李曦明生父。",
+     "deceased":true},
+    {"id":"p_yuanjiao","name":"李渊蛟","generation":11,"gender":"male","branch":"季",
+     "ziBei":"渊","cultivation":"筑基中期","title":"泾龙王",
+     "father":"p_xuanxuan","mother":"木芽鹿",
+     "adoptiveFather":"p_chijing",
+     "spouse":["萧归鸾"],"children":["p_xizhi","p_yuexiang"],
+     "xianJi":"浩瀚海（古称泾龙王）","baiLu":"行气吞灵",
+     "note":"伯脉庶出→过继季脉。持青尺剑入蜃镜天斩杀郁慕仙，被唐摄都重创法身化为青雨而亡。妻萧归鸾殉情兵解。",
+     "deceased":true},
+    {"id":"p_yuanwan","name":"李渊完","generation":11,"gender":"male","branch":"伯",
+     "ziBei":"渊","cultivation":"凡人","title":"",
+     "father":"p_xuanxuan","mother":null,
+     "spouse":[],"children":["p_xixuan","p_yuancun"],
+     "note":"伯脉庶出，东邸支脉始祖。人丁不少但修士不多。",
+     "deceased":true},
+    {"id":"p_qinghong","name":"李清虹","generation":11,"gender":"female","branch":"仲",
+     "ziBei":"清","cultivation":"紫府灵修","title":"雷修 / 天地雷霆所钟爱的天女",
+     "father":"p_xuanling","mother":"卢婉容",
+     "spouse":[],"children":[],
+     "xianJi":"玄雷泊","huiLu":"长空危雀",
+     "note":"仲脉嫡女。终生未嫁修紫雷秘元功绝嗣减寿。入龙腹搏杀登临紫府化为雷身，镇守列海玄霄雷池。",
+     "isZifu":true,"deceased":false},
+    {"id":"p_yuanyun","name":"李渊云","generation":11,"gender":"male","branch":"仲",
+     "ziBei":"渊","cultivation":"凡人（无灵窍）","title":"",
+     "father":"p_xuanling","mother":"卢婉容",
+     "spouse":[],"children":["p_xiyan","p_xijun"],
+     "note":"仲脉嫡子（次子）。虽无灵窍但子嗣众多，唯曦峸与曦峻二嫡子身具灵窍。被魔修裘籍杀害。",
+     "deceased":true},
+    {"id":"p_yuanqin","name":"李渊钦","generation":11,"gender":"male","branch":"叔",
+     "ziBei":"渊","cultivation":"未知","title":"",
+     "father":"p_xuanfeng","mother":"宁和棉",
+     "spouse":[],"children":[],
+     "note":"叔脉嫡长。在青池宗成长，表象轻佻纨绔实则隐忍自保。",
+     "deceased":true},
+    {"id":"p_yuanyu","name":"李渊渔","generation":11,"gender":"male","branch":"叔",
+     "ziBei":"渊","cultivation":"筑基后期","title":"",
+     "father":"p_xuanfeng","mother":"江渔女",
+     "spouse":[],"children":[],
+     "note":"叔脉庶出。化名江雁→角中梓，师从巫山之主端木奎修习巫箓道。暗助李周巍夺得华阳王钺。**至今存活未归族**，孤身踽踽独行于巫箓诡道。",
+     "alive":true,"isKey":true},
+    {"id":"p_qingxiao","name":"李清晓","generation":11,"gender":"female","branch":"叔",
+     "ziBei":"清","cultivation":"胎息三层→练气后期","title":"",
+     "father":"p_jingtian","mother":null,
+     "spouse":["萧宪"],"children":[],
+     "note":"叔脉清字辈女丁。早年远嫁紫府仙族萧氏余山一脉。魔灾后夫家皆亡，逃回娘家求助。后得李家鼎力相助保住主位成实际掌舵人。",
+     "deceased":false},
+
+    {"id":"p_ximing","name":"李曦明","generation":12,"gender":"male","branch":"伯",
+     "ziBei":"曦","cultivation":"紫府真人","title":"昭景真人",
+     "daoHao":"昭景","father":"p_yuanping","mother":"任氏女",
+     "spouse":["安氏（正妻）","孟灼云（妾室）"],"children":["p_chengzhi","p_zhouming"],
+     "isZifu":true,"isKey":true,"deceased":false,
+     "note":"十二世伯脉嫡长（首脉从日部）。全书李家唯一紫府修士，术神通成就紫府。好渔色；斩杀大蛟参渌馥清算九世血仇。"},
+    {"id":"p_xizhi","name":"李曦治","generation":12,"gender":"male","branch":"季",
+     "ziBei":"曦","cultivation":"未知","title":"天阁霞 / 青池宗究天阁主",
+     "father":"p_yuanjiao","mother":"萧归鸾",
+     "spouse":["杨宵儿"],"children":["p_chenghuai"],
+     "qiQi":"彩彻云衢",
+     "note":"十二世季脉嫡长（从氵部）。城府极深政治型角色。青池宗峰主/究天阁主。",
+     "deceased":false},
+    {"id":"p_xiyan","name":"李曦峸","generation":12,"gender":"male","branch":"仲",
+     "ziBei":"曦","cultivation":"未知","title":"",
+     "father":"p_yuanyun","mother":null,
+     "spouse":["田氏（正妻）"],"children":["p_chengliao"],
+     "note":"十二世仲脉嫡长（从山部）。家主17年，勤俭刻苦。木讷沉稳。",
+     "deceased":true},
+    {"id":"p_xijun","name":"李曦峻","generation":12,"gender":"male","branch":"仲",
+     "ziBei":"曦","cultivation":"筑基（仙基明霜松岭）","title":"",
+     "father":"p_yuanyun","mother":null,
+     "spouse":[],"children":[],
+     "xianJi":"明霜松岭",
+     "note":"十二世仲脉幼子。冷静内敛为护持家族英年早逝；屠龙蹇以牡金白火为代价请濮羽真人重塑法躯。",
+     "deceased":true},
+    {"id":"p_yuexiang","name":"李月湘","generation":12,"gender":"female","branch":"季",
+     "ziBei":"月","cultivation":"已凝聚玄景（未筑基）","title":"",
+     "father":"p_yuanjiao","mother":"萧归鸾",
+     "spouse":[],"children":[],
+     "note":"季脉幺女。终身未婚无丈夫无子女。力战而亡——遭遇魔修与释修追杀力战至粉身碎骨。唯一女性烈士角色。",
+     "deceased":true},
+    {"id":"p_xixuan","name":"李曦晅","generation":12,"gender":"male","branch":"伯",
+     "ziBei":"曦","cultivation":"凡人","title":"",
+     "father":"p_yuanwan","mother":null,
+     "spouse":[],"children":["p_chengzai","p_chengzhu"],
+     "note":"伯脉东邸支脉（凡人）。东邸族老，排行十一。",
+     "deceased":true},
+    {"id":"p_xie","name":"李曦遏","generation":12,"gender":"male","branch":"仲",
+     "ziBei":"曦","cultivation":"凡人","title":"",
+     "father":null,"mother":null,
+     "spouse":[],"children":["p_chengdie"],
+     "note":"仲脉渊笃西邸族老。爱惜羽毛偏袒血脉，为筑基大修李承㞧之父辈。",
+     "deceased":true},
+    {"id":"p_fuchao","name":"李赴潮","generation":12,"gender":"male","branch":"叔",
+     "ziBei":"","cultivation":"未知","title":"",
+     "father":null,"mother":null,
+     "spouse":[],"children":[],
+     "note":"Fandom Wiki 收录的叔脉成员，详情待补。",
+     "deceased":true},
+
+    {"id":"p_chengliao","name":"李承辽","generation":13,"gender":"male","branch":"仲",
+     "ziBei":"承","cultivation":"练气巅峰","title":"",
+     "father":"p_xiyan","mother":"田氏",
+     "spouse":["胡氏"],"children":["p_zhouwei"],
+     "note":"十三世仲脉嫡长。前任家主/少家主，性格宽厚沉稳外钝内秀。服下被动手脚的遂元丹突破失败当场身死。",
+     "deceased":true},
+    {"id":"p_chenghuai","name":"李承淮","generation":13,"gender":"male","branch":"季",
+     "ziBei":"承","cultivation":"筑基中期","title":"",
+     "father":"p_xizhi","mother":"杨宵儿",
+     "spouse":[],"children":["p_zhouluo"],
+     "xianJi":"勿查我",
+     "note":"十三世季脉。借东海水降雷象突破筑基。出关后接掌青杜峰监察之权手腕清白严苛。",
+     "deceased":false},
+    {"id":"p_chengdie","name":"李承㞧","generation":13,"gender":"male","branch":"仲",
+     "ziBei":"承","cultivation":"筑基初-中期","title":"",
+     "father":"p_xie","mother":null,
+     "spouse":[],"children":["p_xingsai"],
+     "xianJi":"玄雷泊",
+     "note":"仲脉渊笃西邸。早年选修紫雷秘元功，后转修霄云问雷法掌六雷玄罚令。性格古板刚烈护短。江北血战中力竭战死尸骨未存断香火。",
+     "deceased":true},
+    {"id":"p_chengpan","name":"李承盘","generation":13,"gender":"male","branch":"仲",
+     "ziBei":"承","cultivation":"练气六层","title":"",
+     "father":null,"mother":null,
+     "spouse":[],"children":[],
+     "note":"主脉小宗，自小被李承㞧抚养。忠厚良将常驻守西岸。随承㞧血战江北壮烈殉族。",
+     "deceased":true},
+    {"id":"p_chengzhi","name":"李承晊","generation":13,"gender":"male","branch":"伯",
+     "ziBei":"承","cultivation":"凡人（无灵窍）","title":"",
+     "father":"p_ximing","mother":null,
+     "spouse":[],"children":["p_zhouming"],
+     "note":"伯脉紫府嫡长系。身为紫府真人长子却无灵窍下放为凡人教书匠。晚年老死病榻。",
+     "deceased":true},
+    {"id":"p_chengzai","name":"李承宰","generation":13,"gender":"male","branch":"伯",
+     "ziBei":"承","cultivation":"凡人","title":"",
+     "father":"p_xixuan","mother":"任氏",
+     "spouse":[],"children":[],
+     "note":"伯脉东邸渊完支。目光短浅爱慕虚荣带头闹事争荫蔽招致家主铁血打压导致东邸支脉四分五裂。",
+     "deceased":true},
+    {"id":"p_chengzhu","name":"李承暏","generation":13,"gender":"male","branch":"伯",
+     "ziBei":"承","cultivation":"凡人","title":"",
+     "father":"p_xixuan","mother":null,
+     "spouse":[],"children":["p_zhouhuan"],
+     "note":"伯脉东邸渊完支。李明宫二哥。次子李周宦。",
+     "deceased":true},
+    {"id":"p_minggong","name":"李明宫","generation":13,"gender":"female","branch":"伯",
+     "ziBei":"明","cultivation":"筑基后期","title":"",
+     "father":"p_xixuan","mother":"黎泾任氏",
+     "spouse":[],"children":[],
+     "xianJi":"雉离行",
+     "note":"伯脉东邸渊完支。承明辈顶梁柱。终生未婚嫁无子嗣。燕山关只逃回李明宫强撑危局深受全族敬爱的姑奶奶。",
+     "deceased":false,"isKey":true},
+
+    {"id":"p_zhouwei","name":"李周巍","generation":14,"gender":"male","branch":"伯",
+     "ziBei":"周","cultivation":"紫府后期大真人","title":"魏王 / 白麒麟 / 明煌",
+     "father":"p_chengliao","mother":"胡氏",
+     "spouse":["许佩玉（妾）","安氏（妾）","田氏（妾）","陈氏（妾）"],
+     "children":["p_jiongao","p_jiongqian","p_jionglong","p_jiongxia","p_jiongliang","p_jiongnian"],
+     "xianJi":"煌元关","faQi":["长戟【大昇】","华阳王钺"],"shenTong":"谒天门",
+     "isZifu":true,"isKey":true,"deceased":false,
+     "note":"十四世伯脉嫡系。天生金眸降生时伴白麟异象。平定江淮大破长霄门受封大宋魏王。以一人之威镇压族运的盖世豪杰。"},
+    {"id":"p_zhouming","name":"李周暝","generation":14,"gender":"male","branch":"伯",
+     "ziBei":"周","cultivation":"筑基前期","title":"",
+     "father":"p_chengzhi","mother":null,
+     "spouse":["夏绶鱼"],"children":[],
+     "note":"伯脉昭景真人嫡孙。早年天赋不佳生性风流纨绔留连画舫私配名曲《恨逝水》。后在丹药支持下突破筑基。",
+     "deceased":false},
+    {"id":"p_zhouluo","name":"李周洛","generation":14,"gender":"male","branch":"季",
+     "ziBei":"周","cultivation":"筑基前期","title":"安阳侯",
+     "father":"p_chenghuai","mother":null,
+     "spouse":["庞云轻"],"children":["p_jiongchun"],
+     "note":"季脉嫡长。在长辈战死/闭关时以练气修为接任家主苦撑族务。大宋立国后受封安阳侯。穿黑袍效仿铁腕治家。",
+     "deceased":false},
+    {"id":"p_zhouda","name":"李周达","generation":14,"gender":"male","branch":"仲",
+     "ziBei":"周","cultivation":"筑基中期","title":"",
+     "father":null,"mother":null,
+     "spouse":[],"children":["p_yuyao","p_yujia"],
+     "xianJi":"玄雷泊",
+     "note":"仲脉承㞧支/渊笃西邸。李承㞧亲侄子（非儿子）。性格暴烈直率敢爱敢恨。继承六雷玄罚令执掌玉庭卫。",
+     "deceased":false},
+    {"id":"p_zhoufang","name":"李周昉","generation":14,"gender":"male","branch":"仲",
+     "ziBei":"周","cultivation":"练气七层","title":"",
+     "father":null,"mother":null,
+     "spouse":[],"children":["p_jiongzong","p_queyi"],
+     "note":"仲脉渊笃西邸。周行大兄性格老实木讷。常为战死兄弟遗孤争取荫蔽。",
+     "deceased":true},
+    {"id":"p_zhouyang","name":"李周旸","generation":14,"gender":"male","branch":"仲",
+     "ziBei":"周","cultivation":"练气后期","title":"",
+     "father":null,"mother":null,
+     "spouse":[],"children":[],
+     "note":"仲脉与周昉一母同胞亲兄弟。踏实本分无缘筑基。",
+     "deceased":true},
+    {"id":"p_zhouhuan","name":"李周宦","generation":14,"gender":"male","branch":"伯",
+     "ziBei":"周","cultivation":"凡人或低阶","title":"",
+     "father":"p_chengzhu","mother":null,
+     "spouse":[],"children":["p_jiongwu"],
+     "note":"伯脉东邸渊完支。老死在湖周的边缘人物却是天素子李遂宁的大父。",
+     "deceased":true},
+    {"id":"p_zhouken","name":"李周垦","generation":14,"gender":"male","branch":"伯",
+     "ziBei":"周","cultivation":"练气初期","title":"",
+     "father":null,"mother":null,
+     "spouse":[],"children":[],
+     "note":"周昉兄弟亲弟过继给伯脉继承香火。在荒野与魔修斗法中战死。",
+     "deceased":true},
+    {"id":"p_zhoutui","name":"李周退","generation":14,"gender":"male","branch":"仲",
+     "ziBei":"周","cultivation":"胎息至练气初期","title":"",
+     "father":null,"mother":null,
+     "spouse":[],"children":[],
+     "note":"仲脉。本为继承承㞧雷法道统头号人选因天赋一般最终被李周达夺去道统继承权。",
+     "deceased":true},
+    {"id":"p_zhousun","name":"李周逊","generation":14,"gender":"male","branch":"仲",
+     "ziBei":"周","cultivation":"胎息至练气初期","title":"",
+     "father":null,"mother":null,
+     "spouse":[],"children":[],
+     "note":"仲脉。极有自知之明主动放弃争夺退守灵田闭关静修人品颇得认可。",
+     "deceased":false},
+    {"id":"p_xinghan","name":"李行寒","generation":14,"gender":"female","branch":"伯",
+     "ziBei":"行","cultivation":"筑基","title":"",
+     "father":null,"mother":null,
+     "spouse":[],"children":[],
+     "xianJi":"道合真","faQi":"筑基法剑【寒廪】",
+     "note":"伯脉。从小习剑见血杀人极为利索。常年在北岸与东岸前线。与谷烟庄家天才庄平野有情愫。",
+     "deceased":false},
+    {"id":"p_xingsai","name":"李行赛","generation":14,"gender":"female","branch":"仲",
+     "ziBei":"行","cultivation":"胎息巅峰","title":"",
+     "father":"p_chengdie","mother":null,
+     "spouse":[],"children":[],
+     "note":"仲脉。李承㞧独女。在荒野与魔修斗法中不幸陨落留有一遗孤。其死给李承㞧造成极大打击。",
+     "deceased":true},
+
+    {"id":"p_jiongao","name":"李绛遨","generation":15,"gender":"male","branch":"伯",
+     "ziBei":"绛","cultivation":"无法修行","title":"",
+     "father":"p_zhouwei","mother":"许佩玉",
+     "spouse":[],"children":[],
+     "note":"李周巍长子（秘密囚禁）。吸干母亲精血破肚而出许佩玉惨死。受明阳命数影响化为妖邪被秘密囚禁于黎泾府铁牢中。终年以生羊喂养。",
+     "deceased":false},
+    {"id":"p_jiongqian","name":"李绛迁","generation":15,"gender":"male","branch":"伯",
+     "ziBei":"绛","cultivation":"紫府前期大真人","title":"昶离",
+     "daoHao":"昶离","father":"p_zhouwei","mother":"安氏",
+     "spouse":[],"children":[],
+     "xianJi":"大离书","isZifu":true,"isKey":true,"deceased":false,
+     "note":"伯脉公开长子（实际次子）。天生金眸天资卓绝心智极度成熟冷酷深沉不择手段。少主身份坐镇平崖洲总揽大权。与太叔公李曦明并立为李氏双紫府。"},
+    {"id":"p_jionglong","name":"李绛垄","generation":15,"gender":"male","branch":"伯",
+     "ziBei":"绛","cultivation":"筑基中期","title":"弘润通长",
+     "father":"p_zhouwei","mother":"陈氏",
+     "spouse":["陈氏等"],"children":["p_suihuan"],
+     "xianJi":"谒天门",
+     "note":"伯脉公开次子。容貌端正宽厚内敛温顺享贤名。曾代为镇守浮南地界入宋廷受封持玄。"},
+    {"id":"p_jiongxia","name":"李绛夏","generation":15,"gender":"male","branch":"伯",
+     "ziBei":"绛","cultivation":"筑基巅峰","title":"",
+     "father":"p_zhouwei","mother":"安氏",
+     "spouse":["邹氏等"],"children":["p_suichu","p_zhirer"],
+     "xianJi":"谒天门",
+     "note":"伯脉公开三子。身材高大长眉金目爽朗且极具野心。常年镇守东岸荒野深得宋帝喜爱。受封大宋白江郡守、征南将军。",
+     "deceased":false},
+    {"id":"p_jiongliang","name":"李绛梁","generation":15,"gender":"male","branch":"伯",
+     "ziBei":"绛","cultivation":"筑基巅峰","title":"",
+     "father":"p_zhouwei","mother":null,
+     "spouse":["杨阗幽"],"children":[],
+     "xianJi":"大离书","shenTong":"天武神通",
+     "note":"伯脉公开四子。容貌俊美代表李家入朝联姻任奉武殿枢密玄使、黎州开国公隐隐为大宋百官之首。与杨阗幽做到了一生一世一双人。",
+     "deceased":false},
+    {"id":"p_jiongnian","name":"李绛年","generation":15,"gender":"male","branch":"伯",
+     "ziBei":"绛","cultivation":"筑基前期","title":"",
+     "father":"p_zhouwei","mother":null,
+     "spouse":[],"children":[],
+     "xianJi":"玉庭将",
+     "note":"伯脉公开五子。诸子中唯一未继承金眸。容貌极为丑陋性格畏缩胆怯。被远送海外群夷岛屿放纵奢靡。",
+     "deceased":false},
+    {"id":"p_jiongchun","name":"李绛淳","generation":15,"gender":"male","branch":"季",
+     "ziBei":"绛","cultivation":"筑基巅峰","title":"剑仙",
+     "father":"p_zhouluo","mother":"庞云轻",
+     "spouse":[],"children":[],
+     "xianJi":"香俱沉","jianYi":"青乡","jianYuan":"弦月","faQi":["青尺剑","薤荔（太阴仙剑）"],
+     "note":"季脉。修戊癸索阴神卷+少阴玄君水火录。清朗出尘纯粹钟情于剑。未来步入滁仪天秘境十年后杀出已跻身紫府真人。",
+     "isKey":true,"deceased":false},
+    {"id":"p_jiongwu","name":"李绛晤","generation":15,"gender":"male","branch":"伯",
+     "ziBei":"绛","cultivation":"未入筑基","title":"",
+     "father":"p_zhouhuan","mother":null,
+     "spouse":[],"children":["p_suikuan","p_suining"],
+     "note":"伯脉东邸渊完支。在荒野动乱中遭受释修与魔修并火重伤而陨早逝。",
+     "deceased":true},
+    {"id":"p_jiongzong","name":"李绛宗","generation":15,"gender":"male","branch":"伯",
+     "ziBei":"绛","cultivation":"筑基前期","title":"",
+     "father":"p_zhoufang","mother":null,
+     "spouse":[],"children":["p_suiqing"],
+     "xianJi":"雉离行",
+     "note":"伯脉渊笃支。被评为宽厚恭谨足以继业伯脉最出色男丁。绛迁闭关时以练气修为代行家主之权将内政打理得井井有条。",
+     "deceased":false},
+    {"id":"p_quewan","name":"李阙宛","generation":15,"gender":"female","branch":"伯",
+     "ziBei":"阙","cultivation":"紫府前期真人","title":"素韫真人",
+     "daoHao":"素韫","father":null,"mother":null,
+     "spouse":[],"children":[],
+     "xianJi":"候神殊","isZifu":true,"isKey":true,"deceased":false,
+     "note":"伯脉大宗（渊完支后归宗嫡系）。全丹一道。定道号素韫为李氏最高决策层核心紫府之一。一力承担筹建玄韬秘境阵法推演重任。"},
+    {"id":"p_queyi","name":"李阙宜","generation":15,"gender":"female","branch":"伯",
+     "ziBei":"阙","cultivation":"筑基前期","title":"",
+     "father":"p_zhoufang","mother":null,
+     "spouse":["司勋会"],"children":[],
+     "note":"伯脉渊笃支。早年入紫烟福地修行后被派往东海新雨群礁驻守。与司勋会结为道侣琴瑟和鸣。",
+     "deceased":false},
+    {"id":"p_quexi","name":"李阙惜","generation":15,"gender":"female","branch":"伯",
+     "ziBei":"阙","cultivation":"筑基期","title":"",
+     "father":null,"mother":null,
+     "spouse":[],"children":[],
+     "note":"伯脉小宗。年幼入紫烟门闭死关苦修心志坚定突破成功。现为紫烟门牧座峰高修宗内地位颇高。",
+     "deceased":false},
+
+    {"id":"p_suining","name":"李遂宁","generation":16,"gender":"male","branch":"伯",
+     "ziBei":"遂","cultivation":"表面练气五层 / 暗中仙基神布序（秘境内紫府初）","title":"天素子",
+     "father":"p_jiongwu","mother":null,
+     "spouse":[],"children":[],
+     "xianJi":"神布序（司天道统）",
+     "isKey":true,"deceased":false,"alive":true,
+     "note":"三世为人心思极深理智到令人发指。十五岁从天素回溯中惊醒选择隐于暗处稳扎稳打。献玄韬营造之法缩短营造数十年。最终身合秘境玄韬化为鬼神在秘境内能发挥紫府初期实力寿命八百年以上。"},
+    {"id":"p_suikuan","name":"李遂宽","generation":16,"gender":"male","branch":"伯",
+     "ziBei":"遂","cultivation":"未知","title":"",
+     "father":"p_jiongwu","mother":null,
+     "spouse":[],"children":[],
+     "note":"伯脉东邸。性格早熟聪明心志坚定主动拒绝安逸赏赐立豪言唯愿随军征北替大人奉一朔刀举一王旗。",
+     "deceased":true},
+    {"id":"p_suihuan","name":"李遂还","generation":16,"gender":"male","branch":"伯",
+     "ziBei":"遂","cultivation":"筑基巅峰","title":"",
+     "father":"p_jionglong","mother":null,
+     "spouse":["丁予菁"],"children":[],
+     "note":"伯脉魏王嫡长孙。兼具祖父英武与父亲沉稳极具治家之才七天平定西岸混乱被视为能全两世之神通的完美继承人。",
+     "deceased":false},
+    {"id":"p_suichu","name":"李遂处","generation":16,"gender":"male","branch":"伯",
+     "ziBei":"遂","cultivation":"离火之道","title":"",
+     "father":"p_jiongxia","mother":null,
+     "spouse":[],"children":[],
+     "note":"伯脉。生于帝都在大宋权力中心长大成年后授大宋官职。",
+     "deceased":false},
+    {"id":"p_suiqing","name":"李遂晴","generation":16,"gender":"male","branch":"伯",
+     "ziBei":"遂","cultivation":"不济","title":"",
+     "father":"p_jiongzong","mother":null,
+     "spouse":[],"children":[],
+     "note":"伯脉。贪墨劣族仗宗族权势中饱私囊。被查处罚雷鞭三百并软禁青杜山十年。",
+     "deceased":false},
+    {"id":"p_yuyao","name":"李语遥","generation":16,"gender":"female","branch":"仲",
+     "ziBei":"语","cultivation":"未知","title":"盈儿",
+     "father":"p_zhouda","mother":null,
+     "spouse":[],"children":[],
+     "note":"仲脉承㞧支。李遂还婚宴上接待宾客。",
+     "deceased":false},
+    {"id":"p_yujia","name":"李语迦","generation":16,"gender":"female","branch":"仲",
+     "ziBei":"语","cultivation":"未知","title":"裘儿",
+     "father":"p_zhouda","mother":null,
+     "spouse":[],"children":[],
+     "note":"仲脉承㞧支。",
+     "deceased":false},
+    {"id":"p_zhirer","name":"李雉儿（语岁）","generation":16,"gender":"female","branch":"伯",
+     "ziBei":"语","cultivation":"逍金之道古法","title":"",
+     "father":"p_jiongxia","mother":null,
+     "spouse":["林裁姻"],"children":[],
+     "note":"伯脉。出生于江淮除夕父亲定名单字岁。与大鸺葵观林裁姻成婚。",
+     "deceased":false},
+
+    {"id":"p_qinggong","name":"李青功","generation":17,"gender":"male","branch":"叔",
+     "ziBei":"青","cultivation":"衡祝之道","title":"",
+     "father":null,"mother":null,
+     "adoptiveFather":"p_yuanqin",
+     "spouse":[],"children":[],
+     "note":"叔脉过继。由李玄宣做主从青元辈挑选过继给李渊钦为子承继叔脉香火。性格开朗讨喜。",
+     "deceased":false},
+    {"id":"p_qingduo","name":"李青铎","generation":17,"gender":"male","branch":"叔",
+     "ziBei":"青","cultivation":"未知","title":"",
+     "father":null,"mother":null,
+     "adoptiveFather":"p_yuanqin",
+     "spouse":[],"children":[],
+     "note":"叔脉过继。与李青功一同被挑选过继给李渊钦为子带往南疆倚山城抚养。",
+     "deceased":false}
+  ]
+}
+</script>
+
+<!-- ===== LOGIC ===== -->
+<script>
+(function() {
+'use strict';
+
+// ---- Data ----
+const RAW = JSON.parse(document.getElementById('genealogyData').textContent);
+
+// Build lookup maps
+const personMap = new Map();
+RAW.persons.forEach(p => personMap.set(p.id, p));
+
+// Resolve children arrays to actual objects
+RAW.persons.forEach(p => {
+  p.children = (p.children || []).map(id => personMap.get(id)).filter(Boolean);
+  if (p.father) p._fatherObj = personMap.get(p.father);
+  if (p.mother) p.motherName = p.mother; // keep string for display
+});
+
+// Group by generation
+const genGroups = {};
+RAW.persons.forEach(p => {
+  const g = p.generation;
+  if (!genGroups[g]) genGroups[g] = [];
+  genGroups[g].push(p);
+});
+
+// ---- State ----
+let currentBranch = 'all';
+let currentGender = 'all';
+let currentGen = 'all';
+let searchQuery = '';
+let selectedId = null;
+
+// ---- Render Tree ----
+function renderTree() {
+  const container = document.getElementById('treeContainer');
+  container.innerHTML = '';
+
+  // Filter
+  let visiblePersons = RAW.persons.filter(p => {
+    if (currentBranch !== 'all' && p.branch !== currentBranch && !(currentBranch === '伯' && p.id === 'p_mutian') && !(currentBranch === '伯' && p.id === 'p_genshui')) return false;
+    if (currentGender !== 'all' && p.gender !== currentGender) return false;
+    if (currentGen !== 'all' && String(p.generation) !== currentGen) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const fields = [p.name, p.title || '', p.ziBei || '', p.cultivation || '', p.daoHao || ''].join(' ').toLowerCase();
+      if (!fields.includes(q)) return false;
+    }
+    return true;
+  });
+
+  // Update stats
+  document.getElementById('statTotal').textContent = visiblePersons.length;
+  document.getElementById('statMale').textContent = visiblePersons.filter(p => p.gender === 'male').length;
+  document.getElementById('statFemale').textContent = visiblePersons.filter(p => p.gender === 'female').length;
+
+  // Sort generations
+  const genKeys = Object.keys(genGroups).map(Number).sort((a,b) => a - b);
+
+  genKeys.forEach(gen => {
+    const personsInGen = genGroups[gen].sort((a,b) => {
+      // Sort by branch order: 始祖 -> 伯 -> 仲 -> 叔 -> 季
+      const order = {'始祖':0,'伯':1,'仲':2,'叔':3,'季':4,null:99};
+      return (order[a.branch]||99) - (order[b.branch]||99);
+    });
+
+    const rowEl = document.createElement('div');
+    rowEl.className = 'gen-row';
+
+    // Gen label
+    const genLabel = document.createElement('span');
+    const genNames = ['','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七'];
+    genLabel.className = 'gen-label-text';
+    genLabel.textContent = genNames[gen] + '世';
+    rowEl.appendChild(genLabel);
+
+    personsInGen.forEach(person => {
+      const isVisible = visiblePersons.includes(person);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'node-wrapper' + (isVisible ? '' : ' dimmed');
+      wrapper.dataset.id = person.id;
+
+      const card = document.createElement('div');
+      const genderClass = person.gender === 'female' ? 'female' : 'male';
+      card.className = `person-card ${genderClass}` +
+        (person.isZifu ? ' tier-zifu' : '') +
+        (person.isKey && !person.isZifu ? ' tier-key' : '') +
+        ((person.deceased && !person.alive) ? ' deceased' : '') +
+        (selectedId === person.id ? ' selected' : '');
+
+      card.innerHTML = `
+        <div class="card-name">${person.name}</div>
+        <div class="card-gen">${getGenLabel(person.generation)} ${person.ziBei || ''}</div>
+        ${person.cultivation && person.cultivation !== '凡人' ? `<div class="card-badge badge-cultivation">${abbreviateCultivation(person.cultivation)}</div>` : ''}
+        ${person.title ? `<div class="card-badge badge-title">${truncateStr(person.title, 8)}</div>` : ''}
+      `;
+      card.addEventListener('click', () => openDetail(person));
+
+      wrapper.appendChild(card);
+
+      // connector dot for non-last generation
+      if (gen < Math.max(...genKeys)) {
+        const dot = document.createElement('div');
+        dot.className = 'connector-dot';
+        wrapper.appendChild(dot);
+      }
+
+      rowEl.appendChild(wrapper);
+    });
+
+    container.appendChild(rowEl);
+  });
+}
+
+function getGenLabel(g) {
+  const n = ['零','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七'];
+  return n[g] || g;
+}
+
+function abbreviateCultivation(c) {
+  if (!c) return '';
+  if (c.includes('紫府')) return '紫府';
+  if (c.includes('筑基')) return '筑基';
+  if (c.includes('练气')) return '练气';
+  if (c.includes('胎息')) return '胎息';
+  if (c.includes('凡人')) return '凡人';
+  return c.replace(/（.*）/,'').substring(0,6);
+}
+
+function truncateStr(s, len) {
+  if (!s) return '';
+  return s.length > len ? s.substring(0, len) + '…' : s;
+}
+
+// ---- Detail Panel ----
+function openDetail(person) {
+  selectedId = person.id;
+  renderTree(); // update selection visual
+
+  document.getElementById('detailTitle').textContent =
+    (person.daoHao ? person.daoHao + ' · ' : '') + person.name;
+
+  const body = document.getElementById('detailBody');
+  let html = '';
+
+  // Basic info section
+  html += '<div class="detail-section"><h3>基本信息</h3>';
+  html += `<div class="detail-row"><span class="detail-label">世代</span><span class="detail-value">${getGenLabel(person.generation)}世 · ${person.ziBei || '—'}字辈</span></div>`;
+  html += `<div class="detail-row"><span class="detail-label">性别</span><span class="detail-value">${person.gender === 'female' ? '女' : '男'}${person.gender === 'female' ? '（' + (['景','清','月','明','行','阙','语','元'][person.generation-10]||'') + '字辈）' : ''}</span></div>`;
+  html += `<div class="detail-row"><span class="detail-label">脉系</span><span class="detail-value tag badge-branch">${person.branch || '—'}</span></div>`;
+
+  // Cultivation
+  if (person.cultivation) {
+    let cultTag = 'tag-fanren';
+    if (person.cultivation.includes('紫府')) cultTag = 'tag-zifu';
+    else if (person.cultivation.includes('筑基')) cultTag = 'tag-zhuji';
+    else if (person.cultivation.includes('练气') || person.cultivation.includes('胎息')) cultTag = 'tag-lianqi';
+
+    html += `<div class="detail-row"><span class="detail-label">修为</span><span class="detail-value tag ${cultTag}">${person.cultivation}</span></div>`;
+  }
+  if (person.xianJi) html += `<div class="detail-row"><span class="detail-label">仙基</span><span class="detail-value">${person.xianJi}</span></div>`;
+  if (person.shenTong) html += `<div class="detail-row"><span class="detail-label">命神通</span><span class="detail-value">${person.shenTong}</span></div>`;
+  if (person.baiLu) html += `<div class="detail-row"><span class="detail-label">箓气</span><span class="detail-value">${person.baiLu}</span></div>`;
+  if (person.huiLu) html += `<div class="detail-row"><span class="detail-label">灰箓</span><span class="detail-value">${person.huiLu}</span></div>`;
+  if (person.faQi) html += `<div class="detail-row"><span class="detail-label">法器</span><span class="detail-value">${Array.isArray(person.faQi) ? person.faQi.join(' / ') : person.faQi}</span></div>`;
+  if (person.jianYi || person.jianYuan) {
+    html += `<div class="detail-row"><span class="detail-label">剑意</span><span class="detail-value">${[person.jianYi, person.jianYuan].filter(Boolean).join(' / ')}</span></div>`;
+  }
+  if (person.title) html += `<div class="detail-row"><span class="detail-label">称号</span><span class="detail-value">${person.title}</span></div>`;
+  if (person.daoHao) html += `<div class="detail-row"><span class="detail-label">道号</span><span class="detail-value">${person.daoHao}</span></div>`;
+
+  // Status
+  const statusText = person.alive ? '🟢 在世' :
+    (person.deceased ? '🔴 已故' : (person.noHeir ? '⚪ 无后早夭' : '⚪ 不详'));
+  html += `<div class="detail-row"><span class="detail-label">状态</span><span class="detail-value tag-dead">${statusText}</span></div>`;
+  html += '</div>';
+
+  // Family relations
+  html += '<div class="detail-section"><h3>血缘关系</h3>';
+  if (person._fatherObj) html += `<div class="detail-row"><span class="detail-label">父亲</span>${linkToPerson(person._fatherObj)}</div>`;
+  if (person.motherName) html += `<div class="detail-row"><span class="detail-label">母亲</span><span class="detail-value">${person.motherName}</span></div>`;
+  if (person.adoptiveFather) {
+    const af = personMap.get(person.adoptiveFather);
+    html += `<div class="detail-row"><span class="detail-label">嗣父</span>${af ? linkToPerson(af) : '<span class="detail-value">'+person.adoptiveFather+'</span>'}<span style="font-size:0.75rem;color:var(--ink-muted)"> （过继）</span></div>`;
+  }
+  if (person.spouse && person.spouse.length > 0) {
+    html += `<div class="detail-row"><span class="detail-label">配偶</span><span class="detail-value">${person.spouse.join('、')}</span></div>`;
+  }
+  if (person.children && person.children.length > 0) {
+    html += `<div class="detail-row"><span class="detail-label">子女</span><span class="detail-value">${person.children.map(c => linkToPerson(c)).join('、')}</span></div>`;
+  }
+  html += '</div>';
+
+  // Note
+  if (person.note) {
+    html += '<div class="detail-section"><h3>生平备注</h3>';
+    html += `<div class="detail-note">${person.note.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>`;
+    html += '</div>';
+  }
+
+  body.innerHTML = html;
+  document.getElementById('detailOverlay').classList.add('open');
+
+  // Bind click handlers on related links
+  body.querySelectorAll('.related-link').forEach(el => {
+    el.addEventListener('click', () => {
+      closeDetail();
+      setTimeout(() => {
+        const target = personMap.get(el.dataset.id);
+        if (target) openDetail(target);
+      }, 250);
+    });
+  });
+}
+
+function linkToPerson(person) {
+  if (!person) return '<span class="detail-value">—</span>';
+  return `<a class="related-link" data-id="${person.id}" href="#">${person.name}</a>`;
+}
+
+function closeDetail() {
+  selectedId = null;
+  renderTree(); // remove selection
+  document.getElementById('detailOverlay').classList.remove('open');
+}
+
+// Close on overlay click or Escape
+document.getElementById('detailOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeDetail();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
+// ---- Toolbar Events ----
+document.querySelectorAll('.branch-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.branch-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    currentBranch = this.dataset.branch;
+    renderTree();
+  });
+});
+
+document.getElementById('genSelect').addEventListener('change', e => {
+  currentGen = e.target.value;
+  renderTree();
+});
+
+document.getElementById('genderSelect').addEventListener('change', e => {
+  currentGender = e.target.value;
+  renderTree();
+});
+
+let searchTimer = null;
+document.getElementById('searchInput').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchQuery = e.target.value.trim();
+    renderTree();
+  }, 200);
+});
+
+// ---- Init ----
+renderTree();
+
+})();
+</script>
+</body>
+</html>

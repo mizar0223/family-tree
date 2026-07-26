@@ -1,9 +1,9 @@
 #!/bin/bash
 # ================================================================
-# 望月李氏家谱 — 从工蜂仓库一键部署脚本
-# 流程：SSH 到 CVM → 拉取工蜂 main 分支 → 服务器端构建 → 部署 → nginx 重载
-# 前提：服务器 SSH 公钥已添加到工蜂账号
-#       https://github.com/-/profile/keys
+# 望月李氏家谱 — 从 GitHub 仓库一键部署脚本
+# 流程：SSH 到服务器 → 拉取 GitHub 分支 → 服务器端构建 → 部署 → nginx 重载
+# 前提：服务器 SSH 公钥已添加到 GitHub 账号
+#       https://github.com/settings/keys
 # 使用方式：bash deploy-from-git.sh
 # ================================================================
 
@@ -27,7 +27,7 @@ YELLOW='\033[1;33m'
 NC='\033[0m'
 
 echo -e "${GREEN}================================================================${NC}"
-echo -e "${GREEN}  望月李氏家谱 — 工蜂仓库一键部署${NC}"
+echo -e "${GREEN}  望月李氏家谱 — GitHub 仓库一键部署${NC}"
 echo -e "${GREEN}  仓库：https://github.com/mizar0223/family-tree  分支：${GIT_BRANCH}${NC}"
 echo -e "${GREEN}  目标：${CVM_USER}@${CVM_IP}:${CVM_PORT}${NC}"
 echo -e "${GREEN}================================================================${NC}"
