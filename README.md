@@ -304,7 +304,7 @@ npm run preview    # 预览生产构建结果
 cd characters/genealogy-app
 
 # 仓库地址（HTTPS + Token）
-git remote origin https://L4Pfs1tawR2oATJm14Ua@git.woa.com/leoshixie/family-tree.git
+git remote origin https://git.woa.com/leoshixie/family-tree.git
 
 # 用户配置
 git config user.name "leoshixie"
